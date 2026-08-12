@@ -15,24 +15,30 @@ Blueprint ini menerjemahkan PRD Lakoo v2.0 menjadi struktur produk, arsitektur, 
 
 Blueprint **bukan** dokumen SQL final dan bukan daftar endpoint API final.
 
-Urutan dokumen setelah Blueprint:
+Urutan dokumen setelah Blueprint (identik dengan `DEVELOPMENT_RULES_LAKOO_v2.0.md` §2):
 
 ```text
-PRD.md
+PRD_LAKOO_v2.0.md
    ↓
-BLUEPRINT.md
+BLUEPRINT_LAKOO_v2.0.md
    ↓
-ARCHITECTURE.md
+ARCHITECTURE_LAKOO_v2.0.md
    ↓
-DATABASE_SCHEMA.md
+MERCHANT_ONBOARDING_LAKOO_v2.0.md
    ↓
-API_SPEC.md
+DATABASE_SCHEMA_LAKOO_v2.0.md
    ↓
-THEME_SYSTEM.md
+API_SPEC_LAKOO_v2.0.md
    ↓
-SECURITY.md
+THEME_SYSTEM_LAKOO_v2.0.md
    ↓
-DEVELOPMENT_RULES.md
+UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
+   ↓
+SECURITY_LAKOO_v2.0.md
+   ↓
+DEVELOPMENT_RULES_LAKOO_v2.0.md
+   ↓
+MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
    ↓
 Implementation
 ```

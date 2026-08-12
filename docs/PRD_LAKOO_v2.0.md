@@ -2078,6 +2078,7 @@ PRD ini menjadi sumber requirement produk. Dokumen berikut adalah **Architecture
 ├── DATABASE_SCHEMA_LAKOO_v2.0.md
 ├── API_SPEC_LAKOO_v2.0.md
 ├── THEME_SYSTEM_LAKOO_v2.0.md
+├── UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
 ├── SECURITY_LAKOO_v2.0.md
 ├── DEVELOPMENT_RULES_LAKOO_v2.0.md
 └── MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
@@ -2100,6 +2101,8 @@ API Spec
  ↓
 Theme System
  ↓
+UI/UX Design Brief
+ ↓
 Security
  ↓
 Development Rules
@@ -2107,7 +2110,7 @@ Development Rules
 Master Implementation Prompt
 ```
 
-`MERCHANT_ONBOARDING` sengaja diletakkan sebelum `DATABASE_SCHEMA` dan `API_SPEC` karena ia menjelaskan **bagaimana tenant/store dibuat**, yang kemudian tercermin langsung dalam desain tabel dan endpoint provisioning.
+`MERCHANT_ONBOARDING` sengaja diletakkan sebelum `DATABASE_SCHEMA` dan `API_SPEC` karena ia menjelaskan **bagaimana tenant/store dibuat**, yang kemudian tercermin langsung dalam desain tabel dan endpoint provisioning. `UI_UX_DESIGN_BRIEF` diletakkan setelah `THEME_SYSTEM` karena mengonsumsi schema tema yang sudah didefinisikan, dan sebelum `SECURITY`/`DEVELOPMENT_RULES` karena kedua dokumen tersebut mengatur implementasi yang aman untuk seluruh permukaan produk termasuk UI ini.
 
 ---
 

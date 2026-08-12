@@ -47,11 +47,12 @@ MERCHANT_ONBOARDING_LAKOO_v2.0.md
 DATABASE_SCHEMA_LAKOO_v2.0.md
 API_SPEC_LAKOO_v2.0.md
 THEME_SYSTEM_LAKOO_v2.0.md
+UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
 SECURITY_LAKOO_v2.0.md
 DEVELOPMENT_RULES_LAKOO_v2.0.md
 ```
 
-`MERCHANT_ONBOARDING_LAKOO_v2.0.md` is mandatory reading, not optional — it defines how tenants/stores/domains/subscriptions/themes are provisioned, and every downstream document (database, API) reflects it.
+`MERCHANT_ONBOARDING_LAKOO_v2.0.md` is mandatory reading, not optional — it defines how tenants/stores/domains/subscriptions/themes are provisioned, and every downstream document (database, API) reflects it. `UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md` is equally mandatory — it defines navigation structure, screen composition, and component requirements that Flutter implementation must follow; it is placed after `THEME_SYSTEM` (which it consumes) and before `SECURITY`/`DEVELOPMENT_RULES` (which govern how it is built safely).
 
 Priority:
 

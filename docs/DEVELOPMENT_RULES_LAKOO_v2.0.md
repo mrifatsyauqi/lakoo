@@ -43,6 +43,8 @@ API_SPEC_LAKOO_v2.0.md
  ↓
 THEME_SYSTEM_LAKOO_v2.0.md
  ↓
+UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
+ ↓
 SECURITY_LAKOO_v2.0.md
  ↓
 DEVELOPMENT_RULES_LAKOO_v2.0.md
@@ -50,7 +52,7 @@ DEVELOPMENT_RULES_LAKOO_v2.0.md
 MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
 ```
 
-`MERCHANT_ONBOARDING` diletakkan sebelum `DATABASE_SCHEMA`/`API_SPEC` secara sengaja: dokumen itu menjelaskan bagaimana tenant/store dibuat, dan desain tabel/endpoint provisioning diturunkan darinya — bukan sebaliknya.
+`MERCHANT_ONBOARDING` diletakkan sebelum `DATABASE_SCHEMA`/`API_SPEC` secara sengaja: dokumen itu menjelaskan bagaimana tenant/store dibuat, dan desain tabel/endpoint provisioning diturunkan darinya — bukan sebaliknya. `UI_UX_DESIGN_BRIEF` diletakkan setelah `THEME_SYSTEM` karena UI/UX mengonsumsi schema tema yang sudah didefinisikan, dan sebelum `SECURITY`/`DEVELOPMENT_RULES` karena kedua dokumen tersebut mengatur bagaimana seluruh permukaan produk (termasuk UI ini) diimplementasikan secara aman.
 
 Jika implementation bertentangan dengan dokumen, jangan diam-diam memilih salah satunya.
 
