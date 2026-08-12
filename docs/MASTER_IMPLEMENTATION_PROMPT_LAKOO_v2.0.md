@@ -1,7 +1,7 @@
 # LAKOO — MASTER IMPLEMENTATION PROMPT
 
-**Version:** 1.1  
-**Status:** Master Build Instruction  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Master Build Instruction, Consolidated Source of Truth  
 **Product:** Lakoo  
 **Purpose:** Master instruction for AI coding agents such as Antigravity, Cursor, Claude Code, or equivalent development agents.
 
@@ -37,18 +37,21 @@ Optimize for a system that is easy to understand, test, extend, and maintain.
 
 # 2. SOURCE OF TRUTH
 
-Before implementing any feature, treat these documents as the project specification:
+Before implementing any feature, treat these documents — the **Architecture Baseline v2.0** — as the complete project specification, read in this exact order:
 
 ```text
-PRD
-BLUEPRINT
-ARCHITECTURE_LAKOO_v1.0.md
-DATABASE_SCHEMA_LAKOO_v1.0.md
-API_SPEC_LAKOO_v1.0.md
-THEME_SYSTEM_LAKOO_v1.0.md
-SECURITY_LAKOO_v1.0.md
-DEVELOPMENT_RULES_LAKOO_v1.0.md
+PRD_LAKOO_v2.0.md
+BLUEPRINT_LAKOO_v2.0.md
+ARCHITECTURE_LAKOO_v2.0.md
+MERCHANT_ONBOARDING_LAKOO_v2.0.md
+DATABASE_SCHEMA_LAKOO_v2.0.md
+API_SPEC_LAKOO_v2.0.md
+THEME_SYSTEM_LAKOO_v2.0.md
+SECURITY_LAKOO_v2.0.md
+DEVELOPMENT_RULES_LAKOO_v2.0.md
 ```
+
+`MERCHANT_ONBOARDING_LAKOO_v2.0.md` is mandatory reading, not optional — it defines how tenants/stores/domains/subscriptions/themes are provisioned, and every downstream document (database, API) reflects it.
 
 Priority:
 
@@ -310,6 +313,7 @@ customer_addresses
 customer_segments
 customer_notes
 customer_events
+customer_consent_events
 carts
 cart_items
 orders
@@ -328,7 +332,9 @@ whatsapp_connections
 whatsapp_templates
 whatsapp_messages
 notifications
+theme_presets
 themes
+theme_drafts
 theme_versions
 pages
 menus
@@ -351,7 +357,7 @@ Do not invent duplicate entities without architectural justification.
 Follow:
 
 ```text
-API_SPEC_LAKOO_v1.0.md
+API_SPEC_LAKOO_v2.0.md
 ```
 
 API requirements:
@@ -704,7 +710,7 @@ Never give Flutter permanent private storage credentials.
 Follow:
 
 ```text
-SECURITY_LAKOO_v1.0.md
+SECURITY_LAKOO_v2.0.md
 ```
 
 Mandatory:
@@ -952,9 +958,11 @@ Documentation
 
 # 34. FEATURE IMPLEMENTATION ORDER
 
-Recommended initial implementation:
+This order is the **single canonical phase numbering** for Lakoo — it is identical to `PRD_LAKOO_v2.0.md` §32 and `BLUEPRINT_LAKOO_v2.0.md` §59. If this order changes, update all three documents together; they must never diverge again.
 
-### Phase 1 — Foundation
+Theme Foundation is intentionally in Phase 1 (with onboarding), not deferred to the end, because the Theme Customizer is a core product differentiator (`PRD_LAKOO_v2.0.md` §1). Only Theme *Foundation* ships in Phase 1 — presets, tokens, assignment, basic customization, preview foundation. The full Advanced Theme Customizer (navigation builder, complete section library, mobile customizer, versioning, rollback) is completed in Phase 6, after Commerce/CRM/WhatsApp are stable, so Phase 1 stays small enough to ship quickly.
+
+### Phase 0 — SaaS & Platform Foundation
 
 ```text
 Project Setup
@@ -964,18 +972,24 @@ Environment
 API Client
 Authentication
 Core Error Handling
+RLS / RBAC foundation
+Basic Super Admin
 ```
 
-### Phase 2 — Store
+### Phase 1 — Merchant Onboarding, Store & Theme Foundation
 
 ```text
-Tenant
-Store
-Membership
+MerchantOnboardingService (Tenant, Membership, Store, Domain, Subscription, Theme, StoreDefaults)
+Store resolver (subdomain + custom domain)
 Store Settings
+Theme Presets
+Theme tokens
+Theme assignment
+Basic branding customization
+Preview foundation
 ```
 
-### Phase 3 — Catalog
+### Phase 2 — Catalog & Inventory
 
 ```text
 Categories
@@ -985,60 +999,66 @@ Images
 Inventory
 ```
 
-### Phase 4 — Commerce
+### Phase 3 — Commerce
 
 ```text
 Customer
 Cart
 Checkout
-Orders
+Orders (status / payment_status / fulfillment_status)
 Payment
 Shipping
 Invoice
 ```
 
-### Phase 5 — CRM
+### Phase 4 — CRM & Marketing
 
 ```text
 Customer Timeline
 Segments
 Notes
-Notifications
+Coupons
+Promotions
+Campaign foundation
 ```
 
-### Phase 6 — WhatsApp
+### Phase 5 — WhatsApp & Notification
 
 ```text
 Connection
 Templates
 Transactional Messages
+Consent / opt-in tracking
 Campaigns
 Webhooks
+Email
+In-app notifications
 ```
 
-### Phase 7 — Theme
+### Phase 6 — Advanced Theme Customizer
 
 ```text
-Theme Presets
-Customizer
-Sections
-Preview
-Publish
+Full navigation builder
+Complete homepage section library
+Footer customizer
+Mobile customizer
+Live preview across devices
+Full draft/publish
 Versioning
 Rollback
 ```
 
-### Phase 8 — SaaS
+### Phase 7 — Monetization & SaaS Operations
 
 ```text
 Plans
 Subscription
-Usage
+Usage (tenant-level quota)
 Entitlements
-Custom Domain
+Custom Domain (premium add-on)
 ```
 
-### Phase 9 — Admin
+### Phase 8 — Super Admin & Platform Operations
 
 ```text
 Super Admin
@@ -1046,6 +1066,16 @@ Tenant Management
 Plan Management
 Subscription Management
 Audit
+```
+
+### Phase 9 — Scale & Portability
+
+```text
+Managed PostgreSQL/VPS migration
+Redis where necessary
+CDN optimization
+Advanced monitoring
+Optional self-hosted edition
 ```
 
 ---
@@ -1124,6 +1154,6 @@ PROVIDER-AGNOSTIC
 
 > **Build Lakoo as a real production product, not as a prototype that happens to work.**
 
-# REVISION — MANDATORY DYNAMIC MERCHANT PROVISIONING
+# 37. MANDATORY DYNAMIC MERCHANT PROVISIONING
 
-Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, plan, or theme IDs. Implement `MerchantOnboardingService` with specialized tenant, membership, store, subscription, theme, and defaults services. Self-registration and Super Admin provisioning reuse the same service. Use idempotency and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.
+Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, domain, plan, or theme IDs. Implement `MerchantOnboardingService` with specialized tenant, membership, store, domain, subscription, theme, and defaults services (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). Self-registration and Super Admin provisioning reuse the same service. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.

@@ -2,16 +2,16 @@
 ## Lakoo — Fashion Store SaaS Platform
 
 **Dokumen:** Product & Technical Blueprint  
-**Versi:** 1.1  
-**Basis:** PRD Lakoo v1.2  
-**Tanggal:** 10 Agustus 2026  
-**Status:** Revised Blueprint — Flutter-first & Modular Architecture
+**Versi:** 2.0  
+**Basis:** PRD Lakoo v2.0  
+**Tanggal:** 12 Agustus 2026  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth
 
 ---
 
 # 1. Tujuan Dokumen
 
-Blueprint ini menerjemahkan PRD Lakoo v1.2 menjadi struktur produk, arsitektur, domain, modul, data ownership, workflow, security boundary, dan aturan implementasi tingkat tinggi.
+Blueprint ini menerjemahkan PRD Lakoo v2.0 menjadi struktur produk, arsitektur, domain, modul, data ownership, workflow, security boundary, dan aturan implementasi tingkat tinggi.
 
 Blueprint **bukan** dokumen SQL final dan bukan daftar endpoint API final.
 
@@ -165,12 +165,32 @@ Lakoo memiliki 5 domain produk utama.
 
 ## 4.1 Actors
 
+`MERCHANT` dan `BUYER` adalah **istilah produk/UX**, bukan role database. Database dan API hanya mengenal role konkret berikut:
+
 ```text
-SUPER_ADMIN
-MERCHANT
-BUYER
-GUEST
+Platform
+└── Super Admin
+
+Tenant (per membership)
+├── Owner
+├── Admin
+└── Staff
+
+Storefront
+├── Customer
+└── Guest
 ```
+
+Mapping istilah produk → role database:
+
+| Istilah Produk (UX/PRD) | Role Database |
+|---|---|
+| Super Admin | `super_admin` |
+| Merchant | `owner` / `admin` / `staff` (lihat §4.2) |
+| Buyer | `customer` |
+| Guest | tidak ada row user — session/guest checkout |
+
+"Merchant bukan role database" — sebuah tenant dapat memiliki lebih dari satu user dengan role berbeda (`owner`, `admin`, `staff`), dan kode/authorization check harus selalu memakai role konkret ini, bukan label "Merchant".
 
 ## 4.2 Permission Boundary
 
@@ -184,17 +204,17 @@ SUPER_ADMIN
     ├── System health
     └── Audit
 
-MERCHANT
+OWNER / ADMIN / STAFF (via membership)
     │
-    └── Own store only
+    └── Own tenant/store only
         ├── Products
         ├── Orders
         ├── Customers
         ├── Marketing
         ├── Theme
-        └── Settings
+        └── Settings (Staff: read/limited write — lihat matrix di API_SPEC §57)
 
-BUYER
+CUSTOMER
     │
     └── Own account/order data
 
@@ -431,9 +451,9 @@ No blocking network call
 
 Gunakan Flutter DevTools untuk profiling frame rendering, rebuilds, memory, network, dan startup.
 
-# 8. Infrastructure Baseline
+# 9. Infrastructure Baseline
 
-## 8.1 Initial Stack
+## 9.1 Initial Stack
 
 ```text
 Application UI
@@ -476,7 +496,7 @@ Email provider
 WhatsApp Business Platform/API
 ```
 
-## 8.2 Infrastructure Principle
+## 9.2 Infrastructure Principle
 
 ```text
 Supabase
@@ -498,7 +518,7 @@ Next.js
 
 ---
 
-# 9. Portability Architecture
+# 10. Portability Architecture
 
 Lakoo harus dapat berkembang:
 
@@ -545,7 +565,7 @@ Provider Interface
 
 ---
 
-# 10. Storefront Blueprint
+# 11. Storefront Blueprint
 
 Storefront adalah area customer-facing.
 
@@ -599,7 +619,7 @@ Namun urutan final dikendalikan Theme Customizer.
 
 ---
 
-# 11. Catalog Blueprint
+# 12. Catalog Blueprint
 
 ## Product
 
@@ -635,7 +655,7 @@ Variant harus memiliki inventory sendiri jika produk menggunakan stock per varia
 
 ---
 
-# 12. Inventory Blueprint
+# 13. Inventory Blueprint
 
 Inventory harus membedakan:
 
@@ -677,7 +697,7 @@ Tujuannya mencegah overselling.
 
 ---
 
-# 13. Cart Blueprint
+# 14. Cart Blueprint
 
 Cart dapat dimiliki:
 
@@ -704,7 +724,7 @@ Cart tidak boleh mencampur produk dari dua tenant.
 
 ---
 
-# 14. Checkout Blueprint
+# 15. Checkout Blueprint
 
 Checkout harus:
 
@@ -746,31 +766,32 @@ Jangan percaya total dari client.
 
 ---
 
-# 15. Order Blueprint
+# 16. Order Blueprint
 
-Order lifecycle:
-
-```text
-PENDING_PAYMENT
-      ↓
-PAID
-      ↓
-PROCESSING
-      ↓
-PACKED
-      ↓
-SHIPPED
-      ↓
-DELIVERED
-```
-
-Alternative terminal states:
+Order menggunakan **tiga status field independen**, bukan satu state machine tunggal:
 
 ```text
-CANCELLED
-FAILED
-REFUNDED
+order.status              → pending → confirmed → completed
+                                            ↓
+                                        cancelled
+
+order.payment_status      → pending → paid → refunded
+                                   ↓
+                               failed
+
+order.fulfillment_status  → unfulfilled → processing → packed → shipped → delivered
+                                                              ↓
+                                                          cancelled
 ```
+
+Ketiganya berubah secara independen tetapi terikat aturan transisi bersama, bukan bebas tanpa aturan:
+
+- `order.status` menjadi `confirmed` hanya setelah `payment_status = paid`.
+- `order.status` menjadi `completed` hanya setelah `fulfillment_status = delivered`.
+- `order.status` dapat menjadi `cancelled` dari `pending`/`confirmed` mengikuti kebijakan pembatalan; saat itu terjadi, `fulfillment_status` turut di-set `cancelled` jika belum shipped.
+- `payment_status = refunded` tidak otomatis mengubah `fulfillment_status`.
+
+Skema enum final dan constraint database ada di `DATABASE_SCHEMA_LAKOO_v2.0.md` §24.
 
 ## Order Status History
 
@@ -793,7 +814,7 @@ Contoh:
 
 ---
 
-# 16. Payment Blueprint
+# 17. Payment Blueprint
 
 Payment adalah provider-independent.
 
@@ -831,7 +852,7 @@ Frontend tidak boleh menentukan order sebagai PAID.
 
 ---
 
-# 17. Shipping Blueprint
+# 18. Shipping Blueprint
 
 ```text
 ShippingService
@@ -855,7 +876,7 @@ Order domain hanya mengetahui interface ShippingService.
 
 ---
 
-# 18. Customer Blueprint
+# 19. Customer Blueprint
 
 Customer profile:
 
@@ -894,7 +915,7 @@ Tidak menyimpan password/token provider.
 
 ---
 
-# 19. Authentication Blueprint
+# 20. Authentication Blueprint
 
 ## Google
 
@@ -946,7 +967,7 @@ OTP:
 
 ---
 
-# 20. Account Linking
+# 21. Account Linking
 
 Account linking harus eksplisit.
 
@@ -966,7 +987,7 @@ Ownership harus diverifikasi.
 
 ---
 
-# 21. CRM Blueprint
+# 22. CRM Blueprint
 
 CRM terdiri dari:
 
@@ -996,7 +1017,7 @@ Timeline digunakan untuk merchant insight.
 
 ---
 
-# 22. Customer Segmentation
+# 23. Customer Segmentation
 
 Initial automated segments:
 
@@ -1022,7 +1043,7 @@ Rule engine harus dapat dikembangkan tanpa mengubah customer table.
 
 ---
 
-# 23. Marketing Blueprint
+# 24. Marketing Blueprint
 
 ## Coupon
 
@@ -1050,18 +1071,20 @@ Campaign tidak boleh mencampur logic transactional notification.
 
 ---
 
-# 24. Theme System Blueprint
+# 25. Theme System Blueprint
 
 Theme System adalah core differentiator.
 
+Model data final (4 tabel — lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §40-43):
+
 ```text
-Theme
- ├── Preset
- ├── Version
- ├── Store Theme
- ├── Draft
- └── Published
+theme_presets   → milik platform (Fashion, Minimal, Bold, UMKM)
+themes          → theme aktif milik store (preset_id, current_version_id)
+theme_versions  → immutable, published
+theme_drafts    → draft merchant yang sedang diedit
 ```
+
+Section homepage **tidak** disimpan sebagai tabel terpisah. Section disimpan sebagai array terstruktur di dalam `config_json` milik `theme_drafts`/`theme_versions` — lihat §29 dan `THEME_SYSTEM_LAKOO_v2.0.md` §49.
 
 ## Theme Layers
 
@@ -1079,7 +1102,7 @@ Rendered Storefront
 
 ---
 
-# 25. Theme Presets
+# 26. Theme Presets
 
 Initial presets:
 
@@ -1104,7 +1127,7 @@ Merchant dapat mengubah setelah preset diterapkan.
 
 ---
 
-# 26. Theme Customizer
+# 27. Theme Customizer
 
 Desktop:
 
@@ -1133,7 +1156,7 @@ Preview
 
 ---
 
-# 27. Theme Customizer Categories
+# 28. Theme Customizer Categories
 
 ## Branding
 
@@ -1187,7 +1210,7 @@ Preset-based.
 
 ---
 
-# 28. Homepage Section Engine
+# 29. Homepage Section Engine
 
 Section schema:
 
@@ -1222,7 +1245,7 @@ custom_html
 
 ---
 
-# 29. Section Visibility
+# 30. Section Visibility
 
 ```text
 BOTH
@@ -1241,7 +1264,7 @@ Mobile dan desktop dapat memiliki asset berbeda.
 
 ---
 
-# 30. Draft / Preview / Publish
+# 31. Draft / Preview / Publish
 
 Flow:
 
@@ -1265,7 +1288,7 @@ Preview harus menggunakan draft configuration.
 
 ---
 
-# 31. Theme Versioning
+# 32. Theme Versioning
 
 ```text
 Theme
@@ -1288,7 +1311,7 @@ diperlukan.
 
 ---
 
-# 32. Content Management
+# 33. Content Management
 
 Content domain:
 
@@ -1313,7 +1336,7 @@ Return Policy
 
 ---
 
-# 33. Notification Architecture
+# 34. Notification Architecture
 
 ```text
 Domain Event
@@ -1337,7 +1360,7 @@ Notifikasi tidak boleh memperlambat checkout.
 
 ---
 
-# 34. WhatsApp Notification
+# 35. WhatsApp Notification
 
 WhatsApp digunakan untuk transactional notification.
 
@@ -1360,7 +1383,7 @@ Provider:
 
 ---
 
-# 35. WhatsApp Invoice
+# 36. WhatsApp Invoice
 
 Flow:
 
@@ -1408,7 +1431,7 @@ jika provider mendukung.
 
 ---
 
-# 36. Notification Idempotency
+# 37. Notification Idempotency
 
 Satu event tidak boleh menghasilkan duplicate notification.
 
@@ -1438,7 +1461,7 @@ sesuai kebutuhan event.
 
 ---
 
-# 37. Notification Delivery State
+# 38. Notification Delivery State
 
 ```text
 QUEUED
@@ -1466,7 +1489,7 @@ Simpan:
 
 ---
 
-# 38. Invoice Architecture
+# 39. Invoice Architecture
 
 Invoice harus menjadi domain terpisah dari Order presentation.
 
@@ -1494,7 +1517,7 @@ Format final configurable.
 
 ---
 
-# 39. Storage Blueprint
+# 40. Storage Blueprint
 
 ```text
 Application
@@ -1536,7 +1559,7 @@ R2
 
 ---
 
-# 40. Domain & Custom Domain
+# 41. Domain & Custom Domain
 
 Domain model:
 
@@ -1550,12 +1573,14 @@ Domain
 └── verified_at
 ```
 
-Types:
+Types (nilai database — lowercase, sama persis di semua layer termasuk enum Dart):
 
 ```text
-SUBDOMAIN
-CUSTOM_DOMAIN
+subdomain
+custom_domain
 ```
+
+Setiap store **wajib** memiliki minimal satu row `subdomain` yang dibuat otomatis saat provisioning oleh `DomainService` (lihat §85). `custom_domain` bersifat opsional dan dapat menjadi premium feature.
 
 Resolution:
 
@@ -1571,7 +1596,7 @@ Custom domain dapat menjadi premium feature.
 
 ---
 
-# 41. Subscription Blueprint
+# 42. Subscription Blueprint
 
 Plan:
 
@@ -1601,7 +1626,7 @@ Suspension tidak langsung menghapus store/data.
 
 ---
 
-# 42. Usage Limits
+# 43. Usage Limits
 
 Feature entitlements harus berasal dari plan.
 
@@ -1632,7 +1657,7 @@ Jangan hard-code plan check di banyak halaman.
 
 ---
 
-# 43. Super Admin Blueprint
+# 44. Super Admin Blueprint
 
 Super Admin dashboard:
 
@@ -1673,7 +1698,7 @@ Email
 
 ---
 
-# 44. Security Blueprint
+# 45. Security Blueprint
 
 Security layers:
 
@@ -1714,7 +1739,7 @@ Minimum:
 
 ---
 
-# 45. Tenant Isolation Rules
+# 46. Tenant Isolation Rules
 
 Rule absolut:
 
@@ -1743,7 +1768,7 @@ Tenant A → cannot delete Tenant B
 
 ---
 
-# 46. Audit Log
+# 47. Audit Log
 
 Audit event minimal:
 
@@ -1776,7 +1801,7 @@ Audit log tidak boleh dapat diubah oleh Merchant.
 
 ---
 
-# 47. Backup & Recovery
+# 48. Backup & Recovery
 
 Production requirement:
 
@@ -1791,7 +1816,7 @@ RPO/RTO harus ditentukan sebelum production scale.
 
 ---
 
-# 48. Observability
+# 49. Observability
 
 Metrics:
 
@@ -1819,7 +1844,7 @@ payment_id = PAY_001
 
 ---
 
-# 49. Event-Driven Internal Workflow
+# 50. Event-Driven Internal Workflow
 
 Lakoo tidak harus menjadi event-sourcing system.
 
@@ -1845,7 +1870,7 @@ Event handler harus idempotent.
 
 ---
 
-# 50. Recommended Internal Events
+# 51. Recommended Internal Events
 
 ```text
 StoreCreated
@@ -1867,7 +1892,7 @@ ThemePublished
 
 ---
 
-# 51. API Boundary
+# 52. API Boundary
 
 API dikelompokkan berdasarkan domain:
 
@@ -1898,7 +1923,7 @@ Endpoint final ditentukan di API_SPEC.md.
 
 ---
 
-# 52. Flutter Navigation Blueprint
+# 53. Flutter Navigation Blueprint
 
 Use `go_router` with route groups:
 
@@ -1944,7 +1969,7 @@ Navigation must not recreate the entire application tree unnecessarily.
 
 ---
 
-# 53. Mobile-First Rules
+# 54. Mobile-First Rules
 
 Storefront:
 
@@ -1965,7 +1990,7 @@ Dashboard:
 
 ---
 
-# 54. Performance Rules
+# 55. Performance Rules
 
 Prioritas:
 
@@ -1990,7 +2015,7 @@ Teknik:
 
 ---
 
-# 55. SEO Blueprint
+# 56. SEO Blueprint
 
 Storefront harus mendukung:
 
@@ -2008,7 +2033,7 @@ Custom domain harus menghasilkan canonical URL yang benar.
 
 ---
 
-# 56. File & Image Rules
+# 57. File & Image Rules
 
 Allowed image formats:
 
@@ -2031,7 +2056,7 @@ Object key harus mengandung `store_id`.
 
 ---
 
-# 57. Onboarding Blueprint
+# 58. Onboarding Blueprint
 
 ```text
 Register
@@ -2074,7 +2099,7 @@ Target:
 
 ---
 
-# 58. Admin Onboarding Assistance
+# 59. Admin Onboarding Assistance
 
 Super Admin dapat melihat onboarding progress:
 
@@ -2094,46 +2119,65 @@ Ini membantu support dan activation analytics.
 
 ---
 
-# 59. Phase Dependency Map
+# 60. Phase Dependency Map
+
+Penomoran fase ini **identik** dengan `PRD_LAKOO_v2.0.md` §32 dan `MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md` §34. Ketiga dokumen wajib diperbarui bersamaan jika urutan berubah.
 
 ```text
 PHASE 0
-SaaS Foundation
+SaaS & Platform Foundation
        │
-       ├───────────────┐
-       ▼               ▼
-PHASE 1 Commerce   PHASE 2 Theme
-       │               │
-       └───────┬───────┘
-               ▼
-        PHASE 3 CRM
-               │
-               ▼
-        PHASE 4 Integration
-               │
-               ▼
-        PHASE 5 Monetization
-               │
-               ▼
-        PHASE 6 Scale
+       ▼
+PHASE 1
+Merchant Onboarding, Store & Theme Foundation
+       │
+       ▼
+PHASE 2
+Catalog & Inventory
+       │
+       ▼
+PHASE 3
+Commerce (Cart/Checkout/Orders/Payment/Shipping/Invoice)
+       │
+       ▼
+PHASE 4
+CRM & Marketing
+       │
+       ▼
+PHASE 5
+WhatsApp & Notification
+       │
+       ▼
+PHASE 6
+Advanced Theme Customizer
+       │
+       ▼
+PHASE 7
+Monetization & SaaS Operations
+       │
+       ▼
+PHASE 8
+Super Admin & Platform Operations
+       │
+       ▼
+PHASE 9
+Scale & Portability
 ```
+
+Theme Foundation sengaja masuk Phase 1 (bersama onboarding) karena merupakan core differentiator; Advanced Theme Customizer disempurnakan di Phase 6 setelah Commerce/CRM/WhatsApp stabil.
 
 ---
 
-# 60. Phase 0 Definition
+# 61. Phase 0 Definition — SaaS & Platform Foundation
 
 Output:
 
 - Project foundation.
-- TypeScript strictness.
-- Authentication.
-- Google OAuth.
-- WhatsApp OTP foundation.
+- Authentication (email/password, Google OAuth, WhatsApp OTP foundation).
 - User identity.
-- Tenant/store.
-- Store resolver.
 - Roles.
 - RLS.
+- RBAC.
 - Basic Super Admin.
 - Service layer.
 - Provider interfaces.
@@ -2146,7 +2190,31 @@ Tidak boleh membangun fitur commerce besar sebelum tenant isolation bekerja.
 
 ---
 
-# 61. Phase 1 Definition
+# 62. Phase 1 Definition — Merchant Onboarding, Store & Theme Foundation
+
+Output:
+
+- `MerchantOnboardingService` (orchestrates `TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`, `StoreDefaultsService`).
+- Dynamic tenant/store/subdomain provisioning.
+- Store resolver.
+- Store settings.
+- Theme presets, tokens, assignment, basic customization, preview foundation.
+
+Acceptance:
+
+```text
+User registers
+  ↓
+MerchantOnboardingService provisions Tenant + Owner Membership + Store + Subdomain + Subscription + Theme
+  ↓
+Merchant reaches Dashboard with a live (unpublished) store
+```
+
+Tenant B tidak boleh melihat data Tenant A. Retry onboarding tidak boleh membuat tenant/store duplikat (idempotency).
+
+---
+
+# 63. Phase 2 Definition — Catalog & Inventory
 
 Output:
 
@@ -2154,12 +2222,8 @@ Output:
 - Products.
 - Categories.
 - Variants.
-- Inventory.
-- Cart.
-- Checkout.
-- Orders.
-- Customers.
-- Basic merchant dashboard.
+- Inventory (on hand/reserved/available).
+- Inventory movements.
 
 Acceptance:
 
@@ -2168,51 +2232,39 @@ Merchant A
   ↓
 Create Product
   ↓
-Buyer purchases
-  ↓
-Order created
-  ↓
-Merchant sees order
+Product visible on Merchant A storefront only
 ```
-
-Tenant B tidak boleh melihat data Tenant A.
 
 ---
 
-# 62. Phase 2 Definition
+# 64. Phase 3 Definition — Commerce
 
 Output:
 
-- Theme presets.
-- Branding.
-- Colors.
-- Typography.
-- Header.
-- Navigation.
-- Homepage builder.
-- Footer.
-- Mobile settings.
-- Live preview.
-- Draft/publish.
-- Theme versioning.
+- Customers.
+- Cart.
+- Checkout.
+- Orders (status/payment_status/fulfillment_status — lihat §16).
+- Payment + webhook.
+- Shipping + tracking.
+- Invoice.
+- Basic merchant dashboard.
 
 Acceptance:
 
 ```text
-Merchant changes theme
- ↓
-Save Draft
- ↓
-Preview
- ↓
-Publish
- ↓
-Storefront changes
+Buyer purchases
+  ↓
+Order created (status=pending)
+  ↓
+Payment verified (payment_status=paid, status=confirmed)
+  ↓
+Merchant sees order
 ```
 
 ---
 
-# 63. Phase 3 Definition
+# 65. Phase 4 Definition — CRM & Marketing
 
 Output:
 
@@ -2238,15 +2290,13 @@ Merchant can target segment
 
 ---
 
-# 64. Phase 4 Definition
+# 66. Phase 5 Definition — WhatsApp & Notification
 
 Output:
 
-- Payment.
-- Webhook.
-- Shipping.
-- Tracking.
+- WhatsApp connection, templates.
 - WhatsApp transactional notification.
+- WhatsApp consent/opt-in tracking (`customer_consent_events`).
 - WhatsApp invoice.
 - Email.
 - In-app notification.
@@ -2257,18 +2307,46 @@ Acceptance:
 ```text
 Payment verified
  ↓
-Order PAID
+fulfillment_status updated
  ↓
 Invoice generated
  ↓
-WhatsApp notification sent
+WhatsApp notification sent (only if opt-in for marketing; transactional always allowed)
  ↓
 Delivery status recorded
 ```
 
 ---
 
-# 65. Phase 5 Definition
+# 67. Phase 6 Definition — Advanced Theme Customizer
+
+Output:
+
+- Full navigation builder.
+- Complete homepage section library.
+- Footer customizer.
+- Mobile customizer.
+- Live preview across devices.
+- Full draft/publish workflow.
+- Theme versioning + rollback.
+
+Acceptance:
+
+```text
+Merchant changes theme
+ ↓
+Save Draft
+ ↓
+Preview
+ ↓
+Publish
+ ↓
+Storefront changes (immutable version created)
+```
+
+---
+
+# 68. Phase 7 Definition — Monetization & SaaS Operations
 
 Output:
 
@@ -2276,8 +2354,8 @@ Output:
 - Trial.
 - Subscription.
 - Billing.
-- Usage limits.
-- Custom domain.
+- Usage limits (tenant-level quota).
+- Custom domain as premium add-on.
 - Tenant management.
 - Super Admin billing.
 
@@ -2295,7 +2373,20 @@ Features enabled
 
 ---
 
-# 66. Phase 6 Definition
+# 69. Phase 8 Definition — Super Admin & Platform Operations
+
+Output:
+
+- Store/tenant management.
+- User management.
+- Plan management.
+- Subscription management.
+- System health dashboard.
+- Audit log viewer.
+
+---
+
+# 70. Phase 9 Definition — Scale & Portability
 
 Output:
 
@@ -2307,11 +2398,11 @@ Output:
 - Cost optimization.
 - Optional self-hosted edition.
 
-No Phase 6 rewrite should require changing business domain logic.
+No Phase 9 rewrite should require changing business domain logic.
 
 ---
 
-# 67. Flutter Performance & Smoothness Standard
+# 71. Flutter Performance & Smoothness Standard
 
 Performance is a product requirement, not a later optimization task.
 
@@ -2375,7 +2466,7 @@ Retry
 Before release, test on representative Android/iOS mid-range devices using Flutter DevTools.
 
 
-# 67. Definition of Done
+# 72. Definition of Done
 
 Fitur tidak dianggap selesai hanya karena UI terlihat benar.
 
@@ -2413,7 +2504,7 @@ Quality
 
 ---
 
-# 68. Critical User Journeys
+# 73. Critical User Journeys
 
 ## Journey 1 — Merchant Signup
 
@@ -2481,7 +2572,7 @@ Google
 
 ---
 
-# 69. Critical Failure Scenarios
+# 74. Critical Failure Scenarios
 
 Lakoo harus memiliki behavior jelas ketika:
 
@@ -2524,7 +2615,7 @@ Do not partially process critical transaction
 
 ---
 
-# 70. Business Rules yang Tidak Boleh Dilakukan di Client
+# 75. Business Rules yang Tidak Boleh Dilakukan di Client
 
 Client tidak boleh menjadi sumber kebenaran untuk:
 
@@ -2542,7 +2633,7 @@ Semua harus diverifikasi server-side.
 
 ---
 
-# 71. Feature Flags
+# 76. Feature Flags
 
 Gunakan feature flag untuk:
 
@@ -2577,7 +2668,7 @@ ke seluruh codebase.
 
 ---
 
-# 72. Recommended Testing Pyramid
+# 77. Recommended Testing Pyramid
 
 ```text
               E2E
@@ -2609,7 +2700,7 @@ Critical security:
 
 ---
 
-# 73. Migration Strategy
+# 78. Migration Strategy
 
 Database:
 
@@ -2642,7 +2733,7 @@ Business logic tetap.
 
 ---
 
-# 74. Blueprint Constraints
+# 79. Blueprint Constraints
 
 Developer/AI coding agent tidak boleh:
 
@@ -2661,7 +2752,7 @@ Developer/AI coding agent tidak boleh:
 
 ---
 
-# 75. Prioritas Produk
+# 80. Prioritas Produk
 
 Urutan prioritas:
 
@@ -2680,7 +2771,7 @@ P2 — Self-hosted
 
 ---
 
-# 76. Modular Maintenance Rules
+# 81. Modular Maintenance Rules
 
 1. One feature owns its own business behavior.
 2. Shared code must be genuinely shared.
@@ -2701,15 +2792,16 @@ Recommended ownership:
 catalog       → product/category/variant
 inventory     → stock/reservation
 checkout      → pricing/checkout orchestration
-orders        → order lifecycle
+orders        → order lifecycle (status/payment_status/fulfillment_status)
 payment       → payment transaction
+domain        → subdomain/custom domain provisioning & resolution
 notification  → delivery channels
 theme         → theme schema/rendering
 subscription  → plan/entitlement
 ```
 
 
-# 76. Final Architecture Vision
+# 82. Final Architecture Vision
 
 ```text
                          Lakoo PLATFORM
@@ -2745,7 +2837,7 @@ subscription  → plan/entitlement
 
 ---
 
-# 77. Platform Strategy
+# 83. Platform Strategy
 
 Lakoo is **Flutter-first**.
 
@@ -2770,7 +2862,7 @@ PlatformService
 
 Public storefront SEO requirements must be evaluated independently from merchant/admin app UX. If SEO requires a specialized web rendering layer, it must consume the same backend/domain contracts and must not duplicate business logic.
 
-# 78. Blueprint Completion Criteria
+# 84. Blueprint Completion Criteria
 
 Blueprint dianggap siap diturunkan ke technical specification apabila:
 
@@ -2788,19 +2880,41 @@ Blueprint dianggap siap diturunkan ke technical specification apabila:
 Setelah ini, dokumen berikutnya adalah:
 
 ```text
-ARCHITECTURE.md
+ARCHITECTURE_LAKOO_v2.0.md
 ```
 
 yang akan mendefinisikan deployment topology, folder architecture final, module boundaries, request lifecycle, data access pattern, caching, queue/background jobs, environment variables, dan migration strategy secara teknis.
 
 ---
 
-## End of Blueprint
+# 85. Merchant Provisioning as a Core Module
 
+Merchant Onboarding adalah core module, bukan tambahan opsional:
+
+```text
+Authentication → MerchantOnboardingService → Tenant → Owner Membership → Store → Subdomain → Store Settings → Subscription → Theme Preset → Default Menu/Homepage → Dashboard
+```
+
+`MerchantOnboardingService` mengorkestrasi:
+
+```text
+MerchantOnboardingService
+├── TenantService
+├── MembershipService
+├── StoreService
+├── DomainService
+├── SubscriptionService
+├── ThemeService
+└── StoreDefaultsService
+```
+
+`DomainService` membuat subdomain default (`{slug}.mazea.id`) sebagai bagian dari provisioning — bukan langkah terpisah yang bisa diabaikan, karena Store Resolver (§5) bergantung pada row `domains` yang valid untuk setiap store.
+
+Self-registration dan Super Admin merchant creation **wajib** menggunakan workflow provisioning yang sama. MVP dapat menegakkan satu store per tenant sebagai kebijakan bisnis, bukan sebagai asumsi hardcoded di database. Detail lengkap flow, idempotency, dan recovery ada di `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
 
 ---
 
-# 79. Final Direction
+# 86. Final Direction
 
 Lakoo is not designed as a monolithic UI project.
 
@@ -2826,12 +2940,6 @@ The primary engineering objective is:
 
 > **Fast to use, easy to extend, easy to maintain, and safe to scale.**
 
-# REVISION — MERCHANT PROVISIONING BLUEPRINT
+---
 
-Add Merchant Onboarding as a core module:
-
-```text
-Authentication → Merchant Onboarding → Tenant → Owner Membership → Store → Store Settings → Subscription → Theme Preset → Default Menu/Homepage → Dashboard
-```
-
-Use `MerchantOnboardingService` to orchestrate `TenantService`, `MembershipService`, `StoreService`, `SubscriptionService`, `ThemeService`, and `StoreDefaultsService`. Self-registration and Super Admin merchant creation must reuse the same provisioning workflow. MVP may enforce one store per tenant as a business policy, not as a hardcoded database assumption.
+## End of Blueprint

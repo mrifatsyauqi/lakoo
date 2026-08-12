@@ -1,7 +1,7 @@
 # LAKOO — DATABASE SCHEMA BLUEPRINT
 
-**Version:** 1.1  
-**Status:** Database Architecture Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo  
 **Database:** PostgreSQL / Supabase initial implementation
 
@@ -465,6 +465,9 @@ customers
 ├── whatsapp_number
 ├── phone
 ├── status
+├── whatsapp_opt_in
+├── whatsapp_opt_in_at
+├── whatsapp_opt_out_at
 ├── total_orders
 ├── total_spent
 ├── last_order_at
@@ -473,6 +476,32 @@ customers
 ```
 
 `user_id` is nullable because guest customers may exist.
+
+`whatsapp_opt_in` (boolean, default `false`) gates **marketing** campaign delivery only (`PRD_LAKOO_v2.0.md` §17.4) — it must be `true` before a customer receives a `campaigns` message on the `whatsapp` channel. Transactional notifications (order/payment/shipping/invoice) are not gated by this flag, since they are a direct consequence of a transaction the customer initiated.
+
+For a full, append-only audit trail of consent changes (not just the current boolean state), see `customer_consent_events` below.
+
+---
+
+# 17.1 CUSTOMER CONSENT EVENTS
+
+```text
+customer_consent_events
+├── id
+├── customer_id
+├── channel
+├── consent_type
+├── status
+├── source
+└── created_at
+```
+
+`channel`: `whatsapp`, `email`.
+`consent_type`: `marketing`, `transactional`.
+`status`: `granted`, `revoked`.
+`source`: e.g. `checkout_form`, `account_settings`, `whatsapp_reply`.
+
+Every change to `customers.whatsapp_opt_in` must write a corresponding row here, so the platform can prove **when** consent was granted, **for which channel**, and **from what source** — a plain boolean alone is not sufficient evidence of compliant opt-in.
 
 ---
 
@@ -639,17 +668,51 @@ orders
 └── updated_at
 ```
 
-Recommended status:
+Orders use **three independent status enums**, not one merged state machine. This is intentional: payment and fulfillment change independently and are not always in sync. `PRD_LAKOO_v2.0.md` §8.1 and `BLUEPRINT_LAKOO_v2.0.md` §16 define the same three enums identically — keep all three documents synchronized if this changes.
+
+`status`:
 
 ```text
 pending
 confirmed
+completed
+cancelled
+```
+
+`payment_status`:
+
+```text
+pending
+paid
+failed
+refunded
+```
+
+`fulfillment_status`:
+
+```text
+unfulfilled
 processing
 packed
 shipped
 delivered
 cancelled
-refunded
+```
+
+Transition rules (enforced in the application/domain layer, not just as a UI convention):
+
+- `status` moves to `confirmed` only after `payment_status = paid`.
+- `status` moves to `completed` only after `fulfillment_status = delivered`.
+- `status` may move to `cancelled` from `pending`/`confirmed`; when this happens, `fulfillment_status` is also set to `cancelled` if shipping had not started.
+- `payment_status = refunded` does not automatically change `fulfillment_status`.
+- `payment_status = failed` keeps `status = pending` (the order is not confirmed).
+
+Example valid combination:
+
+```text
+status: confirmed
+payment_status: paid
+fulfillment_status: processing
 ```
 
 Unique:
@@ -798,10 +861,27 @@ invoices
 ├── shipping_total
 ├── grand_total
 ├── issued_at
-├── pdf_url
+├── pdf_object_key
+├── pdf_generated_at
 ├── created_at
 └── updated_at
 ```
+
+Do not persist a permanent signed URL. `pdf_object_key` is the stable R2 object path (never expires); the actual downloadable/secure URL is generated **on demand**:
+
+```text
+Request Invoice
+ ↓
+Authorize (customer owns order OR merchant owns store)
+ ↓
+Generate Signed URL from pdf_object_key
+ ↓
+Short expiration (e.g. 15 minutes)
+ ↓
+Return URL
+```
+
+This avoids storing a URL that can silently expire or leak if the row is ever exposed. See `API_SPEC_LAKOO_v2.0.md` §35 "Download / Signed URL".
 
 Unique:
 
@@ -1047,14 +1127,35 @@ email
 
 ---
 
-# 40. THEMES
+# 40. THEME PRESETS
+
+Platform-owned data (not tenant-scoped). Seeded/managed by Lakoo, not by merchants.
+
+```text
+theme_presets
+├── id
+├── slug
+├── name
+├── default_config_json
+├── status
+├── created_at
+└── updated_at
+```
+
+`slug` is the stable business identifier referenced during onboarding (e.g. `fashion`, `minimal`, `bold`, `umkm`) — never reference a preset by a hardcoded UUID.
+
+---
+
+# 41. THEMES
+
+The active theme assignment for a store. This table is the final, authoritative model — it replaces earlier drafts that considered a separate `store_themes` linking table; `themes` already carries `store_id` directly, so no extra linking table is needed.
 
 ```text
 themes
 ├── id
 ├── store_id
+├── preset_id
 ├── name
-├── preset
 ├── status
 ├── current_version_id
 ├── created_at
@@ -1069,9 +1170,27 @@ published
 archived
 ```
 
+Constraints:
+
+```text
+themes.store_id → stores.id
+themes.preset_id → theme_presets.id
+themes.current_version_id → theme_versions.id
+```
+
+Recommended unique:
+
+```text
+unique(store_id)
+```
+
+(MVP: one active theme per store.)
+
 ---
 
-# 41. THEME VERSIONS
+# 42. THEME VERSIONS
+
+Immutable, published snapshots. Created only when a merchant publishes.
 
 ```text
 theme_versions
@@ -1079,18 +1198,67 @@ theme_versions
 ├── theme_id
 ├── version_number
 ├── config_json
-├── status
 ├── published_at
 ├── created_by
 ├── created_at
 └── updated_at
 ```
 
-A published version must remain immutable.
+A published version must remain immutable — never `UPDATE` a row in this table after creation. Rollback creates a **new** version whose `config_json` is copied from an older one; it never mutates the old row.
+
+`config_json` contains the full resolved theme configuration, including homepage sections as a structured array:
+
+```json
+{
+  "branding": {},
+  "colors": {},
+  "typography": {},
+  "header": {},
+  "sections": [
+    { "id": "hero-1", "type": "hero", "enabled": true, "order": 1, "visibility": {}, "settings": {} }
+  ],
+  "footer": {},
+  "mobile": {}
+}
+```
+
+There is **no separate `theme_sections` table**. Sections live inside `config_json.sections` as a structured array — this keeps section types extensible (new section types) without a schema migration. See `THEME_SYSTEM_LAKOO_v2.0.md` §12-13 and §49 for the full section schema.
 
 ---
 
-# 42. PAGES
+# 43. THEME DRAFTS
+
+Mutable working copy a merchant edits before publishing. Editing a draft never changes the live storefront, which continues to read `themes.current_version_id → theme_versions`.
+
+```text
+theme_drafts
+├── id
+├── theme_id
+├── config_json
+├── updated_by
+├── created_at
+└── updated_at
+```
+
+Constraints:
+
+```text
+theme_drafts.theme_id → themes.id
+```
+
+Recommended unique:
+
+```text
+unique(theme_id)
+```
+
+(MVP: one draft per theme — no concurrent multi-draft editing.)
+
+Publish flow: `theme_drafts.config_json` is validated, then copied into a new `theme_versions` row, and `themes.current_version_id` is updated to point at it. The draft row is not deleted — it remains the starting point for the next edit session.
+
+---
+
+# 44. PAGES
 
 ```text
 pages
@@ -1109,7 +1277,7 @@ pages
 
 ---
 
-# 43. MENUS
+# 45. MENUS
 
 ```text
 menus
@@ -1139,7 +1307,7 @@ menu_items
 
 ---
 
-# 44. DOMAINS
+# 46. DOMAINS
 
 ```text
 domains
@@ -1155,16 +1323,25 @@ domains
 └── updated_at
 ```
 
-Types:
+Types (canonical lowercase value, identical across database, API payloads, and Dart enum — see `BLUEPRINT_LAKOO_v2.0.md` §41):
 
 ```text
-lakoo_subdomain
+subdomain
 custom_domain
+```
+
+Every store must have exactly one `subdomain` row created automatically by `DomainService` during onboarding (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). `custom_domain` rows are optional and added later by the merchant.
+
+Recommended unique:
+
+```text
+unique(domain)
+unique(store_id) where type = 'subdomain'
 ```
 
 ---
 
-# 45. PLANS
+# 47. PLANS
 
 ```text
 plans
@@ -1186,7 +1363,7 @@ Plans are platform-level data, not tenant data.
 
 ---
 
-# 46. SUBSCRIPTIONS
+# 48. SUBSCRIPTIONS
 
 ```text
 subscriptions
@@ -1219,7 +1396,7 @@ expired
 
 ---
 
-# 47. SUBSCRIPTION USAGE
+# 49. SUBSCRIPTION USAGE
 
 ```text
 subscription_usage
@@ -1244,9 +1421,11 @@ domains
 campaigns
 ```
 
+**Quota scope decision:** usage is aggregated and enforced at `tenant_id`, not `store_id` — `subscription_usage.tenant_id` is deliberate, matching `subscriptions.tenant_id` (§48). For MVP (`1 Tenant = 1 Store`) this is equivalent to a per-store limit, but the decision is made explicit now: when multi-store ships, `max_products`/`storage_limit`/etc. remain a single quota shared across **all stores** owned by the tenant, not a separate quota per store. If a future plan needs per-store limits, that requires a new plan field and is an explicit product decision, not an accidental side effect of this table's grain.
+
 ---
 
-# 48. AUDIT LOGS
+# 50. AUDIT LOGS
 
 ```text
 audit_logs
@@ -1267,7 +1446,7 @@ Super Admin actions may have nullable tenant/store IDs.
 
 ---
 
-# 49. DOMAIN EVENTS
+# 51. DOMAIN EVENTS
 
 For durable asynchronous processing:
 
@@ -1298,7 +1477,7 @@ failed
 
 ---
 
-# 50. IDEMPOTENCY KEYS
+# 52. IDEMPOTENCY KEYS
 
 For critical operations:
 
@@ -1319,16 +1498,31 @@ Unique:
 (scope, key)
 ```
 
-Use for operations such as:
+`scope` values (finalized — use these exact strings, do not invent per-feature variants):
 
-- Payment
-- Order creation
-- Webhooks
-- Invoice generation
+```text
+merchant_onboarding
+checkout
+payment_creation
+invoice_generation
+subscription_operation
+message_sending
+```
+
+`key` is the client-supplied `Idempotency-Key` header value. On a repeated request with the same `(scope, key)`, the server must return `response_json` from the first successful attempt rather than re-executing the operation.
+
+**This is a distinct mechanism from webhook event deduplication.** Do not use `idempotency_keys` for provider webhooks — those use the unique `(provider, provider_event_id)` constraint on `payment_events` (§28) instead. The two solve different problems:
+
+```text
+idempotency_keys   → protects against the CLIENT retrying the same logical request
+payment_events     → protects against the PROVIDER redelivering the same webhook event
+```
+
+A checkout retried twice by a flaky mobile connection is an `idempotency_keys` case. A payment gateway redelivering the same webhook after a slow response is a `payment_events` case. Neither table should be repurposed to solve the other's problem.
 
 ---
 
-# 51. RLS STRATEGY
+# 53. RLS STRATEGY
 
 If Supabase is used, RLS must be enabled for tenant-owned tables.
 
@@ -1358,7 +1552,7 @@ in a client request.
 
 ---
 
-# 52. TENANT OWNERSHIP
+# 54. TENANT OWNERSHIP
 
 Tenant-owned tables generally require:
 
@@ -1383,7 +1577,7 @@ The database must validate that the store belongs to the tenant.
 
 ---
 
-# 53. DATA SNAPSHOTS
+# 55. DATA SNAPSHOTS
 
 Transactional records must preserve historical information.
 
@@ -1401,7 +1595,7 @@ Do not depend entirely on mutable master records to render historical orders.
 
 ---
 
-# 54. MONEY STORAGE
+# 56. MONEY STORAGE
 
 Use `numeric`, not floating point.
 
@@ -1421,7 +1615,7 @@ IDR
 
 ---
 
-# 55. SOFT DELETE
+# 57. SOFT DELETE
 
 Use `deleted_at` selectively.
 
@@ -1437,7 +1631,7 @@ Avoid soft delete on transactional records such as completed payments/orders unl
 
 ---
 
-# 56. INDEXING STRATEGY
+# 58. INDEXING STRATEGY
 
 Every tenant/store query should be considered for composite indexes.
 
@@ -1457,7 +1651,7 @@ Do not create indexes blindly. Validate with query patterns and database explain
 
 ---
 
-# 57. CONSTRAINTS
+# 59. CONSTRAINTS
 
 Use database constraints for:
 
@@ -1471,7 +1665,7 @@ Database constraints are a defense layer, not a replacement for domain validatio
 
 ---
 
-# 58. MIGRATIONS
+# 60. MIGRATIONS
 
 All schema changes must be migration-based.
 
@@ -1487,7 +1681,7 @@ Migration rules:
 
 ---
 
-# 59. SEED DATA
+# 61. SEED DATA
 
 Development seed data should include:
 
@@ -1506,7 +1700,7 @@ Never use real customer data.
 
 ---
 
-# 60. BACKUP & RECOVERY
+# 62. BACKUP & RECOVERY
 
 Database must have:
 
@@ -1520,7 +1714,7 @@ Backup strategy must be verified before production launch.
 
 ---
 
-# 61. DATABASE SECURITY RULES
+# 63. DATABASE SECURITY RULES
 
 Never store:
 
@@ -1534,7 +1728,7 @@ Secrets belong in secure server-side configuration/secret management.
 
 ---
 
-# 62. FUTURE MIGRATION
+# 64. FUTURE MIGRATION
 
 Initial:
 
@@ -1556,7 +1750,7 @@ Do not introduce provider-specific database features unless they provide clear v
 
 ---
 
-# 63. DATABASE DEFINITION OF DONE
+# 65. DATABASE DEFINITION OF DONE
 
 A schema change is complete when:
 
@@ -1573,12 +1767,12 @@ A schema change is complete when:
 
 ---
 
-# 64. NEXT DOCUMENT
+# 66. NEXT DOCUMENT
 
-After this document is approved, create:
+After this document, read:
 
 ```text
-API_SPEC_LAKOO.md
+API_SPEC_LAKOO_v2.0.md
 ```
 
 API specification should define:
@@ -1600,7 +1794,7 @@ API specification should define:
 
 ---
 
-# 65. FINAL DATABASE VISION
+# 67. FINAL DATABASE VISION
 
 Lakoo database architecture must remain:
 
@@ -1624,14 +1818,16 @@ Primary principle:
 
 > **Protect tenant data, preserve transaction history, and keep the schema understandable.**
 
-# REVISION — DYNAMIC TENANT PROVISIONING
+# 68. DYNAMIC TENANT PROVISIONING
 
-Merchant creation is database-driven. Provisioning creates/configures `tenants`, `memberships` (owner), `stores`, `store_settings`, `subscriptions`, `themes`, `theme_versions`, and default menu/homepage configuration. Plans come from `plans`; theme presets come from platform configuration. Never hardcode UUIDs.
+Merchant creation is database-driven. Provisioning creates/configures `tenants`, `memberships` (owner), `stores`, `domains` (default subdomain — see §46), `store_settings`, `subscriptions`, `themes`, `theme_drafts`, `theme_versions`, and default menu/homepage configuration. Plans come from `plans`; theme presets come from `theme_presets`. Never hardcode UUIDs. Full flow: `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
 
 Recommended constraints:
 ```text
 unique(tenant_id, user_id) on memberships
 unique(tenant_id, slug) on stores
+unique(domain) on domains
+unique(store_id) where type = 'subdomain' on domains
 ```
 
-MVP may enforce one store per tenant through application policy. Use a transaction for local provisioning where practical; external provider actions require retry/recovery.
+MVP may enforce one store per tenant through application policy. Use a transaction for local provisioning where practical; external provider actions require retry/recovery. Onboarding idempotency uses `idempotency_keys` with `scope = merchant_onboarding` (§52).

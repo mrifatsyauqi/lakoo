@@ -1,9 +1,9 @@
 # Product Requirements Document (PRD)
 ## Lakoo — Fashion Store SaaS Platform
 
-**Versi:** 1.3  
-**Tanggal:** 10 Agustus 2026  
-**Status:** Revised Draft — Lakoo Flutter & Modular Architecture
+**Versi:** 2.0  
+**Tanggal:** 12 Agustus 2026  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth
 
 ---
 
@@ -415,27 +415,29 @@ Dukungan:
 
 ### Order & Tracking
 
-Status minimal:
+Order status **bukan satu field tunggal**. Order memiliki tiga status independen namun saling terkait:
 
 ```text
-Pending Payment
-      ↓
-Paid
-      ↓
-Processing
-      ↓
-Packed
-      ↓
-Shipped
-      ↓
-Delivered
+order.status              → pending / confirmed / completed / cancelled
+order.payment_status      → pending / paid / failed / refunded
+order.fulfillment_status  → unfulfilled / processing / packed / shipped / delivered / cancelled
 ```
 
-Status tambahan:
+Alasan pemisahan ini: status pembayaran dan status pengiriman berubah secara independen dan tidak selalu sinkron. Contoh kombinasi valid:
 
-- Cancelled
-- Failed
-- Refunded
+```text
+status: confirmed
+payment_status: paid
+fulfillment_status: processing
+```
+
+```text
+status: cancelled
+payment_status: paid
+fulfillment_status: cancelled
+```
+
+Aturan transisi lengkap dan kombinasi yang diperbolehkan didefinisikan di `DATABASE_SCHEMA_LAKOO_v2.0.md` §24 dan wajib divalidasi di service layer — ketiga status bukan tiga state machine independen tanpa aturan.
 
 Fitur:
 
@@ -1038,7 +1040,8 @@ Jangan mengirim credential, secret, atau data sensitif yang tidak diperlukan mel
 - Penggunaan WhatsApp harus mengikuti consent/opt-in dan kebijakan WhatsApp Business Platform yang berlaku.
 - Transactional messages dan marketing messages harus dibedakan.
 - Campaign marketing tidak boleh otomatis menggunakan jalur transactional notification.
-- Template/message category, opt-in, dan delivery status harus dapat dicatat.
+- Template/message category, opt-in, dan delivery status harus dapat dicatat. Status opt-in disimpan pada `customers.whatsapp_opt_in` (+ `whatsapp_opt_in_at`/`whatsapp_opt_out_at`), dan setiap perubahan consent dicatat sebagai audit trail di tabel `customer_consent_events` (lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §17).
+- Campaign marketing via WhatsApp hanya boleh dikirim ke customer dengan `whatsapp_opt_in = true`. Transactional notification (order/payment/shipping) tidak memerlukan opt-in eksplisit karena merupakan bagian dari transaksi yang sudah disetujui customer.
 - Jika WhatsApp gagal, order tidak boleh dianggap gagal; gunakan fallback seperti email atau in-app notification jika tersedia.
 
 ### 17.5 Notification Log
@@ -1235,11 +1238,14 @@ Data harus mempunyai retention policy yang jelas.
 
 ```text
 users
+tenants
+memberships
 stores
-store_members
 store_settings
 domains
 ```
+
+`tenants` adalah SaaS isolation boundary utama. `memberships` menghubungkan `users` ke `tenants` dengan role (`owner`, `admin`, `staff`). `stores` adalah storefront milik sebuah tenant — lihat §4 dan `DATABASE_SCHEMA_LAKOO_v2.0.md`.
 
 ### Catalog
 
@@ -1725,7 +1731,7 @@ lib/
 
 Backend/domain services remain independent from Flutter UI.
 
-# 30. UX & Design Principles
+# 31. UX & Design Principles
 
 ## Storefront
 
@@ -1776,7 +1782,7 @@ Tetap:
 
 ---
 
-# 31. Onboarding Merchant
+# 32. Onboarding Merchant
 
 Flow target:
 
@@ -1810,63 +1816,67 @@ Target:
 
 ---
 
-# 32. Roadmap Pengembangan
+# 33. Roadmap Pengembangan
 
-## Phase 0 — SaaS Foundation
+Penomoran fase berikut adalah **satu-satunya urutan implementasi kanonik** dan digunakan identik di `MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md` §34. Kedua dokumen tidak boleh berbeda urutan — jika salah satu direvisi, dokumen yang lain wajib diperbarui bersamaan.
+
+Theme System dipindahkan lebih awal (Phase 1, digabung dengan Merchant/Store Onboarding) karena Theme Customizer adalah core differentiator produk (lihat §1). Namun hanya **Theme Foundation** yang masuk Phase 1 — Advanced Theme Customizer (navigation builder penuh, mobile customizer, rollback) baru disempurnakan di Phase 6 setelah Commerce, CRM, dan WhatsApp stabil, agar Phase 1 tidak menjadi terlalu besar.
+
+## Phase 0 — SaaS & Platform Foundation
 
 Output:
 
 - Flutter project foundation.
 - Modular architecture foundation.
 - Design system foundation.
-- Authentication.
-- Email/password authentication.
-- Google Sign-In.
-- WhatsApp OTP authentication foundation.
+- Authentication (email/password, Google Sign-In, WhatsApp OTP foundation).
 - Secure account linking.
 - User roles.
-- Tenant/store creation.
-- Store resolver.
-- `store_id` architecture.
 - RLS.
 - RBAC.
 - Basic Super Admin.
 - Security foundation.
 - Service/repository structure.
 
-## Phase 1 — Commerce Core
+## Phase 1 — Merchant Onboarding, Store & Theme Foundation
 
 Output:
 
-- Storefront.
+- `MerchantOnboardingService` (lihat `MERCHANT_ONBOARDING_LAKOO_v2.0.md`).
+- Dynamic tenant/store/domain provisioning (tidak ada ID hardcoded).
+- Store resolver (subdomain + custom domain).
+- Store settings.
+- Theme presets (platform data).
+- Theme tokens (colors, typography, layout).
+- Theme assignment saat onboarding.
+- Basic branding customization.
+- Preview foundation (belum full customizer).
+
+## Phase 2 — Catalog & Inventory
+
+Output:
+
+- Storefront shell.
 - Products.
 - Categories.
 - Variants.
-- Inventory.
-- Cart.
-- Checkout.
-- Orders.
-- Customers.
-- Basic merchant dashboard.
+- Inventory (on hand/reserved/available).
+- Inventory movements.
 
-## Phase 2 — Theme System
+## Phase 3 — Commerce
 
 Output:
 
-- Theme presets.
-- Branding.
-- Colors.
-- Typography.
-- Header.
-- Navigation builder.
-- Homepage sections.
-- Footer.
-- Mobile customizer.
-- Live preview.
-- Draft/Publish.
-- Theme versioning.
+- Customers.
+- Cart.
+- Checkout.
+- Orders (status/payment_status/fulfillment_status).
+- Payment gateway + webhook.
+- Shipping + tracking.
+- Invoice.
+- Basic merchant dashboard.
 
-## Phase 3 — CRM & Marketing
+## Phase 4 — CRM & Marketing
 
 Output:
 
@@ -1879,22 +1889,32 @@ Output:
 - Campaign foundation.
 - Basic analytics.
 
-## Phase 4 — Commerce Integration
+## Phase 5 — WhatsApp & Notification
 
 Output:
 
-- Payment gateway.
-- Payment webhook.
-- Shipping.
-- Tracking.
-- WhatsApp transactional notification.
-- WhatsApp invoice delivery.
+- WhatsApp connection.
+- WhatsApp templates.
+- WhatsApp transactional notification (order/payment/shipping/invoice).
+- WhatsApp consent/opt-in tracking.
 - Email.
 - In-app notifications.
 - Notification delivery log.
 - Notification retry/queue.
 
-## Phase 5 — Monetization & SaaS Operations
+## Phase 6 — Advanced Theme Customizer
+
+Output:
+
+- Full navigation builder.
+- Homepage section library lengkap.
+- Footer customizer.
+- Mobile customizer.
+- Live preview lintas device.
+- Draft/Publish penuh.
+- Theme versioning + rollback.
+
+## Phase 7 — Monetization & SaaS Operations
 
 Output:
 
@@ -1902,13 +1922,24 @@ Output:
 - Trial.
 - Subscription.
 - Billing.
-- Usage limits.
-- Custom domains.
+- Usage limits (tenant-level quota — lihat §21).
+- Custom domains sebagai add-on premium.
 - Merchant subscription management.
 - Super Admin billing management.
 - Suspension/grace-period workflow.
 
-## Phase 6 — Scale & Portability
+## Phase 8 — Super Admin & Platform Operations
+
+Output:
+
+- Store/tenant management penuh.
+- User management.
+- Plan management.
+- Subscription management.
+- System health dashboard.
+- Audit log viewer.
+
+## Phase 9 — Scale & Portability
 
 Output:
 
@@ -1921,7 +1952,7 @@ Output:
 
 ---
 
-# 33. Success Metrics
+# 34. Success Metrics
 
 | Metric | Target Awal |
 |---|---|
@@ -1939,7 +1970,7 @@ Target dapat direvisi berdasarkan data production.
 
 ---
 
-# 34. Risiko & Mitigasi
+# 35. Risiko & Mitigasi
 
 | Risiko | Mitigasi |
 |---|---|
@@ -1956,7 +1987,7 @@ Target dapat direvisi berdasarkan data production.
 
 ---
 
-# 35. Pricing & Business Model — Initial Direction
+# 36. Pricing & Business Model — Initial Direction
 
 Model utama:
 
@@ -1990,7 +2021,7 @@ Transaction fee tidak menjadi model utama sampai ada alasan bisnis dan data yang
 
 ---
 
-# 36. Open Questions
+# 37. Open Questions
 
 Hal yang tetap perlu divalidasi sebelum production:
 
@@ -2013,7 +2044,7 @@ Hal yang tetap perlu divalidasi sebelum production:
 
 ---
 
-# 37. Definition of Done — Prinsip Umum
+# 38. Definition of Done — Prinsip Umum
 
 Fitur dianggap selesai jika:
 
@@ -2034,29 +2065,25 @@ Fitur dianggap selesai jika:
 
 ---
 
-## 38. Dokumentasi Turunan
+## 39. Dokumentasi Turunan
 
-PRD ini menjadi sumber requirement produk.
-
-Dokumen berikut harus dibuat setelah PRD disetujui:
+PRD ini menjadi sumber requirement produk. Dokumen berikut adalah **Architecture Baseline v2.0** — satu paket dokumen yang konsisten dan menjadi source of truth tunggal untuk implementasi:
 
 ```text
 /docs
-├── PRD.md
-├── BLUEPRINT.md
-├── ARCHITECTURE.md
-├── FLUTTER_ARCHITECTURE.md
-├── DATABASE_SCHEMA.md
-├── SECURITY.md
-├── API_SPEC.md
-├── THEME_SYSTEM.md
-├── UX_GUIDELINES.md
-├── DEVELOPMENT_RULES.md
-├── PERFORMANCE.md
-└── ROADMAP.md
+├── PRD_LAKOO_v2.0.md
+├── BLUEPRINT_LAKOO_v2.0.md
+├── ARCHITECTURE_LAKOO_v2.0.md
+├── MERCHANT_ONBOARDING_LAKOO_v2.0.md
+├── DATABASE_SCHEMA_LAKOO_v2.0.md
+├── API_SPEC_LAKOO_v2.0.md
+├── THEME_SYSTEM_LAKOO_v2.0.md
+├── SECURITY_LAKOO_v2.0.md
+├── DEVELOPMENT_RULES_LAKOO_v2.0.md
+└── MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
 ```
 
-Urutan kerja:
+Urutan baca wajib (identik dengan `DEVELOPMENT_RULES_LAKOO_v2.0.md` §2):
 
 ```text
 PRD
@@ -2065,25 +2092,29 @@ Blueprint
  ↓
 Architecture
  ↓
+Merchant Onboarding
+ ↓
 Database Schema
  ↓
-Technical Specification
+API Spec
  ↓
-Sprint Plan
+Theme System
  ↓
-Implementation
+Security
  ↓
-Testing
+Development Rules
  ↓
-Deployment
+Master Implementation Prompt
 ```
+
+`MERCHANT_ONBOARDING` sengaja diletakkan sebelum `DATABASE_SCHEMA` dan `API_SPEC` karena ia menjelaskan **bagaimana tenant/store dibuat**, yang kemudian tercermin langsung dalam desain tabel dan endpoint provisioning.
 
 ---
 
-**Dokumen ini adalah PRD produk, bukan technical implementation specification.** Keputusan detail seperti schema SQL final, endpoint API, component architecture, deployment topology, dan migration procedure harus diturunkan dalam dokumen teknis setelah PRD disetujui.
+**Dokumen ini adalah PRD produk, bukan technical implementation specification.** Keputusan detail seperti schema SQL final, endpoint API, component architecture, deployment topology, dan migration procedure diturunkan dalam dokumen teknis pada paket yang sama.
 
-# REVISION — DYNAMIC MERCHANT / TENANT ONBOARDING
+# 40. Dynamic Merchant / Tenant Onboarding (Mandatory)
 
-Merchant creation is a core SaaS capability and must never require source-code changes. The product now explicitly requires self-service merchant registration, dynamic tenant creation, automatic owner membership, dynamic store provisioning, dynamic subscription/plan assignment, dynamic theme preset assignment, default store configuration provisioning, onboarding status/recovery, duplicate onboarding protection, and future multi-store readiness.
+Merchant creation adalah core SaaS capability dan **tidak boleh pernah** memerlukan perubahan source code. Produk mewajibkan self-service merchant registration, dynamic tenant creation, automatic owner membership, dynamic store provisioning, dynamic subdomain provisioning, dynamic subscription/plan assignment, dynamic theme preset assignment, default store configuration provisioning, onboarding status/recovery, duplicate onboarding protection, dan kesiapan multi-store di masa depan.
 
-Initial policy may be `1 User → 1 Tenant → 1 Store`, but the architecture must support `1 Tenant → Multiple Stores`. Merchant-specific tenant/store/plan/theme UUIDs must never be hardcoded.
+Kebijakan awal adalah `1 User → 1 Tenant → 1 Store`, tetapi arsitektur database dan service **wajib** mendukung `1 Tenant → Multiple Stores` tanpa rewrite. UUID tenant/store/plan/theme milik merchant tertentu tidak boleh pernah di-hardcode. Detail lengkap flow provisioning ada di `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.

@@ -1,7 +1,7 @@
 # LAKOO — THEME SYSTEM
 
-**Version:** 1.1  
-**Status:** Theme Architecture Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo  
 **Purpose:** Define the architecture, data model, customization rules, rendering strategy, versioning, preview, and publishing flow for the Lakoo Store Theme System.
 
@@ -1096,26 +1096,30 @@ GET    /theme-presets/{preset_id}
 POST   /stores/{store_id}/theme/apply-preset
 ```
 
-Versioning and authorization follow `API_SPEC_LAKOO_v1.0.md`.
+Versioning and authorization follow `API_SPEC_LAKOO_v2.0.md`.
 
 ---
 
 # 49. THEME DATA OWNERSHIP
 
-Theme configuration belongs to the store.
+Theme configuration belongs to the store. Platform presets belong to Lakoo.
 
-Platform presets belong to Lakoo.
+This is the **final, authoritative data model** — four tables, not five. It supersedes any earlier draft that listed a separate `store_themes` linking table or a standalone `theme_sections` table:
 
 ```text
 Platform
-├── Theme Presets
-│
-└── Tenant
-    └── Store
-        └── Theme
-            ├── Draft
-            └── Published Versions
+└── theme_presets            (platform-owned: fashion, minimal, bold, umkm)
+
+Tenant
+└── Store
+    └── themes               (one row per store: preset_id, current_version_id)
+        ├── theme_drafts     (mutable, one per theme, editing surface)
+        └── theme_versions   (immutable, one row per publish, source of truth for live storefront)
 ```
+
+`store_themes` does not exist — `themes.store_id` already links a theme directly to its store, so a separate linking table adds no value. `theme_sections` does not exist as a table — homepage/product/footer sections are a structured array inside `theme_drafts.config_json` and `theme_versions.config_json` (`.sections[]`). This keeps new section types addable through schema versioning inside JSON rather than requiring a database migration for every new section type (see §13).
+
+Full column definitions: `DATABASE_SCHEMA_LAKOO_v2.0.md` §40-43.
 
 ---
 
@@ -1402,6 +1406,8 @@ Primary principle:
 
 > **Merchants control the appearance, while Lakoo remains in control of the platform, business logic, security, and performance.**
 
-# REVISION — DYNAMIC THEME PRESET PROVISIONING
+# 62. DYNAMIC THEME PRESET PROVISIONING
 
-Theme presets are platform configuration, not hardcoded merchant data. A preset has a stable business identifier such as `fashion`, `minimal`, `bold`, or `umkm`. During onboarding: resolve preset → validate → create store theme → create initial theme version. If omitted, resolve the configured platform default. Never hardcode a theme UUID in Flutter or merchant provisioning.
+Theme presets are platform configuration, not hardcoded merchant data. A preset has a stable business identifier (`theme_presets.slug`) such as `fashion`, `minimal`, `bold`, or `umkm`.
+
+During onboarding (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`): resolve preset by slug → validate → create `themes` row (Phase 1 scope: presets, tokens, assignment, basic customization, preview foundation only — see `PRD_LAKOO_v2.0.md` §32) → create initial `theme_versions` row from the preset's `default_config_json`. If omitted, resolve the configured platform default preset. Never hardcode a theme UUID in Flutter or merchant provisioning — reference presets only by `slug`.

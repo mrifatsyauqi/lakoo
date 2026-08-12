@@ -1,7 +1,7 @@
 # LAKOO — SECURITY ARCHITECTURE
 
-**Version:** 1.1  
-**Status:** Security Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo
 
 ## 1. PURPOSE
@@ -157,7 +157,7 @@ Never trust a client-provided role or tenant ID.
 
 ## 8. ROLES
 
-Initial roles:
+Initial roles (database/API values — see mapping to product terminology "Merchant"/"Buyer" in `BLUEPRINT_LAKOO_v2.0.md` §4.1):
 
 ```text
 Owner
@@ -360,6 +360,8 @@ Protect:
 - Delivery metadata
 
 Never expose provider access tokens to Flutter. Sending must use a server-side provider adapter.
+
+Marketing campaign messages must check `customers.whatsapp_opt_in = true` server-side before sending — client-side filtering is not sufficient. Every consent change must be written to `customer_consent_events` (`DATABASE_SCHEMA_LAKOO_v2.0.md` §17.1) as an append-only audit trail, so consent can be proven with a channel, timestamp, and source, not just a mutable boolean. Transactional messages (order/payment/shipping/invoice) are not gated by opt-in.
 
 Webhook flow:
 
@@ -764,6 +766,6 @@ Continuous Testing
 
 > **Never trust the client, never cross tenant boundaries, and never expose secrets.**
 
-# REVISION — MERCHANT PROVISIONING SECURITY
+## 38. MERCHANT PROVISIONING SECURITY
 
-For self-service onboarding, authenticated identity determines the initial owner. Never trust client-provided `tenant_id`, `owner_user_id`, or membership role. Authorization remains `User → Membership → Tenant → Store → Resource`. Protect provisioning against duplicate/replay requests, cross-tenant assignment, privilege escalation, and partial failure. Use idempotency and safe recovery; do not expose internal provisioning errors.
+For self-service onboarding, authenticated identity determines the initial owner. Never trust client-provided `tenant_id`, `owner_user_id`, or membership role. Authorization remains `User → Membership → Tenant → Store → Resource`. Protect provisioning against duplicate/replay requests, cross-tenant assignment, privilege escalation, and partial failure. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and safe recovery; do not expose internal provisioning errors. Subdomain provisioning by `DomainService` follows the same rule: never trust a client-supplied subdomain/hostname as already verified. Full flow: `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.

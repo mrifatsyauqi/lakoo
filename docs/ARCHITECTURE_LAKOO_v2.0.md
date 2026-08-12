@@ -1,7 +1,7 @@
 # LAKOO — APPLICATION ARCHITECTURE
 
-**Version:** 1.1  
-**Status:** Architecture Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo  
 **Architecture Goal:** Modular, maintainable, scalable, secure, provider-agnostic, Flutter-first.
 
@@ -578,29 +578,15 @@ Jangan menjadikan seluruh commerce sebagai satu file/module besar.
 
 # 20. ORDER DOMAIN
 
-Order lifecycle:
+Order menggunakan tiga status field independen (bukan satu state machine tunggal):
 
 ```text
-Pending Payment
-      ↓
-Paid
-      ↓
-Processing
-      ↓
-Packed
-      ↓
-Shipped
-      ↓
-Delivered
+status              → pending / confirmed / completed / cancelled
+payment_status      → pending / paid / failed / refunded
+fulfillment_status  → unfulfilled / processing / packed / shipped / delivered / cancelled
 ```
 
-Additional terminal states:
-
-```text
-Cancelled
-Refunded
-Failed
-```
+Transisi antar field terikat aturan bersama (lihat `BLUEPRINT_LAKOO_v2.0.md` §16 dan `DATABASE_SCHEMA_LAKOO_v2.0.md` §24) — bukan tiga state machine yang bebas tanpa relasi.
 
 Order state transition harus divalidasi oleh business logic.
 
@@ -1289,14 +1275,16 @@ lakoo/
 │   └── integration/
 │
 ├── docs/
-│   ├── PRD.md
-│   ├── BLUEPRINT.md
-│   ├── ARCHITECTURE.md
-│   ├── DATABASE_SCHEMA.md
-│   ├── API_SPEC.md
-│   ├── THEME_SYSTEM.md
-│   ├── SECURITY.md
-│   └── DEVELOPMENT_RULES.md
+│   ├── PRD_LAKOO_v2.0.md
+│   ├── BLUEPRINT_LAKOO_v2.0.md
+│   ├── ARCHITECTURE_LAKOO_v2.0.md
+│   ├── MERCHANT_ONBOARDING_LAKOO_v2.0.md
+│   ├── DATABASE_SCHEMA_LAKOO_v2.0.md
+│   ├── API_SPEC_LAKOO_v2.0.md
+│   ├── THEME_SYSTEM_LAKOO_v2.0.md
+│   ├── SECURITY_LAKOO_v2.0.md
+│   ├── DEVELOPMENT_RULES_LAKOO_v2.0.md
+│   └── MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
 │
 ├── assets/
 ├── pubspec.yaml
@@ -1485,12 +1473,12 @@ Prinsip utama:
 
 > **Build simple, keep boundaries clear, and make future change cheap.**
 
-# REVISION — DYNAMIC TENANT & MERCHANT PROVISIONING
+# 58. Dynamic Tenant & Merchant Provisioning
 
 Tenant/merchant creation is a core SaaS capability and MUST NOT be hardcoded.
 
 ```text
-Authentication → User → MerchantOnboardingService → Tenant → Owner Membership → Store → Settings → Subscription → Theme → Defaults → Dashboard
+Authentication → User → MerchantOnboardingService → Tenant → Owner Membership → Store → Subdomain → Settings → Subscription → Theme → Defaults → Dashboard
 ```
 
 Services:
@@ -1499,9 +1487,12 @@ MerchantOnboardingService
 ├── TenantService
 ├── MembershipService
 ├── StoreService
+├── DomainService
 ├── SubscriptionService
 ├── ThemeService
 └── StoreDefaultsService
 ```
+
+`DomainService` provisions the default `subdomain` record for every store as part of the same transaction/workflow — the Store Resolver (`PRD_LAKOO_v2.0.md` §4.3, `BLUEPRINT_LAKOO_v2.0.md` §5) cannot function without it, so it is not an optional step. Full flow, idempotency, and recovery rules are defined in `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
 
 Never hardcode tenant/store/merchant/plan/theme IDs. Plans and theme presets are data/configuration. Self-registration and Super Admin provisioning reuse the same provisioning service. Provisioning must be idempotent or safely recoverable. MVP may enforce one store per tenant while keeping the architecture multi-store-ready.

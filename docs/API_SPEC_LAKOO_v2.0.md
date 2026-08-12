@@ -1,7 +1,7 @@
 # LAKOO — API SPECIFICATION
 
-**Version:** 1.1  
-**Status:** API Contract Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo  
 **Architecture:** Flutter + Riverpod + go_router + PostgreSQL/Supabase initial backend
 
@@ -778,19 +778,33 @@ POST /checkout
 
 ## Update Order Status
 
+Orders carry three independent status fields — `status`, `payment_status`, `fulfillment_status` (see `DATABASE_SCHEMA_LAKOO_v2.0.md` §24). Fulfillment progression is updated through a dedicated endpoint; `payment_status` is only ever changed by the payment webhook flow (§32), never by this endpoint.
+
 ```http
-POST /api/v1/stores/{store_id}/orders/{order_id}/status
+POST /api/v1/stores/{store_id}/orders/{order_id}/fulfillment-status
 ```
 
 Request:
 
 ```json
 {
-  "status": "packed"
+  "fulfillment_status": "packed"
 }
 ```
 
-Server validates allowed state transitions.
+Response includes the full order with all three status fields:
+
+```json
+{
+  "data": {
+    "status": "confirmed",
+    "payment_status": "paid",
+    "fulfillment_status": "packed"
+  }
+}
+```
+
+Server validates allowed state transitions per `DATABASE_SCHEMA_LAKOO_v2.0.md` §24 and recomputes `order.status` when applicable (e.g. `fulfillment_status = delivered` → `order.status = completed`).
 
 ---
 
@@ -921,7 +935,18 @@ POST /api/v1/stores/{store_id}/orders/{order_id}/invoice
 GET /api/v1/stores/{store_id}/invoices/{invoice_id}/download
 ```
 
-PDF generation may be asynchronous.
+Response:
+
+```json
+{
+  "data": {
+    "url": "https://...",
+    "expires_at": "..."
+  }
+}
+```
+
+The server generates a short-lived signed URL from `invoices.pdf_object_key` on every call (see `DATABASE_SCHEMA_LAKOO_v2.0.md` §30) — no permanent URL is stored or returned from a prior request. PDF generation may be asynchronous; if not yet generated, respond `202 Accepted` and let the client poll.
 
 ---
 
@@ -1137,11 +1162,24 @@ Menu item ordering must be validated server-side.
 
 # 48. CUSTOM DOMAINS
 
+The default `subdomain` domain is created automatically by `DomainService` during merchant onboarding (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`) — it is never created through this endpoint. This endpoint is only for adding a `custom_domain`.
+
 ## Add Domain
 
 ```http
 POST /api/v1/stores/{store_id}/domains
 ```
+
+Request:
+
+```json
+{
+  "domain": "budifashion.com",
+  "type": "custom_domain"
+}
+```
+
+`type` accepts only `subdomain` or `custom_domain` (lowercase — see `DATABASE_SCHEMA_LAKOO_v2.0.md` §46).
 
 ## List
 
@@ -1662,18 +1700,33 @@ Primary principle:
 
 > **The API is a stable contract between Lakoo clients, business logic, database, and external providers.**
 
-# REVISION — MERCHANT ONBOARDING API
+# 71. MERCHANT ONBOARDING API
 
-Add:
+Full flow and provisioning rules: `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
+
 ```http
 POST /api/v1/onboarding/merchant
 ```
+
 Example:
 ```json
 {"store_name":"Budi Fashion","store_slug":"budi-fashion","theme_preset":"fashion"}
 ```
-The authenticated user becomes owner. Client must not submit authoritative `tenant_id`, `owner_user_id`, or role. Return generated `tenant_id`, `store_id`, membership role, and onboarding status.
 
-Support `Idempotency-Key`. Repeated requests must not create duplicate tenant/store/subscription/theme records.
+The authenticated user becomes owner. Client must not submit authoritative `tenant_id`, `owner_user_id`, or role. `DomainService` provisions the default `subdomain` (`budi-fashion.mazea.id`) as part of the same request — it is not a separate call. Response returns the generated `tenant_id`, `store_id`, `domain`, membership role, and onboarding status.
+
+```json
+{
+  "data": {
+    "tenant_id": "...",
+    "store_id": "...",
+    "domain": "budi-fashion.mazea.id",
+    "role": "owner",
+    "onboarding_status": "completed"
+  }
+}
+```
+
+Support `Idempotency-Key` (backed by `idempotency_keys` with `scope = merchant_onboarding` — see `DATABASE_SCHEMA_LAKOO_v2.0.md` §52). Repeated requests with the same key must not create duplicate tenant/store/domain/subscription/theme records, and must return the same response as the original successful attempt.
 
 Super Admin may use `POST /api/v1/admin/merchants`, but must reuse the same provisioning service. Existing users/workspaces must be detected; partial failures must be recoverable.

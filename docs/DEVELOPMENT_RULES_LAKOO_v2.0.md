@@ -1,7 +1,7 @@
 # LAKOO — DEVELOPMENT RULES
 
-**Version:** 1.1  
-**Status:** Development Baseline  
+**Version:** 2.0  
+**Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
 **Product:** Lakoo  
 **Primary Stack:** Flutter + Dart + Riverpod + go_router + PostgreSQL/Supabase + Cloudflare R2
 
@@ -26,27 +26,31 @@ Aturan ini berlaku untuk developer maupun AI coding agent seperti Antigravity/Cu
 
 # 2. SOURCE OF TRUTH
 
-Sebelum coding, baca sesuai urutan:
+Sebelum coding, baca **seluruh** Architecture Baseline v2.0 sesuai urutan berikut — tidak boleh melewati satu pun, termasuk `MERCHANT_ONBOARDING`:
 
 ```text
-PRD
+PRD_LAKOO_v2.0.md
  ↓
-BLUEPRINT
+BLUEPRINT_LAKOO_v2.0.md
  ↓
-UI/UX
+ARCHITECTURE_LAKOO_v2.0.md
  ↓
-ARCHITECTURE
+MERCHANT_ONBOARDING_LAKOO_v2.0.md
  ↓
-DATABASE_SCHEMA
+DATABASE_SCHEMA_LAKOO_v2.0.md
  ↓
-API_SPEC
+API_SPEC_LAKOO_v2.0.md
  ↓
-THEME_SYSTEM
+THEME_SYSTEM_LAKOO_v2.0.md
  ↓
-SECURITY
+SECURITY_LAKOO_v2.0.md
  ↓
-DEVELOPMENT_RULES
+DEVELOPMENT_RULES_LAKOO_v2.0.md
+ ↓
+MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
 ```
+
+`MERCHANT_ONBOARDING` diletakkan sebelum `DATABASE_SCHEMA`/`API_SPEC` secara sengaja: dokumen itu menjelaskan bagaimana tenant/store dibuat, dan desain tabel/endpoint provisioning diturunkan darinya — bukan sebaliknya.
 
 Jika implementation bertentangan dengan dokumen, jangan diam-diam memilih salah satunya.
 
@@ -545,7 +549,7 @@ Never:
 - Log credentials.
 - Commit `.env` secrets.
 
-Follow `SECURITY_LAKOO_v1.0.md`.
+Follow `SECURITY_LAKOO_v2.0.md`.
 
 ---
 
@@ -621,7 +625,7 @@ Rollback
 
 Published versions are immutable.
 
-Follow `THEME_SYSTEM_LAKOO_v1.0.md`.
+Follow `THEME_SYSTEM_LAKOO_v2.0.md`.
 
 ---
 
@@ -1279,7 +1283,7 @@ The objective is:
 
 > **Build a system that remains easy to understand and cheap to change as Lakoo grows.**
 
-# REVISION — DYNAMIC MERCHANT CREATION RULES
+# 61. DYNAMIC MERCHANT CREATION RULES
 
 Forbidden:
 ```dart
@@ -1287,5 +1291,6 @@ const tenantId = "...";
 const storeId = "...";
 const planId = "...";
 const themeId = "...";
+const domainId = "...";
 ```
-Also forbidden: merchant-specific email/ID branches. Required services: `MerchantOnboardingService`, `TenantService`, `MembershipService`, `StoreService`, `SubscriptionService`, `ThemeService`. Flutter calls the onboarding use case/API and does not create authoritative ownership relationships. Test new merchant, existing merchant, idempotency, failure recovery, owner membership, plan/theme assignment, and cross-tenant isolation.
+Also forbidden: merchant-specific email/ID branches. Required services: `MerchantOnboardingService`, `TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`. Flutter calls the onboarding use case/API and does not create authoritative ownership relationships. Test new merchant, existing merchant, idempotency, failure recovery, owner membership, subdomain provisioning, plan/theme assignment, and cross-tenant isolation.
