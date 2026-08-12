@@ -980,7 +980,7 @@ Basic Super Admin
 ### Phase 1 — Merchant Onboarding, Store & Theme Foundation
 
 ```text
-MerchantOnboardingService (Tenant, Membership, Store, Domain, Subscription, Theme, StoreDefaults)
+MerchantOnboardingService (`TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`, `StoreDefaultsService`)
 Store resolver (subdomain + custom domain)
 Store Settings
 Theme Presets
@@ -1157,4 +1157,4 @@ PROVIDER-AGNOSTIC
 
 # 37. MANDATORY DYNAMIC MERCHANT PROVISIONING
 
-Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, domain, plan, or theme IDs. Implement `MerchantOnboardingService` with specialized tenant, membership, store, domain, subscription, theme, and defaults services (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). Self-registration and Super Admin provisioning reuse the same service. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.
+Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, domain, plan, or theme IDs. Implement `MerchantOnboardingService` orchestrating `TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`, and `StoreDefaultsService` (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). `DomainService` provisions the default subdomain — it is a required, first-class service, not an optional add-on to `StoreService`. Self-registration and Super Admin provisioning reuse the same service. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.

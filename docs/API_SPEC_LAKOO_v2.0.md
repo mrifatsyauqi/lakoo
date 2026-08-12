@@ -1713,14 +1713,14 @@ Example:
 {"store_name":"Budi Fashion","store_slug":"budi-fashion","theme_preset":"fashion"}
 ```
 
-The authenticated user becomes owner. Client must not submit authoritative `tenant_id`, `owner_user_id`, or role. `DomainService` provisions the default `subdomain` (`budi-fashion.mazea.id`) as part of the same request — it is not a separate call. Response returns the generated `tenant_id`, `store_id`, `domain`, membership role, and onboarding status.
+The authenticated user becomes owner. Client must not submit authoritative `tenant_id`, `owner_user_id`, or role. `DomainService` provisions the default `subdomain` (`budi-fashion.lakoo.app`) as part of the same request — it is not a separate call. Response returns the generated `tenant_id`, `store_id`, `domain`, membership role, and onboarding status.
 
 ```json
 {
   "data": {
     "tenant_id": "...",
     "store_id": "...",
-    "domain": "budi-fashion.mazea.id",
+    "domain": "budi-fashion.lakoo.app",
     "role": "owner",
     "onboarding_status": "completed"
   }

@@ -251,7 +251,7 @@ UI hiding bukan security boundary.
 Tenant harus dapat di-resolve melalui:
 
 ```text
-tokobudi.mazea.id
+tokobudi.lakoo.app
 ```
 
 atau:
@@ -2914,7 +2914,7 @@ MerchantOnboardingService
 └── StoreDefaultsService
 ```
 
-`DomainService` membuat subdomain default (`{slug}.mazea.id`) sebagai bagian dari provisioning — bukan langkah terpisah yang bisa diabaikan, karena Store Resolver (§5) bergantung pada row `domains` yang valid untuk setiap store.
+`DomainService` membuat subdomain default (`{slug}.lakoo.app`) sebagai bagian dari provisioning — bukan langkah terpisah yang bisa diabaikan, karena Store Resolver (§5) bergantung pada row `domains` yang valid untuk setiap store.
 
 Self-registration dan Super Admin merchant creation **wajib** menggunakan workflow provisioning yang sama. MVP dapat menegakkan satu store per tenant sebagai kebijakan bisnis, bukan sebagai asumsi hardcoded di database. Detail lengkap flow, idempotency, dan recovery ada di `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
 

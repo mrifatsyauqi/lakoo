@@ -40,7 +40,7 @@ Onboarding Complete
 Dashboard
 ```
 
-The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.mazea.id`-style routing (`PRD_LAKOO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
+The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.lakoo.app`-style routing (`PRD_LAKOO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
 
 ## No Hardcoded IDs
 
@@ -58,7 +58,9 @@ MerchantOnboardingService
 └── StoreDefaultsService
 ```
 
-`DomainService` is responsible for generating a unique, valid subdomain from the store slug (`{slug}.mazea.id`), handling slug collisions, and writing the `domains` row within the same provisioning workflow. It is a first-class member of `MerchantOnboardingService`, not an afterthought bolted onto `StoreService`.
+`DomainService` is responsible for generating a unique, valid subdomain from the store slug (`{slug}.lakoo.app`), handling slug collisions, and writing the `domains` row within the same provisioning workflow. It is a first-class member of `MerchantOnboardingService`, not an afterthought bolted onto `StoreService`.
+
+The root domain (`lakoo.app` in these examples) is a platform configuration value read from environment configuration, not a hardcoded literal in application code — `DomainService` must not hardcode the root domain string.
 
 ## APIs
 Self-service: `POST /api/v1/onboarding/merchant`

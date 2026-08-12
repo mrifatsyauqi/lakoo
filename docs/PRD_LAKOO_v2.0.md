@@ -11,7 +11,14 @@
 
 Lakoo adalah platform **Single-Seller Store SaaS** yang berfokus pada niche fashion, di mana setiap merchant mendapatkan satu toko online sendiri (**1 Merchant = 1 Tenant = 1 Store**), sementara pemilik platform mengelola seluruh tenant secara terpusat melalui Super Admin.
 
-Lakoo menggunakan pendekatan **shared application + shared PostgreSQL + logical tenant isolation**. Seluruh tenant menggunakan codebase dan infrastructure aplikasi yang sama, sementara data dipisahkan menggunakan `store_id`, authorization, dan Supabase Row Level Security (RLS).
+Lakoo menggunakan pendekatan **shared application + shared PostgreSQL + logical tenant isolation**. Seluruh tenant menggunakan codebase dan infrastructure aplikasi yang sama, sementara data dipisahkan secara logis melalui dua lapis boundary yang berbeda peran (lihat §4):
+
+```text
+tenant  → authorization / subscription / ownership boundary (SaaS boundary)
+store   → storefront / business boundary di dalam tenant
+```
+
+Karena kebijakan awal `1 Tenant = 1 Store`, isolasi data pada tabel bisnis praktis diterapkan melalui `store_id` (lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §11 dst.), tetapi `store_id` adalah **partition key teknis**, bukan boundary konseptual — boundary konseptual tetap `tenant`, agar saat multi-store aktif nanti, satu tenant dapat memiliki lebih dari satu `store_id` tanpa mengubah model kepemilikan/subscription. Isolasi ditegakkan melalui authorization dan Supabase Row Level Security (RLS) di kedua lapis.
 
 Diferensiasi utama Lakoo bukan sekadar fitur e-commerce standar, melainkan kombinasi tiga hal:
 
@@ -119,7 +126,7 @@ API / Service Authorization
 Database RLS
 ```
 
-Semua tabel bisnis yang membutuhkan isolasi tenant menggunakan `store_id`.
+Semua tabel bisnis yang membutuhkan isolasi tenant menggunakan `store_id` sebagai partition key teknis (MVP: satu `store_id` per tenant). Boundary otorisasi tetap `tenant` — `store_id` divalidasi kepemilikannya terhadap `tenant_id` di setiap layer (`User → Membership → Tenant → Store → Resource`, lihat `BLUEPRINT_LAKOO_v2.0.md` §5 dan `ARCHITECTURE_LAKOO_v2.0.md` §13), bukan dipercaya begitu saja dari request.
 
 ### 4.3 Store Resolver
 
@@ -127,7 +134,7 @@ Storefront harus mampu menentukan tenant berdasarkan:
 
 ```text
 Subdomain
-contoh: tokobudi.mazea.id
+contoh: tokobudi.lakoo.app
 
 atau
 
@@ -1088,7 +1095,7 @@ Pengiriman WhatsApp direkomendasikan melalui queue/background job agar proses ch
 Arsitektur harus mendukung sejak awal:
 
 ```text
-tokobudi.mazea.id
+tokobudi.lakoo.app
 ```
 
 dan:
