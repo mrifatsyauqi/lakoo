@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/logging/app_logger.dart';
+import '../../features/auth/data/secure_supabase_local_storage.dart';
 import '../configuration/app_config.dart';
 import '../configuration/app_config_provider.dart';
 import '../lakoo_app.dart';
@@ -69,5 +70,11 @@ Future<void> _initializeBackend(AppConfig config, AppLogger logger) async {
     // supabase_flutter renamed anonKey -> publishableKey; same credential.
     publishableKey: config.supabaseAnonKey,
     debug: !config.environment.isProduction && kDebugMode,
+    // Default supabase_flutter session persistence uses plain
+    // SharedPreferences -- override with secure storage so the session
+    // (which embeds the access/refresh token) never touches unencrypted
+    // storage (SECURITY_LAKOO_v2.0.md SS24).
+    authOptions:
+        FlutterAuthClientOptions(localStorage: SecureSupabaseLocalStorage()),
   );
 }

@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 
 import '../../../core/error/app_error.dart';
 import '../../../core/error/result.dart';
+import '../../../core/storage/token_storage.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
 
@@ -9,11 +10,20 @@ import '../domain/auth_user.dart';
 ///
 /// Email/password is fully implemented. Google OAuth and WhatsApp OTP are
 /// staged for later phases -- see the interface doc comment.
+///
+/// Also keeps [TokenStorage] in sync with the Supabase session so
+/// [ApiClient] (core/networking) -- which is provider-agnostic and must not
+/// depend on Supabase directly -- always has a current bearer token for
+/// calls to the Lakoo API (API_SPEC_LAKOO_v2.0.md SS5).
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository({supabase.SupabaseClient? client})
-      : _client = client ?? supabase.Supabase.instance.client;
+  SupabaseAuthRepository({
+    required TokenStorage tokenStorage,
+    supabase.SupabaseClient? client,
+  })  : _tokenStorage = tokenStorage,
+        _client = client ?? supabase.Supabase.instance.client;
 
   final supabase.SupabaseClient _client;
+  final TokenStorage _tokenStorage;
 
   @override
   Stream<AuthUser?> authStateChanges() {
@@ -37,6 +47,7 @@ class SupabaseAuthRepository implements AuthRepository {
         return const Result.failure(AuthenticationError(
             'Login gagal. Periksa kembali email dan kata sandi.'));
       }
+      await _syncTokens(response.session);
       return Result.success(user);
     } on supabase.AuthException catch (e) {
       return Result.failure(
@@ -65,6 +76,7 @@ class SupabaseAuthRepository implements AuthRepository {
         return const Result.failure(
             AuthenticationError('Registrasi gagal. Coba lagi.'));
       }
+      await _syncTokens(response.session);
       return Result.success(user);
     } on supabase.AuthException catch (e) {
       return Result.failure(ValidationError(_friendlyAuthMessage(e), cause: e));
@@ -99,7 +111,22 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => _client.auth.signOut();
+  Future<void> signOut() async {
+    await _client.auth.signOut();
+    await _tokenStorage.clear();
+  }
+
+  Future<void> _syncTokens(supabase.Session? session) async {
+    if (session == null) {
+      await _tokenStorage.clear();
+      return;
+    }
+    await _tokenStorage.saveAccessToken(session.accessToken);
+    final refreshToken = session.refreshToken;
+    if (refreshToken != null) {
+      await _tokenStorage.saveRefreshToken(refreshToken);
+    }
+  }
 
   AuthUser? _toAuthUser(supabase.User? user) {
     if (user == null) return null;

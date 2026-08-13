@@ -1,0 +1,11 @@
+# Template for android/key.properties -- copy this file to
+# android/key.properties and fill in real values to produce a signed
+# release build locally.
+#
+# android/key.properties itself is gitignored and must NEVER be committed
+# (SECURITY_LAKOO_v2.0.md SS23). Production signing credentials belong in
+# a secure secret store / CI secrets, not in source control.
+storePassword=REPLACE_ME
+keyPassword=REPLACE_ME
+keyAlias=REPLACE_ME
+storeFile=REPLACE_ME_PATH_TO_KEYSTORE.jks
