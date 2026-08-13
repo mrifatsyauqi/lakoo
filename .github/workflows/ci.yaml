@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, lakoo-preview]
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      # DEVELOPMENT_RULES_LAKOO_v2.0.md SS58/SS59: analyzer must pass with
+      # no known critical issues before a feature is considered done.
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Run tests
+        run: flutter test
