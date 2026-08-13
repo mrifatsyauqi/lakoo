@@ -410,6 +410,8 @@ Tenant context digunakan untuk:
 - Audit log.
 - Notification routing.
 
+`TenantContext` di atas berbeda dari `StoreContext` (`BLUEPRINT_LAKOO_v2.0.md` §5): `StoreContext` dihasilkan dari resolusi host/domain publik tanpa autentikasi (`GET /api/v1/resolve?host=...` — `API_SPEC_LAKOO_v2.0.md` §15), sedangkan `TenantContext` dibentuk setelah user terautentikasi dan memiliki `userId`/`role`. Storefront anonim menggunakan `StoreContext`; dashboard merchant/staff yang sudah login menggunakan `TenantContext`.
+
 ---
 
 # 14. AUTHENTICATION ARCHITECTURE

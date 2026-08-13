@@ -478,6 +478,36 @@ Search should be:
 
 # 15. STORES
 
+## Resolve Store by Host
+
+This is the entry point the storefront application calls on startup/navigation, **before** any authentication — it implements the Store Resolver flow defined in `PRD_LAKOO_v2.0.md` §4.3, `BLUEPRINT_LAKOO_v2.0.md` §5, and `ARCHITECTURE_LAKOO_v2.0.md` §13. Without this endpoint the Flutter storefront has no documented way to turn a hostname into a `StoreContext`.
+
+```http
+GET /api/v1/resolve?host={hostname}
+```
+
+Example: `GET /api/v1/resolve?host=budi-fashion.lakoo.app`
+
+No authentication required — this must work for anonymous customers. The server looks up `host` against `domains.domain` (both `type = subdomain` and `type = custom_domain` rows, per `DATABASE_SCHEMA_LAKOO_v2.0.md` §46), and returns the resolved `StoreContext`:
+
+```json
+{
+  "data": {
+    "store_id": "...",
+    "store_name": "Budi Fashion",
+    "domain": "budi-fashion.lakoo.app",
+    "theme_version_id": "...",
+    "settings": {},
+    "subscription_status": "active",
+    "feature_flags": {}
+  }
+}
+```
+
+`theme_version_id` references the store's current **published** `theme_versions` row (`DATABASE_SCHEMA_LAKOO_v2.0.md` §42) — never a draft. If `host` does not match any verified domain, respond `404 NOT_FOUND`. If the store's subscription is `suspended`/`expired`, still resolve the store (so the app can show an appropriate suspended-store page) but set `subscription_status` accordingly — do not silently 404 a suspended store.
+
+This response is safe to cache briefly client-side; it must be invalidated on theme publish and on domain/subscription changes.
+
 ## Get Current Store
 
 ```http
@@ -677,6 +707,28 @@ POST /api/v1/stores/{store_id}/customers
 GET /api/v1/stores/{store_id}/customers/{customer_id}
 PATCH /api/v1/stores/{store_id}/customers/{customer_id}
 ```
+
+## Consent
+
+`PATCH .../customers/{customer_id}` must NOT be used to change `whatsapp_opt_in` directly — consent changes go through a dedicated endpoint so every change is guaranteed to write a `customer_consent_events` row (`DATABASE_SCHEMA_LAKOO_v2.0.md` §17.1), not just flip a boolean.
+
+```http
+GET  /api/v1/stores/{store_id}/customers/{customer_id}/consent
+POST /api/v1/stores/{store_id}/customers/{customer_id}/consent
+```
+
+`GET` returns current opt-in state plus consent history (from `customer_consent_events`). `POST` request:
+
+```json
+{
+  "channel": "whatsapp",
+  "consent_type": "marketing",
+  "status": "granted",
+  "source": "checkout_form"
+}
+```
+
+The server writes the `customer_consent_events` row and updates `customers.whatsapp_opt_in`/`whatsapp_opt_in_at`/`whatsapp_opt_out_at` atomically. This endpoint may be called by the customer themself (self-service) or by store staff on the customer's behalf (`source` reflects which).
 
 ---
 
@@ -1094,25 +1146,43 @@ POST /api/v1/notifications/read-all
 
 # 44. THEME
 
-## Current Theme
+Theme has three distinct backing tables (`DATABASE_SCHEMA_LAKOO_v2.0.md` §40-43: `theme_presets`, `themes`, `theme_versions`, `theme_drafts`) — the endpoints below map to them explicitly rather than sharing one ambiguous `/theme` path for both draft and published data.
+
+## Published Theme
+
+Returns the currently **live/published** theme (`themes.current_version_id → theme_versions`). This is what the storefront renders and what `GET /api/v1/resolve?host=...` (§15) references.
 
 ```http
 GET /api/v1/stores/{store_id}/theme
 ```
 
-## Update Draft
+## Draft Theme
+
+Returns the merchant's current **editable draft** (`theme_drafts`), separate from the published version. This is what the Theme Customizer reads/writes.
 
 ```http
-PATCH /api/v1/stores/{store_id}/theme
+GET /api/v1/stores/{store_id}/theme/draft
+```
+
+## Update Draft
+
+Updates `theme_drafts.config_json` only — never touches the published `theme_versions` row.
+
+```http
+PATCH /api/v1/stores/{store_id}/theme/draft
 ```
 
 ## Preview
+
+Renders using the **draft** configuration, not the published one.
 
 ```http
 POST /api/v1/stores/{store_id}/theme/preview
 ```
 
 ## Publish
+
+Validates `theme_drafts.config_json`, creates a new immutable `theme_versions` row, and updates `themes.current_version_id` to point at it. The draft row itself is not deleted — it remains the starting point for the next edit session (`THEME_SYSTEM_LAKOO_v2.0.md` §33).
 
 ```http
 POST /api/v1/stores/{store_id}/theme/publish
@@ -1405,14 +1475,18 @@ Critical POST requests may accept:
 Idempotency-Key: <unique-key>
 ```
 
-Required/recommended for:
+Required/recommended for the operations below, using the `idempotency_keys.scope` values finalized in `DATABASE_SCHEMA_LAKOO_v2.0.md` §52 — do not invent additional per-feature scope strings:
 
-- Checkout.
-- Payment creation.
-- Order creation.
-- Invoice generation.
-- External message sending.
-- Subscription operations.
+| Operation | `scope` value |
+|---|---|
+| Merchant onboarding (`POST /onboarding/merchant`) | `merchant_onboarding` |
+| Checkout (`POST /stores/{store_id}/checkout`) | `checkout` |
+| Payment creation | `payment_creation` |
+| Invoice generation | `invoice_generation` |
+| Subscription operations | `subscription_operation` |
+| External message sending (WhatsApp/email) | `message_sending` |
+
+Order creation is not a separate scope: orders are only ever created through checkout (`POST /stores/{store_id}/checkout` — §27), so it shares the `checkout` scope. There is no standalone order-creation endpoint to protect separately.
 
 The server must safely return the previous result for repeated identical requests.
 

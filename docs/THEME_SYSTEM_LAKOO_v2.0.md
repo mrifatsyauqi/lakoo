@@ -1083,13 +1083,14 @@ Fallback must be platform-controlled.
 
 # 48. THEME API CONTRACT
 
-Required endpoints:
+Required endpoints (draft and published are explicitly separate paths — see `API_SPEC_LAKOO_v2.0.md` §44 for full detail):
 
 ```text
-GET    /stores/{store_id}/theme
-PATCH  /stores/{store_id}/theme
-POST   /stores/{store_id}/theme/preview
-POST   /stores/{store_id}/theme/publish
+GET    /stores/{store_id}/theme          → published (live) theme
+GET    /stores/{store_id}/theme/draft    → editable draft
+PATCH  /stores/{store_id}/theme/draft    → update draft only
+POST   /stores/{store_id}/theme/preview  → render from draft
+POST   /stores/{store_id}/theme/publish  → draft → new immutable version
 
 GET    /theme-presets
 GET    /theme-presets/{preset_id}

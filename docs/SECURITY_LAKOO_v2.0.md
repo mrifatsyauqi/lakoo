@@ -361,7 +361,7 @@ Protect:
 
 Never expose provider access tokens to Flutter. Sending must use a server-side provider adapter.
 
-Marketing campaign messages must check `customers.whatsapp_opt_in = true` server-side before sending — client-side filtering is not sufficient. Every consent change must be written to `customer_consent_events` (`DATABASE_SCHEMA_LAKOO_v2.0.md` §17.1) as an append-only audit trail, so consent can be proven with a channel, timestamp, and source, not just a mutable boolean. Transactional messages (order/payment/shipping/invoice) are not gated by opt-in.
+Marketing campaign messages must check `customers.whatsapp_opt_in = true` server-side before sending — client-side filtering is not sufficient. Every consent change must be written to `customer_consent_events` (`DATABASE_SCHEMA_LAKOO_v2.0.md` §17.1) as an append-only audit trail via `POST /api/v1/stores/{store_id}/customers/{customer_id}/consent` (`API_SPEC_LAKOO_v2.0.md` §22 "Consent") — never by a generic customer-update endpoint — so consent can be proven with a channel, timestamp, and source, not just a mutable boolean. Transactional messages (order/payment/shipping/invoice) are not gated by opt-in.
 
 Webhook flow:
 

@@ -293,7 +293,7 @@ StoreContext
 └── feature_flags
 ```
 
-Semua operasi tenant harus menggunakan StoreContext.
+Semua operasi tenant harus menggunakan StoreContext. Flow di atas diekspos sebagai satu endpoint publik `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAKOO_v2.0.md` §15 "Resolve Store by Host". `theme` pada `StoreContext` merujuk pada `theme_version_id` yang published, bukan draft.
 
 ---
 

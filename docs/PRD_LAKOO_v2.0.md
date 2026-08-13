@@ -156,6 +156,8 @@ Store Configuration
 Theme + Content + Products
 ```
 
+Flow ini diimplementasikan sebagai endpoint publik (tanpa autentikasi) `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAKOO_v2.0.md` §15 "Resolve Store by Host".
+
 ---
 
 ## 5. Target Pengguna, Authentication & Peran
