@@ -8,6 +8,8 @@ import 'package:lakoo/features/onboarding/application/onboarding_flow_controller
 import 'package:lakoo/features/onboarding/application/onboarding_form_state.dart';
 import 'package:lakoo/features/onboarding/presentation/choose_url_page.dart';
 
+import '../../helpers/viewport.dart';
+
 const _testConfig = AppConfig(
   environment: Environment.development,
   apiBaseUrl: 'http://localhost:8080/api/v1',
@@ -41,7 +43,7 @@ Widget _pumpWith(OnboardingFormState state) {
 
 void main() {
   testWidgets(
-      'should show a check icon and enabled continue button when available',
+      'should show a check icon, "Tersedia", and enabled continue button',
       (tester) async {
     const state = OnboardingFormState(
       idempotencyKey: 'k',
@@ -52,12 +54,14 @@ void main() {
     await tester.pumpWidget(_pumpWith(state));
 
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.text('Tersedia'), findsOneWidget);
+    expect(find.text('budi-fashion.lakoo.app'), findsOneWidget);
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
     expect(button.onPressed, isNotNull);
   });
 
   testWidgets(
-      'should show an error icon and a taken message, with continue disabled',
+      'should show a cancel icon and a taken message, with continue disabled',
       (tester) async {
     const state = OnboardingFormState(
       idempotencyKey: 'k',
@@ -68,7 +72,7 @@ void main() {
 
     await tester.pumpWidget(_pumpWith(state));
 
-    expect(find.byIcon(Icons.error), findsOneWidget);
+    expect(find.byIcon(Icons.cancel), findsOneWidget);
     expect(find.text('URL ini sudah digunakan toko lain.'), findsOneWidget);
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
     expect(button.onPressed, isNull);
@@ -85,5 +89,35 @@ void main() {
     await tester.pumpWidget(_pumpWith(state));
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Memeriksa ketersediaan...'), findsOneWidget);
+  });
+
+  testWidgets('should show a retry action on a network error', (tester) async {
+    const state = OnboardingFormState(
+      idempotencyKey: 'k',
+      subdomain: 'budi-fashion',
+      subdomainAvailability: SubdomainAvailability.error,
+    );
+
+    await tester.pumpWidget(_pumpWith(state));
+
+    expect(find.text('Tidak dapat memeriksa ketersediaan.'), findsOneWidget);
+    expect(find.text('Coba Lagi'), findsOneWidget);
+  });
+
+  testWidgets('long subdomain values should not overflow the layout',
+      (tester) async {
+    setTestViewportSize(tester, mobileViewport);
+
+    const state = OnboardingFormState(
+      idempotencyKey: 'k',
+      subdomain: 'toko-fashion-terlengkap-dan-terpercaya-se-indonesia',
+      subdomainAvailability: SubdomainAvailability.available,
+    );
+
+    await tester.pumpWidget(_pumpWith(state));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }
