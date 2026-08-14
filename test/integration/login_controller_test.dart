@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/error/app_error.dart';
-import 'package:laqoo/core/error/result.dart';
-import 'package:laqoo/core/utils/view_state.dart';
-import 'package:laqoo/features/auth/application/auth_providers.dart';
-import 'package:laqoo/features/auth/application/login_controller.dart';
-import 'package:laqoo/features/auth/domain/auth_repository.dart';
-import 'package:laqoo/features/auth/domain/auth_user.dart';
+import 'package:laaqo/core/error/app_error.dart';
+import 'package:laaqo/core/error/result.dart';
+import 'package:laaqo/core/utils/view_state.dart';
+import 'package:laaqo/features/auth/application/auth_providers.dart';
+import 'package:laaqo/features/auth/application/login_controller.dart';
+import 'package:laaqo/features/auth/domain/auth_repository.dart';
+import 'package:laaqo/features/auth/domain/auth_user.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}

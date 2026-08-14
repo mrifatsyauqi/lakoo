@@ -2,7 +2,7 @@ import '../../../core/error/result.dart';
 import 'entities/membership.dart';
 import 'entities/tenant.dart';
 
-/// Post-authentication tenant context, per ARCHITECTURE_LAQOO_v2.0.md SS16
+/// Post-authentication tenant context, per ARCHITECTURE_LAAQO_v2.0.md SS16
 /// (`TenantContext`, distinct from the pre-auth [StoreContext]).
 ///
 /// Presentation/application code depends only on this interface, never on

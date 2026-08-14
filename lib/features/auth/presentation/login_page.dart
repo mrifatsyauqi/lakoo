@@ -5,13 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
-import '../../../core/design_system/widgets/laqoo_button.dart';
+import '../../../core/design_system/widgets/laaqo_button.dart';
 import '../../../core/utils/view_state.dart';
 import '../application/login_controller.dart';
 import 'provider_unavailable_page.dart';
 
 /// Email/password login screen -- Phase 1 foundation slice of
-/// UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md's auth flow. Google/WhatsApp entry
+/// UI_UX_DESIGN_BRIEF_LAAQO_v2.0.md's auth flow. Google/WhatsApp entry
 /// points are added once those providers are implemented.
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -58,7 +58,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(LaqooSpacing.xl),
+            padding: const EdgeInsets.all(LaaqoSpacing.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(
@@ -67,14 +67,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Masuk ke Laqoo',
-                        style: LaqooTypography.heading1),
-                    const SizedBox(height: LaqooSpacing.xs),
+                    const Text('Masuk ke Laaqo',
+                        style: LaaqoTypography.heading1),
+                    const SizedBox(height: LaaqoSpacing.xs),
                     const Text(
                       'Kelola toko Anda dari satu tempat.',
-                      style: LaqooTypography.bodySecondary,
+                      style: LaaqoTypography.bodySecondary,
                     ),
-                    const SizedBox(height: LaqooSpacing.xxl),
+                    const SizedBox(height: LaaqoSpacing.xxl),
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -85,7 +85,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               ? 'Email wajib diisi.'
                               : null,
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -108,12 +108,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           : null,
                       onFieldSubmitted: (_) => _submit(),
                     ),
-                    const SizedBox(height: LaqooSpacing.xl),
-                    LaqooButton(
+                    const SizedBox(height: LaaqoSpacing.xl),
+                    LaaqoButton(
                         label: 'Masuk',
                         isLoading: isLoading,
                         onPressed: _submit),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -123,7 +123,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       child: const Text('Masuk dengan Google'),
                     ),
-                    const SizedBox(height: LaqooSpacing.xs),
+                    const SizedBox(height: LaaqoSpacing.xs),
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -133,7 +133,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       child: const Text('Masuk dengan WhatsApp'),
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextButton(
                       onPressed: () => context.go(AppRoutes.register),
                       child: const Text('Belum punya akun? Daftar'),

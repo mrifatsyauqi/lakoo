@@ -1,9 +1,9 @@
-# LAQOO — MERCHANT ONBOARDING & TENANT PROVISIONING
+# LAAQO — MERCHANT ONBOARDING & TENANT PROVISIONING
 
 **Version:** 2.0
 **Status:** Architecture Baseline v2.0 — Core SaaS Workflow, Mandatory Reading
 
-This document is part of the Laqoo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAQOO_v2.0.md` §2), positioned **after `ARCHITECTURE_LAQOO_v2.0.md` and before `DATABASE_SCHEMA_LAQOO_v2.0.md`/`API_SPEC_LAQOO_v2.0.md`** — because this document defines how a tenant/store is created, and the database/API design must reflect it, not the other way around.
+This document is part of the Laaqo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAAQO_v2.0.md` §2), positioned **after `ARCHITECTURE_LAAQO_v2.0.md` and before `DATABASE_SCHEMA_LAAQO_v2.0.md`/`API_SPEC_LAAQO_v2.0.md`** — because this document defines how a tenant/store is created, and the database/API design must reflect it, not the other way around.
 
 ## Purpose
 
@@ -40,7 +40,7 @@ Onboarding Complete
 Dashboard
 ```
 
-The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.laaqo.com`-style routing (`PRD_LAQOO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
+The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.laaqo.com`-style routing (`PRD_LAAQO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
 
 ## No Hardcoded IDs
 
@@ -73,7 +73,7 @@ Both reuse the same provisioning service; only authorization policy differs.
 
 Accept `Idempotency-Key`. Support `not_started`, `in_progress`, `completed`, and `failed`. Retries must not duplicate tenants, stores, domains, subscriptions, or themes.
 
-Idempotency for this workflow is backed by the generic `idempotency_keys` table (`DATABASE_SCHEMA_LAQOO_v2.0.md` §50) using `scope = "merchant_onboarding"` and `key = Idempotency-Key` header value. This is a distinct mechanism from `payment_events` provider-event deduplication (§28 of the same document) — the two must not be conflated: `idempotency_keys` protects client-initiated retries of the same logical operation, while `payment_events` deduplicates provider-initiated webhook deliveries.
+Idempotency for this workflow is backed by the generic `idempotency_keys` table (`DATABASE_SCHEMA_LAAQO_v2.0.md` §50) using `scope = "merchant_onboarding"` and `key = Idempotency-Key` header value. This is a distinct mechanism from `payment_events` provider-event deduplication (§28 of the same document) — the two must not be conflated: `idempotency_keys` protects client-initiated retries of the same logical operation, while `payment_events` deduplicates provider-initiated webhook deliveries.
 
 Use database transactions for local records where practical and explicit retry/recovery for external providers.
 

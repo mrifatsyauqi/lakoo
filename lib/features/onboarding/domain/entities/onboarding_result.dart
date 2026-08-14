@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// Result of a successful (or idempotently-replayed) merchant provisioning
 /// call, mirroring the response of `provision_merchant_onboarding`
-/// (API_SPEC_LAQOO_v2.0.md "Merchant Onboarding").
+/// (API_SPEC_LAAQO_v2.0.md "Merchant Onboarding").
 class OnboardingResult extends Equatable {
   const OnboardingResult({
     required this.tenantId,

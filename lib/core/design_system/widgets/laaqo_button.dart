@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 /// Primary call-to-action button.
 ///
 /// Enforces the minimum 44x44 touch target required by
-/// UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md SS25 and shows its own loading state so
+/// UI_UX_DESIGN_BRIEF_LAAQO_v2.0.md SS25 and shows its own loading state so
 /// screens don't need ad hoc disabled/spinner logic per call site.
-class LaqooButton extends StatelessWidget {
-  const LaqooButton({
+class LaaqoButton extends StatelessWidget {
+  const LaaqoButton({
     required this.label,
     required this.onPressed,
     this.isLoading = false,

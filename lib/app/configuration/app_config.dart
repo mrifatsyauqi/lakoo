@@ -4,7 +4,7 @@ import 'environment.dart';
 ///
 /// Values are read from `--dart-define` (or `--dart-define-from-file`), never
 /// hardcoded and never committed as plain secrets to source control --
-/// see ARCHITECTURE_LAQOO_v2.0.md SS43 and SECURITY_LAQOO_v2.0.md SS23.
+/// see ARCHITECTURE_LAAQO_v2.0.md SS43 and SECURITY_LAAQO_v2.0.md SS23.
 ///
 /// Example:
 /// ```
@@ -25,7 +25,7 @@ class AppConfig {
 
   /// Builds configuration from `--dart-define` values supplied at build/run
   /// time. `API_BASE_URL` falls back to the per-environment default from
-  /// API_SPEC_LAQOO_v2.0.md SS3 when not explicitly provided; Supabase
+  /// API_SPEC_LAAQO_v2.0.md SS3 when not explicitly provided; Supabase
   /// credentials have no default and must always be supplied explicitly.
   factory AppConfig.fromEnvironment() {
     final environment = Environment.fromName(
@@ -52,8 +52,8 @@ class AppConfig {
   final String supabaseAnonKey;
 
   /// Root domain merchant subdomains are provisioned under (e.g.
-  /// `budi-fashion.laaqo.com`) -- see DATABASE_SCHEMA_LAQOO_v2.0.md SS46 and
-  /// PROMPT_02_TENANT_STORE_IMPLEMENTATION_LAQOO_v1.01.md SS13. Never
+  /// `budi-fashion.laaqo.com`) -- see DATABASE_SCHEMA_LAAQO_v2.0.md SS46 and
+  /// PROMPT_02_TENANT_STORE_IMPLEMENTATION_LAAQO_v1.01.md SS13. Never
   /// hardcoded at call sites; always read from here.
   final String platformStoreDomain;
 

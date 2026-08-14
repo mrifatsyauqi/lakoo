@@ -9,13 +9,13 @@ import '../../../core/design_system/tokens/radius_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
 import '../../../core/design_system/widgets/async_view.dart';
-import '../../../core/design_system/widgets/laqoo_button.dart';
+import '../../../core/design_system/widgets/laaqo_button.dart';
 import '../../theme/domain/entities/theme_preset.dart';
 import '../application/onboarding_flow_controller.dart';
 import 'widgets/onboarding_scaffold.dart';
 
 /// Screens 14-15 "Choose Theme" / "Theme Preview"
-/// (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS7) as one screen: selecting
+/// (LAAQO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS7) as one screen: selecting
 /// a preset shows its selected state inline, per the brief's own
 /// state/variant guidance. Full customizer/live rendering is out of Phase 2
 /// scope (SS7 "Full visual customization belongs to Phase 3") -- this only
@@ -67,8 +67,8 @@ class _ChooseThemePageState extends ConsumerState<ChooseThemePage> {
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: maxCrossAxisExtent,
-                  mainAxisSpacing: LaqooSpacing.md,
-                  crossAxisSpacing: LaqooSpacing.md,
+                  mainAxisSpacing: LaaqoSpacing.md,
+                  crossAxisSpacing: LaaqoSpacing.md,
                   childAspectRatio: 0.8,
                 ),
                 itemCount: presets.length,
@@ -82,8 +82,8 @@ class _ChooseThemePageState extends ConsumerState<ChooseThemePage> {
                   );
                 },
               ),
-              const SizedBox(height: LaqooSpacing.xl),
-              LaqooButton(
+              const SizedBox(height: LaaqoSpacing.xl),
+              LaaqoButton(
                 label: 'Lanjutkan',
                 onPressed: formState.selectedThemeSlug == null
                     ? null
@@ -116,17 +116,17 @@ class _ThemePresetCard extends StatelessWidget {
       label: preset.name,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(LaqooRadius.md),
+        borderRadius: BorderRadius.circular(LaaqoRadius.md),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(LaqooRadius.md),
-            color: LaqooColors.surface,
+            borderRadius: BorderRadius.circular(LaaqoRadius.md),
+            color: LaaqoColors.surface,
             border: Border.all(
-              color: isSelected ? LaqooColors.primary : LaqooColors.border,
+              color: isSelected ? LaaqoColors.primary : LaaqoColors.border,
               width: isSelected ? 2 : 1,
             ),
           ),
-          padding: const EdgeInsets.all(LaqooSpacing.md),
+          padding: const EdgeInsets.all(LaaqoSpacing.md),
           child: Stack(
             children: [
               Column(
@@ -136,11 +136,11 @@ class _ThemePresetCard extends StatelessWidget {
                     Icons.palette_outlined,
                     size: 40,
                     color: isSelected
-                        ? LaqooColors.primary
-                        : LaqooColors.textSecondary,
+                        ? LaaqoColors.primary
+                        : LaaqoColors.textSecondary,
                   ),
-                  const SizedBox(height: LaqooSpacing.sm),
-                  Text(preset.name, style: LaqooTypography.body),
+                  const SizedBox(height: LaaqoSpacing.sm),
+                  Text(preset.name, style: LaaqoTypography.body),
                 ],
               ),
               if (isSelected)
@@ -148,7 +148,7 @@ class _ThemePresetCard extends StatelessWidget {
                   top: 0,
                   right: 0,
                   child: Icon(Icons.check_circle,
-                      size: 20, color: LaqooColors.primary),
+                      size: 20, color: LaaqoColors.primary),
                 ),
             ],
           ),

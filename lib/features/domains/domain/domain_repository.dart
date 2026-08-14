@@ -1,11 +1,11 @@
 import '../../../core/error/result.dart';
 import '../../store/domain/entities/store_context.dart';
 
-/// Backs `DomainService` (MERCHANT_ONBOARDING_LAQOO_v2.0.md,
-/// PROMPT_02_TENANT_STORE_IMPLEMENTATION_LAQOO_v1.01.md SS-DomainService):
+/// Backs `DomainService` (MERCHANT_ONBOARDING_LAAQO_v2.0.md,
+/// PROMPT_02_TENANT_STORE_IMPLEMENTATION_LAAQO_v1.01.md SS-DomainService):
 /// subdomain availability checking during onboarding, and the public Store
 /// Resolver used to turn a hostname into a [StoreContext]
-/// (API_SPEC_LAQOO_v2.0.md "Resolve Store by Host").
+/// (API_SPEC_LAAQO_v2.0.md "Resolve Store by Host").
 ///
 /// The platform root domain (e.g. `laaqo.com`) is never hardcoded here or
 /// in any implementation -- callers must supply it from `AppConfig`.

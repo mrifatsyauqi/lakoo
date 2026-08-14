@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/error/app_error.dart';
-import 'package:laqoo/core/error/result.dart';
-import 'package:laqoo/features/domains/application/domain_service.dart';
-import 'package:laqoo/features/domains/domain/domain_repository.dart';
-import 'package:laqoo/features/store/domain/entities/store_context.dart';
+import 'package:laaqo/core/error/app_error.dart';
+import 'package:laaqo/core/error/result.dart';
+import 'package:laaqo/features/domains/application/domain_service.dart';
+import 'package:laaqo/features/domains/domain/domain_repository.dart';
+import 'package:laaqo/features/store/domain/entities/store_context.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockDomainRepository extends Mock implements DomainRepository {}

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-/// Corner-radius scale, per THEME_SYSTEM_LAQOO_v2.0.md SS9 layout tokens.
-abstract final class LaqooRadius {
+/// Corner-radius scale, per THEME_SYSTEM_LAAQO_v2.0.md SS9 layout tokens.
+abstract final class LaaqoRadius {
   static const double sm = 8;
   static const double md = 12;
   static const double lg = 16;

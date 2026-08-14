@@ -1,19 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/error/app_error.dart';
-import 'package:laqoo/core/error/result.dart';
-import 'package:laqoo/core/logging/app_logger.dart';
-import 'package:laqoo/features/domains/application/domain_service.dart';
-import 'package:laqoo/features/onboarding/application/merchant_onboarding_service.dart';
-import 'package:laqoo/features/onboarding/domain/entities/onboarding_result.dart';
-import 'package:laqoo/features/onboarding/domain/onboarding_repository.dart';
-import 'package:laqoo/features/store/application/store_defaults_service.dart';
-import 'package:laqoo/features/store/application/store_service.dart';
-import 'package:laqoo/features/store/domain/entities/store.dart';
-import 'package:laqoo/features/subscription/application/subscription_service.dart';
-import 'package:laqoo/features/tenant/application/membership_service.dart';
-import 'package:laqoo/features/tenant/application/tenant_service.dart';
-import 'package:laqoo/features/tenant/domain/entities/tenant.dart';
-import 'package:laqoo/features/theme/application/theme_service.dart';
+import 'package:laaqo/core/error/app_error.dart';
+import 'package:laaqo/core/error/result.dart';
+import 'package:laaqo/core/logging/app_logger.dart';
+import 'package:laaqo/features/domains/application/domain_service.dart';
+import 'package:laaqo/features/onboarding/application/merchant_onboarding_service.dart';
+import 'package:laaqo/features/onboarding/domain/entities/onboarding_result.dart';
+import 'package:laaqo/features/onboarding/domain/onboarding_repository.dart';
+import 'package:laaqo/features/store/application/store_defaults_service.dart';
+import 'package:laaqo/features/store/application/store_service.dart';
+import 'package:laaqo/features/store/domain/entities/store.dart';
+import 'package:laaqo/features/subscription/application/subscription_service.dart';
+import 'package:laaqo/features/tenant/application/membership_service.dart';
+import 'package:laaqo/features/tenant/application/tenant_service.dart';
+import 'package:laaqo/features/tenant/domain/entities/tenant.dart';
+import 'package:laaqo/features/theme/application/theme_service.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockOnboardingRepository extends Mock implements OnboardingRepository {}

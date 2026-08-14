@@ -1,15 +1,15 @@
-# LAQOO — DEVELOPMENT RULES
+# LAAQO — DEVELOPMENT RULES
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Laqoo  
+**Product:** Laaqo  
 **Primary Stack:** Flutter + Dart + Riverpod + go_router + PostgreSQL/Supabase + Cloudflare R2
 
 ---
 
 ## 1. PURPOSE
 
-Dokumen ini menjadi aturan kerja development Laqoo agar seluruh codebase:
+Dokumen ini menjadi aturan kerja development Laaqo agar seluruh codebase:
 
 - Modular
 - Konsisten
@@ -29,27 +29,27 @@ Aturan ini berlaku untuk developer maupun AI coding agent seperti Antigravity/Cu
 Sebelum coding, baca **seluruh** Architecture Baseline v2.0 sesuai urutan berikut — tidak boleh melewati satu pun, termasuk `MERCHANT_ONBOARDING`:
 
 ```text
-PRD_LAQOO_v2.0.md
+PRD_LAAQO_v2.0.md
  ↓
-BLUEPRINT_LAQOO_v2.0.md
+BLUEPRINT_LAAQO_v2.0.md
  ↓
-ARCHITECTURE_LAQOO_v2.0.md
+ARCHITECTURE_LAAQO_v2.0.md
  ↓
-MERCHANT_ONBOARDING_LAQOO_v2.0.md
+MERCHANT_ONBOARDING_LAAQO_v2.0.md
  ↓
-DATABASE_SCHEMA_LAQOO_v2.0.md
+DATABASE_SCHEMA_LAAQO_v2.0.md
  ↓
-API_SPEC_LAQOO_v2.0.md
+API_SPEC_LAAQO_v2.0.md
  ↓
-THEME_SYSTEM_LAQOO_v2.0.md
+THEME_SYSTEM_LAAQO_v2.0.md
  ↓
-UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md
+UI_UX_DESIGN_BRIEF_LAAQO_v2.0.md
  ↓
-SECURITY_LAQOO_v2.0.md
+SECURITY_LAAQO_v2.0.md
  ↓
-DEVELOPMENT_RULES_LAQOO_v2.0.md
+DEVELOPMENT_RULES_LAAQO_v2.0.md
  ↓
-MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md
+MASTER_IMPLEMENTATION_PROMPT_LAAQO_v2.0.md
 ```
 
 `MERCHANT_ONBOARDING` diletakkan sebelum `DATABASE_SCHEMA`/`API_SPEC` secara sengaja: dokumen itu menjelaskan bagaimana tenant/store dibuat, dan desain tabel/endpoint provisioning diturunkan darinya — bukan sebaliknya. `UI_UX_DESIGN_BRIEF` diletakkan setelah `THEME_SYSTEM` karena UI/UX mengonsumsi schema tema yang sudah didefinisikan, dan sebelum `SECURITY`/`DEVELOPMENT_RULES` karena kedua dokumen tersebut mengatur bagaimana seluruh permukaan produk (termasuk UI ini) diimplementasikan secara aman.
@@ -80,7 +80,7 @@ Identifikasi conflict dan dokumentasikan perubahan.
 Recommended:
 
 ```text
-laqoo/
+laaqo/
 ├── lib/
 │   ├── app/
 │   ├── core/
@@ -323,7 +323,7 @@ Do not create tiny components only to increase file count.
 
 # 13. DESIGN SYSTEM RULES
 
-All UI must use Laqoo Design System.
+All UI must use Laaqo Design System.
 
 Use:
 
@@ -551,7 +551,7 @@ Never:
 - Log credentials.
 - Commit `.env` secrets.
 
-Follow `SECURITY_LAQOO_v2.0.md`.
+Follow `SECURITY_LAAQO_v2.0.md`.
 
 ---
 
@@ -627,7 +627,7 @@ Rollback
 
 Published versions are immutable.
 
-Follow `THEME_SYSTEM_LAQOO_v2.0.md`.
+Follow `THEME_SYSTEM_LAAQO_v2.0.md`.
 
 ---
 
@@ -1213,7 +1213,7 @@ Before feature completion:
 A feature is Done when:
 
 - Requirement is implemented.
-- UI matches Laqoo Design System.
+- UI matches Laaqo Design System.
 - Responsive behavior works.
 - Architecture boundaries are respected.
 - Business rules are in correct layers.
@@ -1261,7 +1261,7 @@ Monitoring
 
 # 60. FINAL DEVELOPMENT PHILOSOPHY
 
-Laqoo should be developed as:
+Laaqo should be developed as:
 
 ```text
 Modular
@@ -1283,7 +1283,7 @@ The objective is not to create the most complicated architecture.
 
 The objective is:
 
-> **Build a system that remains easy to understand and cheap to change as Laqoo grows.**
+> **Build a system that remains easy to understand and cheap to change as Laaqo grows.**
 
 # 61. DYNAMIC MERCHANT CREATION RULES
 

@@ -7,7 +7,7 @@ import '../tokens/typography_tokens.dart';
 
 /// Renders a [ViewState] with the shared loading/empty/error/success
 /// treatment so every screen looks and behaves consistently
-/// (ARCHITECTURE_LAQOO_v2.0.md SS34, DEVELOPMENT_RULES_LAQOO_v2.0.md SS30).
+/// (ARCHITECTURE_LAAQO_v2.0.md SS34, DEVELOPMENT_RULES_LAAQO_v2.0.md SS30).
 class AsyncView<T> extends StatelessWidget {
   const AsyncView({
     required this.state,
@@ -46,15 +46,15 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(LaqooSpacing.xl),
+        padding: const EdgeInsets.all(LaaqoSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(text,
-                style: LaqooTypography.bodySecondary,
+                style: LaaqoTypography.bodySecondary,
                 textAlign: TextAlign.center),
             if (onRetry != null) ...[
-              const SizedBox(height: LaqooSpacing.md),
+              const SizedBox(height: LaaqoSpacing.md),
               TextButton(onPressed: onRetry, child: const Text('Coba lagi')),
             ],
           ],

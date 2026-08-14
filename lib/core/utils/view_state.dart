@@ -6,7 +6,7 @@ import '../error/app_error.dart';
 ///
 /// Every async screen must represent these states explicitly instead of
 /// ad hoc booleans (`isLoading`, `isError`, ...) -- see
-/// DEVELOPMENT_RULES_LAQOO_v2.0.md SS10 and ARCHITECTURE_LAQOO_v2.0.md SS34.
+/// DEVELOPMENT_RULES_LAAQO_v2.0.md SS10 and ARCHITECTURE_LAAQO_v2.0.md SS34.
 sealed class ViewState<T> extends Equatable {
   const ViewState();
 

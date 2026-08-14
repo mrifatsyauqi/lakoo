@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/error/result.dart';
-import 'package:laqoo/features/dashboard/presentation/dashboard_overview_page.dart';
-import 'package:laqoo/features/store/application/store_providers.dart';
-import 'package:laqoo/features/store/domain/entities/store.dart';
-import 'package:laqoo/features/store/domain/store_repository.dart';
+import 'package:laaqo/core/error/result.dart';
+import 'package:laaqo/features/dashboard/presentation/dashboard_overview_page.dart';
+import 'package:laaqo/features/store/application/store_providers.dart';
+import 'package:laaqo/features/store/domain/entities/store.dart';
+import 'package:laaqo/features/store/domain/store_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/viewport.dart';
@@ -46,7 +46,7 @@ void main() {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Selamat datang di Laqoo'), findsOneWidget);
+    expect(find.textContaining('Selamat datang di Laaqo'), findsOneWidget);
     expect(find.text('Budi Fashion'), findsOneWidget);
     expect(find.text('Toko dibuat'), findsOneWidget);
     expect(find.text('Tambah produk pertama'), findsOneWidget);

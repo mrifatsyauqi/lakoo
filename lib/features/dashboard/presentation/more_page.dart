@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/application/auth_providers.dart';
 
-/// Screen 23 "More Menu" (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS12:
+/// Screen 23 "More Menu" (LAAQO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS12:
 /// "More contains future modules"). Only Phase-2-ready destinations are
 /// functional (PROMPT_02B SS11) -- every module the brief lists here
 /// belongs to a later phase, so each is a disabled, honestly-labeled

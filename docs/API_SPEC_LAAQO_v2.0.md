@@ -1,15 +1,15 @@
-# LAQOO — API SPECIFICATION
+# LAAQO — API SPECIFICATION
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Laqoo  
+**Product:** Laaqo  
 **Architecture:** Flutter + Riverpod + go_router + PostgreSQL/Supabase initial backend
 
 ---
 
 ## 1. PURPOSE
 
-Dokumen ini mendefinisikan kontrak API Laqoo sebagai penghubung antara:
+Dokumen ini mendefinisikan kontrak API Laaqo sebagai penghubung antara:
 
 ```text
 Flutter Application
@@ -480,7 +480,7 @@ Search should be:
 
 ## Resolve Store by Host
 
-This is the entry point the storefront application calls on startup/navigation, **before** any authentication — it implements the Store Resolver flow defined in `PRD_LAQOO_v2.0.md` §4.3, `BLUEPRINT_LAQOO_v2.0.md` §5, and `ARCHITECTURE_LAQOO_v2.0.md` §13. Without this endpoint the Flutter storefront has no documented way to turn a hostname into a `StoreContext`.
+This is the entry point the storefront application calls on startup/navigation, **before** any authentication — it implements the Store Resolver flow defined in `PRD_LAAQO_v2.0.md` §4.3, `BLUEPRINT_LAAQO_v2.0.md` §5, and `ARCHITECTURE_LAAQO_v2.0.md` §13. Without this endpoint the Flutter storefront has no documented way to turn a hostname into a `StoreContext`.
 
 ```http
 GET /api/v1/resolve?host={hostname}
@@ -488,7 +488,7 @@ GET /api/v1/resolve?host={hostname}
 
 Example: `GET /api/v1/resolve?host=budi-fashion.laaqo.com`
 
-No authentication required — this must work for anonymous customers. The server looks up `host` against `domains.domain` (both `type = subdomain` and `type = custom_domain` rows, per `DATABASE_SCHEMA_LAQOO_v2.0.md` §46), and returns the resolved `StoreContext`:
+No authentication required — this must work for anonymous customers. The server looks up `host` against `domains.domain` (both `type = subdomain` and `type = custom_domain` rows, per `DATABASE_SCHEMA_LAAQO_v2.0.md` §46), and returns the resolved `StoreContext`:
 
 ```json
 {
@@ -504,7 +504,7 @@ No authentication required — this must work for anonymous customers. The serve
 }
 ```
 
-`theme_version_id` references the store's current **published** `theme_versions` row (`DATABASE_SCHEMA_LAQOO_v2.0.md` §42) — never a draft. If `host` does not match any verified domain, respond `404 NOT_FOUND`. If the store's subscription is `suspended`/`expired`, still resolve the store (so the app can show an appropriate suspended-store page) but set `subscription_status` accordingly — do not silently 404 a suspended store.
+`theme_version_id` references the store's current **published** `theme_versions` row (`DATABASE_SCHEMA_LAAQO_v2.0.md` §42) — never a draft. If `host` does not match any verified domain, respond `404 NOT_FOUND`. If the store's subscription is `suspended`/`expired`, still resolve the store (so the app can show an appropriate suspended-store page) but set `subscription_status` accordingly — do not silently 404 a suspended store.
 
 This response is safe to cache briefly client-side; it must be invalidated on theme publish and on domain/subscription changes.
 
@@ -524,8 +524,8 @@ Request:
 
 ```json
 {
-  "name": "Toko Laqoo",
-  "slug": "toko-laqoo"
+  "name": "Toko Laaqo",
+  "slug": "toko-laaqo"
 }
 ```
 
@@ -710,7 +710,7 @@ PATCH /api/v1/stores/{store_id}/customers/{customer_id}
 
 ## Consent
 
-`PATCH .../customers/{customer_id}` must NOT be used to change `whatsapp_opt_in` directly — consent changes go through a dedicated endpoint so every change is guaranteed to write a `customer_consent_events` row (`DATABASE_SCHEMA_LAQOO_v2.0.md` §17.1), not just flip a boolean.
+`PATCH .../customers/{customer_id}` must NOT be used to change `whatsapp_opt_in` directly — consent changes go through a dedicated endpoint so every change is guaranteed to write a `customer_consent_events` row (`DATABASE_SCHEMA_LAAQO_v2.0.md` §17.1), not just flip a boolean.
 
 ```http
 GET  /api/v1/stores/{store_id}/customers/{customer_id}/consent
@@ -830,7 +830,7 @@ POST /checkout
 
 ## Update Order Status
 
-Orders carry three independent status fields — `status`, `payment_status`, `fulfillment_status` (see `DATABASE_SCHEMA_LAQOO_v2.0.md` §24). Fulfillment progression is updated through a dedicated endpoint; `payment_status` is only ever changed by the payment webhook flow (§32), never by this endpoint.
+Orders carry three independent status fields — `status`, `payment_status`, `fulfillment_status` (see `DATABASE_SCHEMA_LAAQO_v2.0.md` §24). Fulfillment progression is updated through a dedicated endpoint; `payment_status` is only ever changed by the payment webhook flow (§32), never by this endpoint.
 
 ```http
 POST /api/v1/stores/{store_id}/orders/{order_id}/fulfillment-status
@@ -856,7 +856,7 @@ Response includes the full order with all three status fields:
 }
 ```
 
-Server validates allowed state transitions per `DATABASE_SCHEMA_LAQOO_v2.0.md` §24 and recomputes `order.status` when applicable (e.g. `fulfillment_status = delivered` → `order.status = completed`).
+Server validates allowed state transitions per `DATABASE_SCHEMA_LAAQO_v2.0.md` §24 and recomputes `order.status` when applicable (e.g. `fulfillment_status = delivered` → `order.status = completed`).
 
 ---
 
@@ -998,7 +998,7 @@ Response:
 }
 ```
 
-The server generates a short-lived signed URL from `invoices.pdf_object_key` on every call (see `DATABASE_SCHEMA_LAQOO_v2.0.md` §30) — no permanent URL is stored or returned from a prior request. PDF generation may be asynchronous; if not yet generated, respond `202 Accepted` and let the client poll.
+The server generates a short-lived signed URL from `invoices.pdf_object_key` on every call (see `DATABASE_SCHEMA_LAAQO_v2.0.md` §30) — no permanent URL is stored or returned from a prior request. PDF generation may be asynchronous; if not yet generated, respond `202 Accepted` and let the client poll.
 
 ---
 
@@ -1146,7 +1146,7 @@ POST /api/v1/notifications/read-all
 
 # 44. THEME
 
-Theme has three distinct backing tables (`DATABASE_SCHEMA_LAQOO_v2.0.md` §40-43: `theme_presets`, `themes`, `theme_versions`, `theme_drafts`) — the endpoints below map to them explicitly rather than sharing one ambiguous `/theme` path for both draft and published data.
+Theme has three distinct backing tables (`DATABASE_SCHEMA_LAAQO_v2.0.md` §40-43: `theme_presets`, `themes`, `theme_versions`, `theme_drafts`) — the endpoints below map to them explicitly rather than sharing one ambiguous `/theme` path for both draft and published data.
 
 ## Published Theme
 
@@ -1182,7 +1182,7 @@ POST /api/v1/stores/{store_id}/theme/preview
 
 ## Publish
 
-Validates `theme_drafts.config_json`, creates a new immutable `theme_versions` row, and updates `themes.current_version_id` to point at it. The draft row itself is not deleted — it remains the starting point for the next edit session (`THEME_SYSTEM_LAQOO_v2.0.md` §33).
+Validates `theme_drafts.config_json`, creates a new immutable `theme_versions` row, and updates `themes.current_version_id` to point at it. The draft row itself is not deleted — it remains the starting point for the next edit session (`THEME_SYSTEM_LAAQO_v2.0.md` §33).
 
 ```http
 POST /api/v1/stores/{store_id}/theme/publish
@@ -1232,7 +1232,7 @@ Menu item ordering must be validated server-side.
 
 # 48. CUSTOM DOMAINS
 
-The default `subdomain` domain is created automatically by `DomainService` during merchant onboarding (`MERCHANT_ONBOARDING_LAQOO_v2.0.md`) — it is never created through this endpoint. This endpoint is only for adding a `custom_domain`.
+The default `subdomain` domain is created automatically by `DomainService` during merchant onboarding (`MERCHANT_ONBOARDING_LAAQO_v2.0.md`) — it is never created through this endpoint. This endpoint is only for adding a `custom_domain`.
 
 ## Add Domain
 
@@ -1249,7 +1249,7 @@ Request:
 }
 ```
 
-`type` accepts only `subdomain` or `custom_domain` (lowercase — see `DATABASE_SCHEMA_LAQOO_v2.0.md` §46).
+`type` accepts only `subdomain` or `custom_domain` (lowercase — see `DATABASE_SCHEMA_LAAQO_v2.0.md` §46).
 
 ## List
 
@@ -1475,7 +1475,7 @@ Critical POST requests may accept:
 Idempotency-Key: <unique-key>
 ```
 
-Required/recommended for the operations below, using the `idempotency_keys.scope` values finalized in `DATABASE_SCHEMA_LAQOO_v2.0.md` §52 — do not invent additional per-feature scope strings:
+Required/recommended for the operations below, using the `idempotency_keys.scope` values finalized in `DATABASE_SCHEMA_LAAQO_v2.0.md` §52 — do not invent additional per-feature scope strings:
 
 | Operation | `scope` value |
 |---|---|
@@ -1748,7 +1748,7 @@ must be updated together.
 
 # 70. FINAL API VISION
 
-Laqoo API must be:
+Laaqo API must be:
 
 ```text
 Consistent
@@ -1772,11 +1772,11 @@ Easy to evolve
 
 Primary principle:
 
-> **The API is a stable contract between Laqoo clients, business logic, database, and external providers.**
+> **The API is a stable contract between Laaqo clients, business logic, database, and external providers.**
 
 # 71. MERCHANT ONBOARDING API
 
-Full flow and provisioning rules: `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.
+Full flow and provisioning rules: `MERCHANT_ONBOARDING_LAAQO_v2.0.md`.
 
 ```http
 POST /api/v1/onboarding/merchant
@@ -1801,6 +1801,6 @@ The authenticated user becomes owner. Client must not submit authoritative `tena
 }
 ```
 
-Support `Idempotency-Key` (backed by `idempotency_keys` with `scope = merchant_onboarding` — see `DATABASE_SCHEMA_LAQOO_v2.0.md` §52). Repeated requests with the same key must not create duplicate tenant/store/domain/subscription/theme records, and must return the same response as the original successful attempt.
+Support `Idempotency-Key` (backed by `idempotency_keys` with `scope = merchant_onboarding` — see `DATABASE_SCHEMA_LAAQO_v2.0.md` §52). Repeated requests with the same key must not create duplicate tenant/store/domain/subscription/theme records, and must return the same response as the original successful attempt.
 
 Super Admin may use `POST /api/v1/admin/merchants`, but must reuse the same provisioning service. Existing users/workspaces must be detected; partial failures must be recoverable.

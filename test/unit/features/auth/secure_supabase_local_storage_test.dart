@@ -1,12 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/features/auth/data/secure_supabase_local_storage.dart';
+import 'package:laaqo/features/auth/data/secure_supabase_local_storage.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockFlutterSecureStorage extends Mock implements FlutterSecureStorage {}
 
 void main() {
-  // SECURITY_LAQOO_v2.0.md SS24: the Supabase session (access/refresh
+  // SECURITY_LAAQO_v2.0.md SS24: the Supabase session (access/refresh
   // token) must go through platform secure storage, never
   // supabase_flutter's default plain SharedPreferences-backed storage.
   group('SecureSupabaseLocalStorage', () {

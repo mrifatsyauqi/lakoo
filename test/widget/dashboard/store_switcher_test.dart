@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/error/result.dart';
-import 'package:laqoo/features/dashboard/presentation/store_switcher.dart';
-import 'package:laqoo/features/store/application/store_providers.dart';
-import 'package:laqoo/features/store/domain/entities/store.dart';
-import 'package:laqoo/features/store/domain/store_repository.dart';
+import 'package:laaqo/core/error/result.dart';
+import 'package:laaqo/features/dashboard/presentation/store_switcher.dart';
+import 'package:laaqo/features/store/application/store_providers.dart';
+import 'package:laaqo/features/store/domain/entities/store.dart';
+import 'package:laaqo/features/store/domain/store_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockStoreRepository extends Mock implements StoreRepository {}

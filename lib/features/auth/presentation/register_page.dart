@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
-import '../../../core/design_system/widgets/laqoo_button.dart';
+import '../../../core/design_system/widgets/laaqo_button.dart';
 import '../../../core/utils/view_state.dart';
 import '../application/register_controller.dart';
 import 'provider_unavailable_page.dart';
@@ -65,7 +65,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(LaqooSpacing.xl),
+            padding: const EdgeInsets.all(LaaqoSpacing.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(
@@ -74,14 +74,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Daftar Akun Laqoo',
-                        style: LaqooTypography.heading1),
-                    const SizedBox(height: LaqooSpacing.xs),
+                    const Text('Daftar Akun Laaqo',
+                        style: LaaqoTypography.heading1),
+                    const SizedBox(height: LaaqoSpacing.xs),
                     const Text(
                       'Mulai buka toko fashion online Anda.',
-                      style: LaqooTypography.bodySecondary,
+                      style: LaaqoTypography.bodySecondary,
                     ),
-                    const SizedBox(height: LaqooSpacing.xxl),
+                    const SizedBox(height: LaaqoSpacing.xxl),
                     TextFormField(
                       controller: _nameController,
                       autofillHints: const [AutofillHints.name],
@@ -92,7 +92,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                               ? 'Nama wajib diisi.'
                               : null,
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -103,7 +103,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                               ? 'Email wajib diisi.'
                               : null,
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -125,7 +125,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           ? 'Kata sandi minimal 8 karakter.'
                           : null,
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextFormField(
                       controller: _confirmPasswordController,
                       obscureText: _obscureConfirmPassword,
@@ -149,12 +149,12 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           : null,
                       onFieldSubmitted: (_) => _submit(),
                     ),
-                    const SizedBox(height: LaqooSpacing.xl),
-                    LaqooButton(
+                    const SizedBox(height: LaaqoSpacing.xl),
+                    LaaqoButton(
                         label: 'Daftar',
                         isLoading: isLoading,
                         onPressed: _submit),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -164,7 +164,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       ),
                       child: const Text('Daftar dengan Google'),
                     ),
-                    const SizedBox(height: LaqooSpacing.xs),
+                    const SizedBox(height: LaaqoSpacing.xs),
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -174,7 +174,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       ),
                       child: const Text('Daftar dengan WhatsApp'),
                     ),
-                    const SizedBox(height: LaqooSpacing.md),
+                    const SizedBox(height: LaaqoSpacing.md),
                     TextButton(
                       onPressed: () => context.go(AppRoutes.login),
                       child: const Text('Sudah punya akun? Masuk'),

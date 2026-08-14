@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Immutable, published theme snapshot, mirroring the `theme_versions`
-/// table (DATABASE_SCHEMA_LAQOO_v2.0.md SS42). Never mutated after
+/// table (DATABASE_SCHEMA_LAAQO_v2.0.md SS42). Never mutated after
 /// creation -- rollback creates a new version instead.
 class ThemeVersion extends Equatable {
   const ThemeVersion({

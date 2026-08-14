@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Storefront/business boundary owned by a tenant, mirroring the `stores`
-/// table (DATABASE_SCHEMA_LAQOO_v2.0.md SS8). MVP policy is
+/// table (DATABASE_SCHEMA_LAAQO_v2.0.md SS8). MVP policy is
 /// `1 Tenant = 1 Store`, but the schema remains multi-store ready.
 class Store extends Equatable {
   const Store({

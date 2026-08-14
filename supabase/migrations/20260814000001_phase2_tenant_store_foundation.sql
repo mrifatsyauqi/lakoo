@@ -1,6 +1,6 @@
 -- Phase 2: Tenant, Membership, Store, Domain, Subscription, Theme foundation.
--- Schema and constraints per DATABASE_SCHEMA_LAQOO_v2.0.md SS7-10, SS40-52.
--- RLS strategy per DATABASE_SCHEMA_LAQOO_v2.0.md SS53-54.
+-- Schema and constraints per DATABASE_SCHEMA_LAAQO_v2.0.md SS7-10, SS40-52.
+-- RLS strategy per DATABASE_SCHEMA_LAAQO_v2.0.md SS53-54.
 
 -- =============================================================================
 -- 1. TENANTS
@@ -514,7 +514,7 @@ grant execute on function check_subdomain_availability(text, text) to anon, auth
 -- =============================================================================
 -- 14. RPC: resolve_store_by_host
 -- =============================================================================
--- Public Store Resolver (API_SPEC_LAQOO_v2.0.md "Resolve Store by Host").
+-- Public Store Resolver (API_SPEC_LAAQO_v2.0.md "Resolve Store by Host").
 -- Returns only public-safe StoreContext fields. Resolves against verified
 -- domains only.
 
@@ -557,7 +557,7 @@ grant execute on function resolve_store_by_host(text) to anon, authenticated;
 -- =============================================================================
 -- 15. RPC: provision_merchant_onboarding
 -- =============================================================================
--- Atomic merchant onboarding (MERCHANT_ONBOARDING_LAQOO_v2.0.md). Runs as
+-- Atomic merchant onboarding (MERCHANT_ONBOARDING_LAAQO_v2.0.md). Runs as
 -- SECURITY DEFINER to cross the RLS "bootstrap" gap: a brand-new user has no
 -- membership yet, so a membership-gated INSERT policy cannot authorize their
 -- own first tenant/membership/store rows. auth.uid() is still read from the

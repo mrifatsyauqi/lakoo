@@ -7,7 +7,7 @@ import '../../../../core/design_system/tokens/typography_tokens.dart';
 import '../../../../core/design_system/widgets/onboarding_progress.dart';
 
 /// Shared shell for the 4-step onboarding form flow (Create Store -> Choose
-/// URL -> Choose Theme), per LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS5/6/7
+/// URL -> Choose Theme), per LAAQO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS5/6/7
 /// (mobile mockups), SS14 (desktop two-column + stepper), and SS15
 /// (responsive rules: wider tablet container, two-column desktop, no
 /// blindly-stretched mobile layout). Centralizes the mobile/tablet/desktop
@@ -48,13 +48,13 @@ class OnboardingScaffold extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(title, style: LaqooTypography.heading2),
-          const SizedBox(height: LaqooSpacing.xs),
-          Text(subtitle, style: LaqooTypography.bodySecondary),
-          const SizedBox(height: LaqooSpacing.xl),
+          Text(title, style: LaaqoTypography.heading2),
+          const SizedBox(height: LaaqoSpacing.xs),
+          Text(subtitle, style: LaaqoTypography.bodySecondary),
+          const SizedBox(height: LaaqoSpacing.xl),
           child,
           if (!isDesktop) ...[
-            const SizedBox(height: LaqooSpacing.xl),
+            const SizedBox(height: LaaqoSpacing.xl),
             Center(
               child: OnboardingProgressDots(
                 currentStep: currentStep,
@@ -70,14 +70,14 @@ class OnboardingScaffold extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(
           leading: onBack != null ? BackButton(onPressed: onBack) : null,
-          title: const Text('LAQOO'),
+          title: const Text('LAAQO'),
         ),
         body: Row(
           children: [
             Container(
               width: 280,
-              padding: const EdgeInsets.all(LaqooSpacing.xxl),
-              color: LaqooColors.surface,
+              padding: const EdgeInsets.all(LaaqoSpacing.xxl),
+              color: LaaqoColors.surface,
               alignment: Alignment.topLeft,
               child: OnboardingStepper(
                 currentStep: currentStep,
@@ -87,7 +87,7 @@ class OnboardingScaffold extends StatelessWidget {
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(LaqooSpacing.xxl),
+                  padding: const EdgeInsets.all(LaaqoSpacing.xxl),
                   child: formContent,
                 ),
               ),
@@ -104,7 +104,7 @@ class OnboardingScaffold extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(LaqooSpacing.xl),
+            padding: const EdgeInsets.all(LaaqoSpacing.xl),
             child: formContent,
           ),
         ),

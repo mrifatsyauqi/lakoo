@@ -26,7 +26,6 @@ const _reservedSubdomains = {
   'help',
   'blog',
   'status',
-  'laqoo',
   'laaqo',
 };
 

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/app/configuration/app_config.dart';
-import 'package:laqoo/app/configuration/app_config_provider.dart';
-import 'package:laqoo/app/configuration/environment.dart';
-import 'package:laqoo/core/utils/view_state.dart';
-import 'package:laqoo/features/auth/presentation/welcome_page.dart';
-import 'package:laqoo/features/onboarding/application/onboarding_flow_controller.dart';
-import 'package:laqoo/features/onboarding/application/onboarding_form_state.dart';
-import 'package:laqoo/features/onboarding/presentation/choose_theme_page.dart';
-import 'package:laqoo/features/onboarding/presentation/choose_url_page.dart';
-import 'package:laqoo/features/theme/domain/entities/theme_preset.dart';
+import 'package:laaqo/app/configuration/app_config.dart';
+import 'package:laaqo/app/configuration/app_config_provider.dart';
+import 'package:laaqo/app/configuration/environment.dart';
+import 'package:laaqo/core/utils/view_state.dart';
+import 'package:laaqo/features/auth/presentation/welcome_page.dart';
+import 'package:laaqo/features/onboarding/application/onboarding_flow_controller.dart';
+import 'package:laaqo/features/onboarding/application/onboarding_form_state.dart';
+import 'package:laaqo/features/onboarding/presentation/choose_theme_page.dart';
+import 'package:laaqo/features/onboarding/presentation/choose_url_page.dart';
+import 'package:laaqo/features/theme/domain/entities/theme_preset.dart';
 
 import '../helpers/viewport.dart';
 

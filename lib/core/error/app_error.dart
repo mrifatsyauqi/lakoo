@@ -2,9 +2,9 @@ import 'package:equatable/equatable.dart';
 
 /// Typed application errors surfaced to the UI as user-friendly state.
 ///
-/// Mirrors the error taxonomy defined in ARCHITECTURE_LAQOO_v2.0.md SS44 and
-/// API_SPEC_LAQOO_v2.0.md SS9. Never expose stack traces or raw provider
-/// payloads through [message] -- see SECURITY_LAQOO_v2.0.md SS12.
+/// Mirrors the error taxonomy defined in ARCHITECTURE_LAAQO_v2.0.md SS44 and
+/// API_SPEC_LAAQO_v2.0.md SS9. Never expose stack traces or raw provider
+/// payloads through [message] -- see SECURITY_LAAQO_v2.0.md SS12.
 sealed class AppError extends Equatable {
   const AppError(this.message, {this.cause});
 

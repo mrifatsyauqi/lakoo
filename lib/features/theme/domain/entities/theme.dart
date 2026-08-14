@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// The active theme assignment for a store, mirroring the `themes` table
-/// (DATABASE_SCHEMA_LAQOO_v2.0.md SS41). One active theme per store (MVP).
+/// (DATABASE_SCHEMA_LAAQO_v2.0.md SS41). One active theme per store (MVP).
 class StoreTheme extends Equatable {
   const StoreTheme({
     required this.id,

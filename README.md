@@ -1,15 +1,15 @@
-# Laqoo
+# Laaqo
 
-Flutter application for the Laqoo Single-Seller Store SaaS platform.
+Flutter application for the Laaqo Single-Seller Store SaaS platform.
 
 Full product/technical specification lives in [`docs/`](docs/) -- read it in
-the order defined by `docs/DEVELOPMENT_RULES_LAQOO_v2.0.md` SS2 before making
+the order defined by `docs/DEVELOPMENT_RULES_LAAQO_v2.0.md` SS2 before making
 architectural changes. This app currently implements **Phase 1 -- Application
-Foundation** only (see `docs/PRD_LAQOO_v2.0.md` SS32).
+Foundation** only (see `docs/PRD_LAAQO_v2.0.md` SS32).
 
 ## Architecture
 
-Feature-first modular architecture, per `docs/ARCHITECTURE_LAQOO_v2.0.md`:
+Feature-first modular architecture, per `docs/ARCHITECTURE_LAAQO_v2.0.md`:
 
 ```text
 lib/
@@ -22,7 +22,7 @@ lib/
 
 Dependency direction: `Presentation -> Application -> Domain <- Data <-
 Infrastructure`. Domain code never imports Flutter or a provider SDK; UI
-never talks to Supabase/dio directly (`docs/ARCHITECTURE_LAQOO_v2.0.md` SS9).
+never talks to Supabase/dio directly (`docs/ARCHITECTURE_LAAQO_v2.0.md` SS9).
 
 ## Stack
 
@@ -32,7 +32,7 @@ Supabase (auth + Postgres), flutter_secure_storage (session tokens).
 ## Running locally
 
 Configuration is passed via `--dart-define`, never hardcoded or committed
-(`docs/SECURITY_LAQOO_v2.0.md` SS23):
+(`docs/SECURITY_LAAQO_v2.0.md` SS23):
 
 ```bash
 flutter run \

@@ -1,15 +1,15 @@
-# LAQOO — APPLICATION ARCHITECTURE
+# LAAQO — APPLICATION ARCHITECTURE
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Laqoo  
+**Product:** Laaqo  
 **Architecture Goal:** Modular, maintainable, scalable, secure, provider-agnostic, Flutter-first.
 
 ---
 
 ## 1. PURPOSE
 
-Dokumen ini mengunci arsitektur teknis Laqoo setelah PRD, Blueprint, dan UI/UX foundation.
+Dokumen ini mengunci arsitektur teknis Laaqo setelah PRD, Blueprint, dan UI/UX foundation.
 
 Tujuan utama:
 
@@ -60,7 +60,7 @@ Authorization harus diverifikasi di backend/database boundary, bukan hanya di UI
 # 3. HIGH-LEVEL ARCHITECTURE
 
 ```text
-                    LAQOO PLATFORM
+                    LAAQO PLATFORM
                           │
               ┌───────────┴───────────┐
               │                       │
@@ -89,7 +89,7 @@ Backend/domain services tetap menjadi source of truth untuk business rules.
 
 # 4. CLIENT ARCHITECTURE
 
-Laqoo menggunakan Flutter dengan feature-first modular architecture.
+Laaqo menggunakan Flutter dengan feature-first modular architecture.
 
 ```text
 lib/
@@ -410,7 +410,7 @@ Tenant context digunakan untuk:
 - Audit log.
 - Notification routing.
 
-`TenantContext` di atas berbeda dari `StoreContext` (`BLUEPRINT_LAQOO_v2.0.md` §5): `StoreContext` dihasilkan dari resolusi host/domain publik tanpa autentikasi (`GET /api/v1/resolve?host=...` — `API_SPEC_LAQOO_v2.0.md` §15), sedangkan `TenantContext` dibentuk setelah user terautentikasi dan memiliki `userId`/`role`. Storefront anonim menggunakan `StoreContext`; dashboard merchant/staff yang sudah login menggunakan `TenantContext`.
+`TenantContext` di atas berbeda dari `StoreContext` (`BLUEPRINT_LAAQO_v2.0.md` §5): `StoreContext` dihasilkan dari resolusi host/domain publik tanpa autentikasi (`GET /api/v1/resolve?host=...` — `API_SPEC_LAAQO_v2.0.md` §15), sedangkan `TenantContext` dibentuk setelah user terautentikasi dan memiliki `userId`/`role`. Storefront anonim menggunakan `StoreContext`; dashboard merchant/staff yang sudah login menggunakan `TenantContext`.
 
 ---
 
@@ -588,7 +588,7 @@ payment_status      → pending / paid / failed / refunded
 fulfillment_status  → unfulfilled / processing / packed / shipped / delivered / cancelled
 ```
 
-Transisi antar field terikat aturan bersama (lihat `BLUEPRINT_LAQOO_v2.0.md` §16 dan `DATABASE_SCHEMA_LAQOO_v2.0.md` §24) — bukan tiga state machine yang bebas tanpa relasi.
+Transisi antar field terikat aturan bersama (lihat `BLUEPRINT_LAAQO_v2.0.md` §16 dan `DATABASE_SCHEMA_LAAQO_v2.0.md` §24) — bukan tiga state machine yang bebas tanpa relasi.
 
 Order state transition harus divalidasi oleh business logic.
 
@@ -1228,7 +1228,7 @@ Hindari giant shared folder.
 
 # 49. MIGRATION STRATEGY
 
-Laqoo dimulai menggunakan:
+Laaqo dimulai menggunakan:
 
 ```text
 Supabase PostgreSQL
@@ -1262,7 +1262,7 @@ Provider payment/shipping/WhatsApp juga harus dapat diganti melalui adapter.
 Recommended:
 
 ```text
-laqoo/
+laaqo/
 ├── lib/
 │   ├── app/
 │   ├── core/
@@ -1277,17 +1277,17 @@ laqoo/
 │   └── integration/
 │
 ├── docs/
-│   ├── PRD_LAQOO_v2.0.md
-│   ├── BLUEPRINT_LAQOO_v2.0.md
-│   ├── ARCHITECTURE_LAQOO_v2.0.md
-│   ├── MERCHANT_ONBOARDING_LAQOO_v2.0.md
-│   ├── DATABASE_SCHEMA_LAQOO_v2.0.md
-│   ├── API_SPEC_LAQOO_v2.0.md
-│   ├── THEME_SYSTEM_LAQOO_v2.0.md
-│   ├── UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md
-│   ├── SECURITY_LAQOO_v2.0.md
-│   ├── DEVELOPMENT_RULES_LAQOO_v2.0.md
-│   └── MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md
+│   ├── PRD_LAAQO_v2.0.md
+│   ├── BLUEPRINT_LAAQO_v2.0.md
+│   ├── ARCHITECTURE_LAAQO_v2.0.md
+│   ├── MERCHANT_ONBOARDING_LAAQO_v2.0.md
+│   ├── DATABASE_SCHEMA_LAAQO_v2.0.md
+│   ├── API_SPEC_LAAQO_v2.0.md
+│   ├── THEME_SYSTEM_LAAQO_v2.0.md
+│   ├── UI_UX_DESIGN_BRIEF_LAAQO_v2.0.md
+│   ├── SECURITY_LAAQO_v2.0.md
+│   ├── DEVELOPMENT_RULES_LAAQO_v2.0.md
+│   └── MASTER_IMPLEMENTATION_PROMPT_LAAQO_v2.0.md
 │
 ├── assets/
 ├── pubspec.yaml
@@ -1380,7 +1380,7 @@ Sebelum release:
 
 Feature dianggap selesai apabila:
 
-- UI sesuai Laqoo Design System.
+- UI sesuai Laaqo Design System.
 - UX sesuai prototype.
 - Business logic berada di application/domain layer.
 - Data access melalui repository.
@@ -1440,7 +1440,7 @@ Jangan memilih solusi hanya karena paling cepat dibuat jika membuat sistem sulit
 
 # 57. FINAL ARCHITECTURE VISION
 
-Laqoo harus berkembang dari:
+Laaqo harus berkembang dari:
 
 ```text
 MVP
@@ -1496,6 +1496,6 @@ MerchantOnboardingService
 └── StoreDefaultsService
 ```
 
-`DomainService` provisions the default `subdomain` record for every store as part of the same transaction/workflow — the Store Resolver (`PRD_LAQOO_v2.0.md` §4.3, `BLUEPRINT_LAQOO_v2.0.md` §5) cannot function without it, so it is not an optional step. Full flow, idempotency, and recovery rules are defined in `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.
+`DomainService` provisions the default `subdomain` record for every store as part of the same transaction/workflow — the Store Resolver (`PRD_LAAQO_v2.0.md` §4.3, `BLUEPRINT_LAAQO_v2.0.md` §5) cannot function without it, so it is not an optional step. Full flow, idempotency, and recovery rules are defined in `MERCHANT_ONBOARDING_LAAQO_v2.0.md`.
 
 Never hardcode tenant/store/merchant/plan/theme IDs. Plans and theme presets are data/configuration. Self-registration and Super Admin provisioning reuse the same provisioning service. Provisioning must be idempotent or safely recoverable. MVP may enforce one store per tenant while keeping the architecture multi-store-ready.

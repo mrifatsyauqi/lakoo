@@ -6,7 +6,7 @@ import 'app_error.dart';
 ///
 /// Repositories return `Result<T>` instead of throwing, so callers (Riverpod
 /// controllers) are forced to handle the error path -- see
-/// ARCHITECTURE_LAQOO_v2.0.md SS44 and DEVELOPMENT_RULES_LAQOO_v2.0.md SS29.
+/// ARCHITECTURE_LAAQO_v2.0.md SS44 and DEVELOPMENT_RULES_LAAQO_v2.0.md SS29.
 sealed class Result<T> extends Equatable {
   const Result();
 

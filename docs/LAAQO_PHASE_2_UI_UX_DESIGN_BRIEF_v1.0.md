@@ -1,4 +1,4 @@
-# LAQOO — PHASE 2 UI/UX DESIGN BRIEF
+# LAAQO — PHASE 2 UI/UX DESIGN BRIEF
 ## Merchant Onboarding + Tenant / Store Foundation
 
 **Version:** 1.0  
@@ -11,7 +11,7 @@
 
 # 1. OBJECTIVE
 
-Phase 2 UI/UX berfokus pada pengalaman merchant dari pertama kali membuat akun sampai berhasil memiliki toko Laqoo.
+Phase 2 UI/UX berfokus pada pengalaman merchant dari pertama kali membuat akun sampai berhasil memiliki toko Laaqo.
 
 Tujuan:
 - Merchant dapat membuat toko tanpa bantuan admin.
@@ -138,10 +138,10 @@ This store URL is already taken.
 
 ```text
 ┌─────────────────────────────┐
-│          LAQOO              │
+│          LAAQO              │
 │                             │
 │     Start selling online    │
-│       with Laqoo            │
+│       with Laaqo            │
 │                             │
 │      [ Get Started ]        │
 │                             │
@@ -495,7 +495,7 @@ Secondary CTA: `Go to Dashboard`
 # 11. FIRST DASHBOARD ENTRY
 
 ```text
-Welcome to Laqoo 👋
+Welcome to Laaqo 👋
 
 Budi Fashion
 
@@ -586,7 +586,7 @@ Budi Fashion
 
 ```text
 ┌────────────────────────────────────────────────────┐
-│ LAQOO                                              │
+│ LAAQO                                              │
 ├──────────────────────┬─────────────────────────────┤
 │ STEP INDICATOR       │ FORM                        │
 │                      │                             │
@@ -639,7 +639,7 @@ Avoid excessive, decorative, or long animations.
 
 # 17. COMPONENTS REQUIRED
 
-Reuse Laqoo Design System.
+Reuse Laaqo Design System.
 
 Additional components:
 
@@ -885,11 +885,11 @@ CUSTOMER STOREFRONT
 FULL THEME CUSTOMIZER
 ```
 
-Phase 3 will define the visual identity and customer shopping experience of Laqoo storefronts.
+Phase 3 will define the visual identity and customer shopping experience of Laaqo storefronts.
 
 # 27. FINAL DESIGN PRINCIPLE
 
-Laqoo onboarding should feel:
+Laaqo onboarding should feel:
 
 ```text
 Simple
@@ -914,4 +914,4 @@ to:
 
 without unnecessary complexity.
 
-> The onboarding experience should make Laqoo feel easy before the merchant even sells their first product.
+> The onboarding experience should make Laaqo feel easy before the merchant even sells their first product.

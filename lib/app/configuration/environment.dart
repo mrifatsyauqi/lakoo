@@ -1,4 +1,4 @@
-/// Deployment environment, per ARCHITECTURE_LAQOO_v2.0.md SS43.
+/// Deployment environment, per ARCHITECTURE_LAAQO_v2.0.md SS43.
 enum Environment {
   development,
   staging,

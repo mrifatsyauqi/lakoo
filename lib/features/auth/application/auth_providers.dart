@@ -6,7 +6,7 @@ import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
 
 /// Swappable for tests via `ProviderScope(overrides: [...])`
-/// (ARCHITECTURE_LAQOO_v2.0.md SS46).
+/// (ARCHITECTURE_LAAQO_v2.0.md SS46).
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return SupabaseAuthRepository(tokenStorage: ref.watch(tokenStorageProvider));
 });
@@ -15,7 +15,7 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 ///
 /// Drives router redirects (`app/router`) and any auth-gated UI. Kept
 /// separate from feature-specific controllers so unrelated widgets don't
-/// rebuild on login-form state (DEVELOPMENT_RULES_LAQOO_v2.0.md SS9).
+/// rebuild on login-form state (DEVELOPMENT_RULES_LAAQO_v2.0.md SS9).
 final authStateProvider = StreamProvider<AuthUser?>((ref) {
   final repository = ref.watch(authRepositoryProvider);
   return repository.authStateChanges();

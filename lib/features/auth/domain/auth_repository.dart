@@ -1,15 +1,15 @@
 import '../../../core/error/result.dart';
 import 'auth_user.dart';
 
-/// Authentication contract, per ARCHITECTURE_LAQOO_v2.0.md SS14.
+/// Authentication contract, per ARCHITECTURE_LAAQO_v2.0.md SS14.
 ///
 /// Presentation/application code depends only on this interface, never on
-/// Supabase (or any provider SDK) directly (ARCHITECTURE_LAQOO_v2.0.md SS16).
+/// Supabase (or any provider SDK) directly (ARCHITECTURE_LAAQO_v2.0.md SS16).
 ///
 /// Google OAuth and WhatsApp OTP are part of the contract from Phase 1 so
 /// call sites and UI states are stable, but their implementations land with
 /// full provider integration in later phases
-/// (PRD_LAQOO_v2.0.md SS32 Phase 0/5) -- calling them now returns a
+/// (PRD_LAAQO_v2.0.md SS32 Phase 0/5) -- calling them now returns a
 /// [Result.failure], never a crash.
 abstract interface class AuthRepository {
   /// Emits the current user whenever the session changes, and `null` when

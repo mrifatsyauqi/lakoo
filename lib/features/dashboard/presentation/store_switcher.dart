@@ -6,7 +6,7 @@ import '../../../core/design_system/tokens/typography_tokens.dart';
 import '../../store/application/store_providers.dart';
 
 /// Screen 21 "Store Switcher" foundation
-/// (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS13: "Budi Fashion ▼"). MVP is
+/// (LAAQO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS13: "Budi Fashion ▼"). MVP is
 /// `1 Tenant = 1 Store`, so tapping only surfaces a "coming later" notice,
 /// but this is its own reusable widget (not inlined into the app bar) so
 /// multi-store selection can be added later without a rewrite.
@@ -41,12 +41,12 @@ class StoreSwitcher extends ConsumerWidget {
               Flexible(
                 child: Text(
                   store.name,
-                  style: LaqooTypography.heading3,
+                  style: LaaqoTypography.heading3,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const SizedBox(width: LaqooSpacing.xxs),
+              const SizedBox(width: LaaqoSpacing.xxs),
               const Icon(Icons.expand_more, size: 20),
             ],
           ),

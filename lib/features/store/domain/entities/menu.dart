@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Store-defaults navigation menu, mirroring the `menus`/`menu_items`
-/// tables (DATABASE_SCHEMA_LAQOO_v2.0.md SS45). Provisioned with a default
+/// tables (DATABASE_SCHEMA_LAAQO_v2.0.md SS45). Provisioned with a default
 /// "Main Menu" during onboarding.
 class Menu extends Equatable {
   const Menu({

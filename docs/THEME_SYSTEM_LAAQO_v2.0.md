@@ -1,15 +1,15 @@
-# LAQOO — THEME SYSTEM
+# LAAQO — THEME SYSTEM
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Laqoo  
-**Purpose:** Define the architecture, data model, customization rules, rendering strategy, versioning, preview, and publishing flow for the Laqoo Store Theme System.
+**Product:** Laaqo  
+**Purpose:** Define the architecture, data model, customization rules, rendering strategy, versioning, preview, and publishing flow for the Laaqo Store Theme System.
 
 ---
 
 ## 1. PURPOSE
 
-Laqoo Theme System memungkinkan merchant mengubah tampilan storefront tanpa mengubah source code aplikasi.
+Laaqo Theme System memungkinkan merchant mengubah tampilan storefront tanpa mengubah source code aplikasi.
 
 Target pengalaman:
 
@@ -994,7 +994,7 @@ where applicable.
 
 # 43. IMAGE SECURITY
 
-Images should be uploaded through the Laqoo storage pipeline.
+Images should be uploaded through the Laaqo storage pipeline.
 
 Validate:
 
@@ -1083,7 +1083,7 @@ Fallback must be platform-controlled.
 
 # 48. THEME API CONTRACT
 
-Required endpoints (draft and published are explicitly separate paths — see `API_SPEC_LAQOO_v2.0.md` §44 for full detail):
+Required endpoints (draft and published are explicitly separate paths — see `API_SPEC_LAAQO_v2.0.md` §44 for full detail):
 
 ```text
 GET    /stores/{store_id}/theme          → published (live) theme
@@ -1097,13 +1097,13 @@ GET    /theme-presets/{preset_id}
 POST   /stores/{store_id}/theme/apply-preset
 ```
 
-Versioning and authorization follow `API_SPEC_LAQOO_v2.0.md`.
+Versioning and authorization follow `API_SPEC_LAAQO_v2.0.md`.
 
 ---
 
 # 49. THEME DATA OWNERSHIP
 
-Theme configuration belongs to the store. Platform presets belong to Laqoo.
+Theme configuration belongs to the store. Platform presets belong to Laaqo.
 
 This is the **final, authoritative data model** — four tables, not five. It supersedes any earlier draft that listed a separate `store_themes` linking table or a standalone `theme_sections` table:
 
@@ -1120,7 +1120,7 @@ Tenant
 
 `store_themes` does not exist — `themes.store_id` already links a theme directly to its store, so a separate linking table adds no value. `theme_sections` does not exist as a table — homepage/product/footer sections are a structured array inside `theme_drafts.config_json` and `theme_versions.config_json` (`.sections[]`). This keeps new section types addable through schema versioning inside JSON rather than requiring a database migration for every new section type (see §13).
 
-Full column definitions: `DATABASE_SCHEMA_LAQOO_v2.0.md` §40-43.
+Full column definitions: `DATABASE_SCHEMA_LAAQO_v2.0.md` §40-43.
 
 ---
 
@@ -1166,14 +1166,14 @@ This makes new section types easier to add.
 
 # 51. THEME DESIGN SYSTEM INTEGRATION
 
-Theme settings must map into Laqoo Design System tokens.
+Theme settings must map into Laaqo Design System tokens.
 
 ```text
 Theme Config
  ↓
 Theme Tokens
  ↓
-Laqoo Components
+Laaqo Components
  ↓
 Storefront
 ```
@@ -1374,7 +1374,7 @@ Theme System is complete when:
 - RLS/authorization protects tenant data.
 - Storefront has fallback behavior.
 - Theme configuration is cached appropriately.
-- Components use Laqoo Design System.
+- Components use Laaqo Design System.
 - Flutter models are typed.
 - Critical flows are tested.
 - API documentation matches implementation.
@@ -1383,7 +1383,7 @@ Theme System is complete when:
 
 # 61. FINAL VISION
 
-Laqoo Theme System should provide:
+Laaqo Theme System should provide:
 
 ```text
 WordPress-like Customization
@@ -1405,10 +1405,10 @@ Flutter Performance
 
 Primary principle:
 
-> **Merchants control the appearance, while Laqoo remains in control of the platform, business logic, security, and performance.**
+> **Merchants control the appearance, while Laaqo remains in control of the platform, business logic, security, and performance.**
 
 # 62. DYNAMIC THEME PRESET PROVISIONING
 
 Theme presets are platform configuration, not hardcoded merchant data. A preset has a stable business identifier (`theme_presets.slug`) such as `fashion`, `minimal`, `bold`, or `umkm`.
 
-During onboarding (`MERCHANT_ONBOARDING_LAQOO_v2.0.md`): resolve preset by slug → validate → create `themes` row (Phase 1 scope: presets, tokens, assignment, basic customization, preview foundation only — see `PRD_LAQOO_v2.0.md` §32) → create initial `theme_versions` row from the preset's `default_config_json`. If omitted, resolve the configured platform default preset. Never hardcode a theme UUID in Flutter or merchant provisioning — reference presets only by `slug`.
+During onboarding (`MERCHANT_ONBOARDING_LAAQO_v2.0.md`): resolve preset by slug → validate → create `themes` row (Phase 1 scope: presets, tokens, assignment, basic customization, preview foundation only — see `PRD_LAAQO_v2.0.md` §32) → create initial `theme_versions` row from the preset's `default_config_json`. If omitted, resolve the configured platform default preset. Never hardcode a theme UUID in Flutter or merchant provisioning — reference presets only by `slug`.

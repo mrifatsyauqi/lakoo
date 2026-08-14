@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/features/onboarding/presentation/create_store_page.dart';
+import 'package:laaqo/features/onboarding/presentation/create_store_page.dart';
 
 import '../../helpers/viewport.dart';
 
@@ -61,7 +61,7 @@ void main() {
       ),
     );
 
-    expect(find.text('LAQOO'), findsOneWidget);
+    expect(find.text('LAAQO'), findsOneWidget);
     expect(find.text('Toko'), findsOneWidget);
   });
 }

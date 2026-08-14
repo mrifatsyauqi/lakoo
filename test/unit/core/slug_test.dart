@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:laqoo/core/utils/slug.dart';
+import 'package:laaqo/core/utils/slug.dart';
 
 void main() {
   group('slugify', () {

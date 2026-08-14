@@ -8,11 +8,11 @@ import '../storage/token_storage.dart';
 const _uuid = Uuid();
 
 /// Thin, testable wrapper around `dio` implementing the API contract from
-/// API_SPEC_LAQOO_v2.0.md: bearer auth, request correlation IDs (SS66),
+/// API_SPEC_LAAQO_v2.0.md: bearer auth, request correlation IDs (SS66),
 /// consistent error mapping (SS9), and timeouts (SS67).
 ///
 /// Feature repositories depend on this, never on `dio` directly
-/// (API_SPEC_LAQOO_v2.0.md SS65).
+/// (API_SPEC_LAAQO_v2.0.md SS65).
 class ApiClient {
   ApiClient({
     required String baseUrl,
@@ -77,7 +77,7 @@ class ApiClient {
     }
   }
 
-  /// Maps transport failures and the standard API_SPEC_LAQOO_v2.0.md SS9
+  /// Maps transport failures and the standard API_SPEC_LAAQO_v2.0.md SS9
   /// error envelope (`{"error": {"code", "message"}}`) to [AppError].
   AppError _mapError(DioException e) {
     if (e.type == DioExceptionType.connectionTimeout ||

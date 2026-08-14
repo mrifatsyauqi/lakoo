@@ -1,12 +1,12 @@
-# LAQOO — SECURITY ARCHITECTURE
+# LAAQO — SECURITY ARCHITECTURE
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Laqoo
+**Product:** Laaqo
 
 ## 1. PURPOSE
 
-Dokumen ini menetapkan baseline keamanan Laqoo untuk Flutter, API, database, storage, authentication, payment, WhatsApp, SaaS tenant isolation, Theme System, infrastructure, dan operations.
+Dokumen ini menetapkan baseline keamanan Laaqo untuk Flutter, API, database, storage, authentication, payment, WhatsApp, SaaS tenant isolation, Theme System, infrastructure, dan operations.
 
 Tujuan:
 - Melindungi data merchant dan customer.
@@ -66,7 +66,7 @@ Payment / Shipping / WhatsApp / Email / OAuth / Storage
                          ↓
                Verified Adapter / Webhook
                          ↓
-                    Laqoo Domain
+                    Laaqo Domain
 ```
 
 ## 4. TRUST BOUNDARIES
@@ -98,7 +98,7 @@ Never implement custom password cryptography inside Flutter.
 
 - Never store plaintext passwords.
 - Never log passwords.
-- Use strong password hashing when managed by Laqoo.
+- Use strong password hashing when managed by Laaqo.
 - Reset tokens must be short-lived and single-use.
 - Rate-limit login and reset endpoints.
 - If Supabase Auth is used, do not duplicate password storage in application tables.
@@ -106,7 +106,7 @@ Never implement custom password cryptography inside Flutter.
 ### Google
 
 ```text
-Flutter → Google OAuth → Identity Verification → Laqoo Session
+Flutter → Google OAuth → Identity Verification → Laaqo Session
 ```
 
 Never trust an unverified identity token.
@@ -157,7 +157,7 @@ Never trust a client-provided role or tenant ID.
 
 ## 8. ROLES
 
-Initial roles (database/API values — see mapping to product terminology "Merchant"/"Buyer" in `BLUEPRINT_LAQOO_v2.0.md` §4.1):
+Initial roles (database/API values — see mapping to product terminology "Merchant"/"Buyer" in `BLUEPRINT_LAAQO_v2.0.md` §4.1):
 
 ```text
 Owner
@@ -361,7 +361,7 @@ Protect:
 
 Never expose provider access tokens to Flutter. Sending must use a server-side provider adapter.
 
-Marketing campaign messages must check `customers.whatsapp_opt_in = true` server-side before sending — client-side filtering is not sufficient. Every consent change must be written to `customer_consent_events` (`DATABASE_SCHEMA_LAQOO_v2.0.md` §17.1) as an append-only audit trail via `POST /api/v1/stores/{store_id}/customers/{customer_id}/consent` (`API_SPEC_LAQOO_v2.0.md` §22 "Consent") — never by a generic customer-update endpoint — so consent can be proven with a channel, timestamp, and source, not just a mutable boolean. Transactional messages (order/payment/shipping/invoice) are not gated by opt-in.
+Marketing campaign messages must check `customers.whatsapp_opt_in = true` server-side before sending — client-side filtering is not sufficient. Every consent change must be written to `customer_consent_events` (`DATABASE_SCHEMA_LAAQO_v2.0.md` §17.1) as an append-only audit trail via `POST /api/v1/stores/{store_id}/customers/{customer_id}/consent` (`API_SPEC_LAAQO_v2.0.md` §22 "Consent") — never by a generic customer-update endpoint — so consent can be proven with a channel, timestamp, and source, not just a mutable boolean. Transactional messages (order/payment/shipping/invoice) are not gated by opt-in.
 
 Webhook flow:
 
@@ -768,4 +768,4 @@ Continuous Testing
 
 ## 38. MERCHANT PROVISIONING SECURITY
 
-For self-service onboarding, authenticated identity determines the initial owner. Never trust client-provided `tenant_id`, `owner_user_id`, or membership role. Authorization remains `User → Membership → Tenant → Store → Resource`. Protect provisioning against duplicate/replay requests, cross-tenant assignment, privilege escalation, and partial failure. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and safe recovery; do not expose internal provisioning errors. Subdomain provisioning by `DomainService` follows the same rule: never trust a client-supplied subdomain/hostname as already verified. Full flow: `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.
+For self-service onboarding, authenticated identity determines the initial owner. Never trust client-provided `tenant_id`, `owner_user_id`, or membership role. Authorization remains `User → Membership → Tenant → Store → Resource`. Protect provisioning against duplicate/replay requests, cross-tenant assignment, privilege escalation, and partial failure. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and safe recovery; do not expose internal provisioning errors. Subdomain provisioning by `DomainService` follows the same rule: never trust a client-supplied subdomain/hostname as already verified. Full flow: `MERCHANT_ONBOARDING_LAAQO_v2.0.md`.
