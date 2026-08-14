@@ -20,6 +20,7 @@ class AppConfig {
     required this.apiBaseUrl,
     required this.supabaseUrl,
     required this.supabaseAnonKey,
+    required this.platformStoreDomain,
   });
 
   /// Builds configuration from `--dart-define` values supplied at build/run
@@ -40,6 +41,8 @@ class AppConfig {
           : _defaultApiBaseUrl(environment),
       supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
       supabaseAnonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
+      platformStoreDomain: const String.fromEnvironment('PLATFORM_STORE_DOMAIN',
+          defaultValue: 'lakoo.app'),
     );
   }
 
@@ -47,6 +50,12 @@ class AppConfig {
   final String apiBaseUrl;
   final String supabaseUrl;
   final String supabaseAnonKey;
+
+  /// Root domain merchant subdomains are provisioned under (e.g.
+  /// `budi-fashion.lakoo.app`) -- see DATABASE_SCHEMA_LAKOO_v2.0.md SS46 and
+  /// PROMPT_02_TENANT_STORE_IMPLEMENTATION_LAKOO_v1.01.md SS13. Never
+  /// hardcoded at call sites; always read from here.
+  final String platformStoreDomain;
 
   static String _defaultApiBaseUrl(Environment environment) {
     return switch (environment) {
