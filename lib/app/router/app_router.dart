@@ -57,7 +57,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   // Phase 2's guard complexity; revisit with `refreshListenable` if deeper
   // nested navigation needs router state preservation).
   return GoRouter(
-    initialLocation: AppRoutes.storefrontHome,
+    initialLocation: AppRoutes.welcome,
     redirect: (context, state) {
       // Session is still resolving (app just started) -- do not redirect yet.
       if (authState.isLoading) return null;
