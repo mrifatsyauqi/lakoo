@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/utils/view_state.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_flow_controller.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_form_state.dart';
-import 'package:lakoo/features/onboarding/presentation/choose_theme_page.dart';
-import 'package:lakoo/features/theme/domain/entities/theme_preset.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/utils/view_state.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_flow_controller.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_form_state.dart';
+import 'package:laqoo/features/onboarding/presentation/choose_theme_page.dart';
+import 'package:laqoo/features/theme/domain/entities/theme_preset.dart';
 
 import '../../helpers/viewport.dart';
 

@@ -6,7 +6,7 @@ plugins {
 }
 
 // Release signing credentials are never committed to the repository
-// (SECURITY_LAKOO_v2.0.md SS23). They are supplied locally via
+// (SECURITY_LAQOO_v2.0.md SS23). They are supplied locally via
 // android/key.properties (gitignored -- see android/key.properties.example)
 // or injected by CI as real secrets. Their absence must not force release
 // builds to fall back to the debug keystore.
@@ -17,7 +17,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "app.lakoo.lakoo"
+    namespace = "app.laqoo.laqoo"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -32,7 +32,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.lakoo.lakoo"
+        applicationId = "app.laqoo.laqoo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

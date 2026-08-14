@@ -5,7 +5,7 @@ import '../tokens/spacing_tokens.dart';
 import '../tokens/typography_tokens.dart';
 
 /// Mobile step indicator (`● ○ ○ ○`), per
-/// LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS3/SS17 ("ProgressDots").
+/// LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS3/SS17 ("ProgressDots").
 class OnboardingProgressDots extends StatelessWidget {
   const OnboardingProgressDots({
     required this.currentStep,
@@ -26,15 +26,15 @@ class OnboardingProgressDots extends StatelessWidget {
         children: [
           for (var step = 1; step <= totalSteps; step++)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: LakooSpacing.xxs),
+              padding: const EdgeInsets.symmetric(horizontal: LaqooSpacing.xxs),
               child: Container(
                 width: 8,
                 height: 8,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: step <= currentStep
-                      ? LakooColors.primary
-                      : LakooColors.border,
+                      ? LaqooColors.primary
+                      : LaqooColors.border,
                 ),
               ),
             ),
@@ -45,7 +45,7 @@ class OnboardingProgressDots extends StatelessWidget {
 }
 
 /// Desktop vertical step indicator, per
-/// LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS14/SS17 ("OnboardingStepper").
+/// LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS14/SS17 ("OnboardingStepper").
 class OnboardingStepper extends StatelessWidget {
   const OnboardingStepper({
     required this.currentStep,
@@ -65,7 +65,7 @@ class OnboardingStepper extends StatelessWidget {
       children: [
         for (var i = 0; i < labels.length; i++)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: LakooSpacing.xs),
+            padding: const EdgeInsets.symmetric(vertical: LaqooSpacing.xs),
             child: _StepperRow(
               label: labels[i],
               state: switch (i + 1) {
@@ -92,13 +92,13 @@ class _StepperRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget marker = switch (state) {
       _StepState.done =>
-        const Icon(Icons.check_circle, size: 18, color: LakooColors.success),
+        const Icon(Icons.check_circle, size: 18, color: LaqooColors.success),
       _StepState.current => Container(
           width: 10,
           height: 10,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            color: LakooColors.primary,
+            color: LaqooColors.primary,
           ),
         ),
       _StepState.upcoming => Container(
@@ -106,14 +106,14 @@ class _StepperRow extends StatelessWidget {
           height: 10,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            color: LakooColors.border,
+            color: LaqooColors.border,
           ),
         ),
     };
 
     final textStyle = state == _StepState.upcoming
-        ? LakooTypography.bodySecondary
-        : LakooTypography.body;
+        ? LaqooTypography.bodySecondary
+        : LaqooTypography.body;
 
     return Semantics(
       label: switch (state) {
@@ -124,7 +124,7 @@ class _StepperRow extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: 18, height: 18, child: Center(child: marker)),
-          const SizedBox(width: LakooSpacing.sm),
+          const SizedBox(width: LaqooSpacing.sm),
           Text(label, style: textStyle),
         ],
       ),

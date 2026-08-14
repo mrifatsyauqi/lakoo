@@ -2,11 +2,11 @@ import 'package:logger/logger.dart';
 
 /// Structured logging facade used across the app.
 ///
-/// Levels follow ARCHITECTURE_LAKOO_v2.0.md SS39: DEBUG / INFO / WARN / ERROR.
+/// Levels follow ARCHITECTURE_LAQOO_v2.0.md SS39: DEBUG / INFO / WARN / ERROR.
 ///
 /// SECURITY: never call these methods with passwords, OTPs, access/refresh
 /// tokens, API secrets, payment secrets, or full customer payloads --
-/// see SECURITY_LAKOO_v2.0.md SS25 and DEVELOPMENT_RULES_LAKOO_v2.0.md SS35.
+/// see SECURITY_LAQOO_v2.0.md SS25 and DEVELOPMENT_RULES_LAQOO_v2.0.md SS35.
 /// Callers are responsible for redacting sensitive fields before logging;
 /// this facade does not attempt to guess which fields are sensitive.
 class AppLogger {

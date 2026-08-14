@@ -1,9 +1,9 @@
 # BLUEPRINT
-## Lakoo — Fashion Store SaaS Platform
+## Laqoo — Fashion Store SaaS Platform
 
 **Dokumen:** Product & Technical Blueprint  
 **Versi:** 2.0  
-**Basis:** PRD Lakoo v2.0  
+**Basis:** PRD Laqoo v2.0  
 **Tanggal:** 12 Agustus 2026  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth
 
@@ -11,34 +11,34 @@
 
 # 1. Tujuan Dokumen
 
-Blueprint ini menerjemahkan PRD Lakoo v2.0 menjadi struktur produk, arsitektur, domain, modul, data ownership, workflow, security boundary, dan aturan implementasi tingkat tinggi.
+Blueprint ini menerjemahkan PRD Laqoo v2.0 menjadi struktur produk, arsitektur, domain, modul, data ownership, workflow, security boundary, dan aturan implementasi tingkat tinggi.
 
 Blueprint **bukan** dokumen SQL final dan bukan daftar endpoint API final.
 
-Urutan dokumen setelah Blueprint (identik dengan `DEVELOPMENT_RULES_LAKOO_v2.0.md` §2):
+Urutan dokumen setelah Blueprint (identik dengan `DEVELOPMENT_RULES_LAQOO_v2.0.md` §2):
 
 ```text
-PRD_LAKOO_v2.0.md
+PRD_LAQOO_v2.0.md
    ↓
-BLUEPRINT_LAKOO_v2.0.md
+BLUEPRINT_LAQOO_v2.0.md
    ↓
-ARCHITECTURE_LAKOO_v2.0.md
+ARCHITECTURE_LAQOO_v2.0.md
    ↓
-MERCHANT_ONBOARDING_LAKOO_v2.0.md
+MERCHANT_ONBOARDING_LAQOO_v2.0.md
    ↓
-DATABASE_SCHEMA_LAKOO_v2.0.md
+DATABASE_SCHEMA_LAQOO_v2.0.md
    ↓
-API_SPEC_LAKOO_v2.0.md
+API_SPEC_LAQOO_v2.0.md
    ↓
-THEME_SYSTEM_LAKOO_v2.0.md
+THEME_SYSTEM_LAQOO_v2.0.md
    ↓
-UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
+UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md
    ↓
-SECURITY_LAKOO_v2.0.md
+SECURITY_LAQOO_v2.0.md
    ↓
-DEVELOPMENT_RULES_LAKOO_v2.0.md
+DEVELOPMENT_RULES_LAQOO_v2.0.md
    ↓
-MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
+MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md
    ↓
 Implementation
 ```
@@ -47,14 +47,14 @@ Implementation
 
 # 2. Product Definition
 
-Lakoo adalah:
+Laqoo adalah:
 
 > **Multi-tenant Single-Seller Store SaaS untuk UMKM fashion dengan Commerce Core + CRM ringan + WordPress-like Theme Customizer.**
 
 Model tenant:
 
 ```text
-Lakoo Platform
+Laqoo Platform
 │
 ├── Tenant / Store A
 │   └── Merchant A
@@ -72,7 +72,7 @@ Prinsip:
 
 Namun secara arsitektur:
 
-> **Lakoo = Multi-Tenant SaaS**
+> **Laqoo = Multi-Tenant SaaS**
 
 Bukan:
 
@@ -82,10 +82,10 @@ Bukan:
 
 # 3. Product Pillars
 
-Lakoo memiliki 5 domain produk utama.
+Laqoo memiliki 5 domain produk utama.
 
 ```text
-                 Lakoo
+                 Laqoo
                    │
       ┌────────────┼────────────┐
       │            │            │
@@ -251,7 +251,7 @@ UI hiding bukan security boundary.
 Tenant harus dapat di-resolve melalui:
 
 ```text
-tokobudi.lakoo.app
+tokobudi.laaqo.com
 ```
 
 atau:
@@ -293,13 +293,13 @@ StoreContext
 └── feature_flags
 ```
 
-Semua operasi tenant harus menggunakan StoreContext. Flow di atas diekspos sebagai satu endpoint publik `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAKOO_v2.0.md` §15 "Resolve Store by Host". `theme` pada `StoreContext` merujuk pada `theme_version_id` yang published, bukan draft.
+Semua operasi tenant harus menggunakan StoreContext. Flow di atas diekspos sebagai satu endpoint publik `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAQOO_v2.0.md` §15 "Resolve Store by Host". `theme` pada `StoreContext` merujuk pada `theme_version_id` yang published, bukan draft.
 
 ---
 
 # 6. Domain Architecture
 
-Lakoo menggunakan domain modular.
+Laqoo menggunakan domain modular.
 
 ```text
 src/
@@ -392,7 +392,7 @@ PaymentProvider
 
 # 8. Flutter Architecture Standard
 
-Lakoo menggunakan **feature-first modular Flutter architecture**.
+Laqoo menggunakan **feature-first modular Flutter architecture**.
 
 ```text
 lib/
@@ -472,7 +472,7 @@ Navigation
 go_router
 
 Design System
-Lakoo Design System
+Laqoo Design System
 
 Database
 Supabase PostgreSQL
@@ -526,7 +526,7 @@ Next.js
 
 # 10. Portability Architecture
 
-Lakoo harus dapat berkembang:
+Laqoo harus dapat berkembang:
 
 ```text
 Supabase Free
@@ -797,7 +797,7 @@ Ketiganya berubah secara independen tetapi terikat aturan transisi bersama, buka
 - `order.status` dapat menjadi `cancelled` dari `pending`/`confirmed` mengikuti kebijakan pembatalan; saat itu terjadi, `fulfillment_status` turut di-set `cancelled` jika belum shipped.
 - `payment_status = refunded` tidak otomatis mengubah `fulfillment_status`.
 
-Skema enum final dan constraint database ada di `DATABASE_SCHEMA_LAKOO_v2.0.md` §24.
+Skema enum final dan constraint database ada di `DATABASE_SCHEMA_LAQOO_v2.0.md` §24.
 
 ## Order Status History
 
@@ -984,7 +984,7 @@ Google Account
       +
 Verified WhatsApp
       ↓
-Same Lakoo Account
+Same Laqoo Account
 ```
 
 Linking tidak boleh dilakukan hanya karena nama/email terlihat sama.
@@ -1081,7 +1081,7 @@ Campaign tidak boleh mencampur logic transactional notification.
 
 Theme System adalah core differentiator.
 
-Model data final (4 tabel — lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §40-43):
+Model data final (4 tabel — lihat `DATABASE_SCHEMA_LAQOO_v2.0.md` §40-43):
 
 ```text
 theme_presets   → milik platform (Fashion, Minimal, Bold, UMKM)
@@ -1090,7 +1090,7 @@ theme_versions  → immutable, published
 theme_drafts    → draft merchant yang sedang diedit
 ```
 
-Section homepage **tidak** disimpan sebagai tabel terpisah. Section disimpan sebagai array terstruktur di dalam `config_json` milik `theme_drafts`/`theme_versions` — lihat §29 dan `THEME_SYSTEM_LAKOO_v2.0.md` §49.
+Section homepage **tidak** disimpan sebagai tabel terpisah. Section disimpan sebagai array terstruktur di dalam `config_json` milik `theme_drafts`/`theme_versions` — lihat §29 dan `THEME_SYSTEM_LAQOO_v2.0.md` §49.
 
 ## Theme Layers
 
@@ -1852,7 +1852,7 @@ payment_id = PAY_001
 
 # 50. Event-Driven Internal Workflow
 
-Lakoo tidak harus menjadi event-sourcing system.
+Laqoo tidak harus menjadi event-sourcing system.
 
 Namun business-critical actions menggunakan internal domain events.
 
@@ -2127,7 +2127,7 @@ Ini membantu support dan activation analytics.
 
 # 60. Phase Dependency Map
 
-Penomoran fase ini **identik** dengan `PRD_LAKOO_v2.0.md` §32 dan `MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md` §34. Ketiga dokumen wajib diperbarui bersamaan jika urutan berubah.
+Penomoran fase ini **identik** dengan `PRD_LAQOO_v2.0.md` §32 dan `MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md` §34. Ketiga dokumen wajib diperbarui bersamaan jika urutan berubah.
 
 ```text
 PHASE 0
@@ -2580,7 +2580,7 @@ Google
 
 # 74. Critical Failure Scenarios
 
-Lakoo harus memiliki behavior jelas ketika:
+Laqoo harus memiliki behavior jelas ketika:
 
 ### Payment webhook gagal
 
@@ -2810,7 +2810,7 @@ subscription  → plan/entitlement
 # 82. Final Architecture Vision
 
 ```text
-                         Lakoo PLATFORM
+                         Laqoo PLATFORM
                               │
              ┌────────────────┼────────────────┐
              │                │                │
@@ -2845,7 +2845,7 @@ subscription  → plan/entitlement
 
 # 83. Platform Strategy
 
-Lakoo is **Flutter-first**.
+Laqoo is **Flutter-first**.
 
 Primary application targets:
 
@@ -2886,7 +2886,7 @@ Blueprint dianggap siap diturunkan ke technical specification apabila:
 Setelah ini, dokumen berikutnya adalah:
 
 ```text
-ARCHITECTURE_LAKOO_v2.0.md
+ARCHITECTURE_LAQOO_v2.0.md
 ```
 
 yang akan mendefinisikan deployment topology, folder architecture final, module boundaries, request lifecycle, data access pattern, caching, queue/background jobs, environment variables, dan migration strategy secara teknis.
@@ -2914,15 +2914,15 @@ MerchantOnboardingService
 └── StoreDefaultsService
 ```
 
-`DomainService` membuat subdomain default (`{slug}.lakoo.app`) sebagai bagian dari provisioning — bukan langkah terpisah yang bisa diabaikan, karena Store Resolver (§5) bergantung pada row `domains` yang valid untuk setiap store.
+`DomainService` membuat subdomain default (`{slug}.laaqo.com`) sebagai bagian dari provisioning — bukan langkah terpisah yang bisa diabaikan, karena Store Resolver (§5) bergantung pada row `domains` yang valid untuk setiap store.
 
-Self-registration dan Super Admin merchant creation **wajib** menggunakan workflow provisioning yang sama. MVP dapat menegakkan satu store per tenant sebagai kebijakan bisnis, bukan sebagai asumsi hardcoded di database. Detail lengkap flow, idempotency, dan recovery ada di `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
+Self-registration dan Super Admin merchant creation **wajib** menggunakan workflow provisioning yang sama. MVP dapat menegakkan satu store per tenant sebagai kebijakan bisnis, bukan sebagai asumsi hardcoded di database. Detail lengkap flow, idempotency, dan recovery ada di `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.
 
 ---
 
 # 86. Final Direction
 
-Lakoo is not designed as a monolithic UI project.
+Laqoo is not designed as a monolithic UI project.
 
 The target architecture is:
 

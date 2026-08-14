@@ -8,7 +8,7 @@ import '../domain/store_repository.dart';
 
 /// [StoreRepository] backed by Supabase PostgREST. Relies on the
 /// `stores_select_member` RLS policy to scope rows to the caller's tenant
-/// (DATABASE_SCHEMA_LAKOO_v2.0.md SS53-54) -- see
+/// (DATABASE_SCHEMA_LAQOO_v2.0.md SS53-54) -- see
 /// `SupabaseTenantRepository` doc comment for the same rationale.
 class SupabaseStoreRepository implements StoreRepository {
   SupabaseStoreRepository({supabase.SupabaseClient? client})

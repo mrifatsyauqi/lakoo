@@ -4,7 +4,7 @@ import '../../core/design_system/tokens/spacing_tokens.dart';
 import '../../core/design_system/tokens/typography_tokens.dart';
 
 /// Marks a route that exists in the navigation skeleton
-/// (BLUEPRINT_LAKOO_v2.0.md SS53) but whose feature ships in a later phase.
+/// (BLUEPRINT_LAQOO_v2.0.md SS53) but whose feature ships in a later phase.
 ///
 /// Every top-level route group must resolve to *something* renderable now,
 /// so the router itself is exercised end-to-end even though feature screens
@@ -21,14 +21,14 @@ class PlaceholderPage extends StatelessWidget {
       appBar: AppBar(title: Text(title)),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(LakooSpacing.xl),
+          padding: const EdgeInsets.all(LaqooSpacing.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: LakooTypography.heading2),
-              const SizedBox(height: LakooSpacing.xs),
+              Text(title, style: LaqooTypography.heading2),
+              const SizedBox(height: LaqooSpacing.xs),
               Text(phase,
-                  style: LakooTypography.bodySecondary,
+                  style: LaqooTypography.bodySecondary,
                   textAlign: TextAlign.center),
             ],
           ),

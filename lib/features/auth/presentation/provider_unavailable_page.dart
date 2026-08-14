@@ -22,16 +22,16 @@ class ProviderUnavailablePage extends StatelessWidget {
       appBar: AppBar(),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(LakooSpacing.xl),
+          padding: const EdgeInsets.all(LaqooSpacing.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text('Masuk dengan $providerLabel belum tersedia',
-                  style: LakooTypography.heading2, textAlign: TextAlign.center),
-              const SizedBox(height: LakooSpacing.xs),
+                  style: LaqooTypography.heading2, textAlign: TextAlign.center),
+              const SizedBox(height: LaqooSpacing.xs),
               const Text(
                 'Fitur ini sedang disiapkan. Gunakan email dan kata sandi untuk saat ini.',
-                style: LakooTypography.bodySecondary,
+                style: LaqooTypography.bodySecondary,
                 textAlign: TextAlign.center,
               ),
             ],

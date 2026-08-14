@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/error/result.dart';
-import 'package:lakoo/features/domains/application/domain_service.dart';
-import 'package:lakoo/features/domains/domain/domain_repository.dart';
-import 'package:lakoo/features/store/domain/entities/store_context.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/error/result.dart';
+import 'package:laqoo/features/domains/application/domain_service.dart';
+import 'package:laqoo/features/domains/domain/domain_repository.dart';
+import 'package:laqoo/features/store/domain/entities/store_context.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockDomainRepository extends Mock implements DomainRepository {}
@@ -27,13 +27,13 @@ void main() {
 
       final result = await service.checkSubdomainAvailability(
         subdomain: 'budi-fashion',
-        platformDomain: 'lakoo.app',
+        platformDomain: 'laaqo.com',
       );
 
       expect(result, const Result<bool>.success(true));
       verify(() => repository.checkSubdomainAvailability(
             subdomain: 'budi-fashion',
-            platformDomain: 'lakoo.app',
+            platformDomain: 'laaqo.com',
           )).called(1);
     });
 
@@ -45,7 +45,7 @@ void main() {
 
       final result = await service.checkSubdomainAvailability(
         subdomain: 'taken',
-        platformDomain: 'lakoo.app',
+        platformDomain: 'laaqo.com',
       );
 
       expect(result.valueOrNull, isFalse);
@@ -57,13 +57,13 @@ void main() {
       const context = StoreContext(
         storeId: 'store-1',
         storeName: 'Budi Fashion',
-        domain: 'budi-fashion.lakoo.app',
+        domain: 'budi-fashion.laaqo.com',
         subscriptionStatus: 'active',
       );
       when(() => repository.resolveStoreByHost(any()))
           .thenAnswer((_) async => const Result.success(context));
 
-      final result = await service.resolveStoreByHost('budi-fashion.lakoo.app');
+      final result = await service.resolveStoreByHost('budi-fashion.laaqo.com');
 
       expect(result, const Result<StoreContext>.success(context));
     });
@@ -72,7 +72,7 @@ void main() {
       when(() => repository.resolveStoreByHost(any())).thenAnswer((_) async =>
           const Result.failure(NotFoundError('Toko tidak ditemukan.')));
 
-      final result = await service.resolveStoreByHost('unknown.lakoo.app');
+      final result = await service.resolveStoreByHost('unknown.laaqo.com');
 
       expect(result.errorOrNull, isA<NotFoundError>());
     });

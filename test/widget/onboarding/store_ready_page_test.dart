@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lakoo/app/router/app_router.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/error/result.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_providers.dart';
-import 'package:lakoo/features/onboarding/domain/entities/onboarding_summary.dart';
-import 'package:lakoo/features/onboarding/presentation/store_ready_page.dart';
-import 'package:lakoo/features/store/domain/entities/store.dart';
+import 'package:laqoo/app/router/app_router.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/error/result.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_providers.dart';
+import 'package:laqoo/features/onboarding/domain/entities/onboarding_summary.dart';
+import 'package:laqoo/features/onboarding/presentation/store_ready_page.dart';
+import 'package:laqoo/features/store/domain/entities/store.dart';
 
 const _store = Store(
   id: 's-1',

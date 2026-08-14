@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// A tenant's subscription to a [Plan], mirroring the `subscriptions`
-/// table (DATABASE_SCHEMA_LAKOO_v2.0.md SS48). Quota/usage is enforced at
+/// table (DATABASE_SCHEMA_LAQOO_v2.0.md SS48). Quota/usage is enforced at
 /// `tenant_id`, never `store_id` (SS49).
 class Subscription extends Equatable {
   const Subscription({

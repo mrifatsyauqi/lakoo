@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
 /// Authenticated identity, mirroring the `users` table
-/// (DATABASE_SCHEMA_LAKOO_v2.0.md SS6). Does not carry role/membership --
+/// (DATABASE_SCHEMA_LAQOO_v2.0.md SS6). Does not carry role/membership --
 /// that is resolved separately once a tenant/store context exists
-/// (BLUEPRINT_LAKOO_v2.0.md SS4).
+/// (BLUEPRINT_LAQOO_v2.0.md SS4).
 class AuthUser extends Equatable {
   const AuthUser({
     required this.id,

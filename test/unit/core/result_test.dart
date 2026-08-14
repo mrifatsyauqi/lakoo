@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/error/result.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/error/result.dart';
 
 void main() {
   group('Result', () {

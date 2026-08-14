@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-## Lakoo — Fashion Store SaaS Platform
+## Laqoo — Fashion Store SaaS Platform
 
 **Versi:** 2.0  
 **Tanggal:** 12 Agustus 2026  
@@ -9,18 +9,18 @@
 
 ## 1. Ringkasan Eksekutif
 
-Lakoo adalah platform **Single-Seller Store SaaS** yang berfokus pada niche fashion, di mana setiap merchant mendapatkan satu toko online sendiri (**1 Merchant = 1 Tenant = 1 Store**), sementara pemilik platform mengelola seluruh tenant secara terpusat melalui Super Admin.
+Laqoo adalah platform **Single-Seller Store SaaS** yang berfokus pada niche fashion, di mana setiap merchant mendapatkan satu toko online sendiri (**1 Merchant = 1 Tenant = 1 Store**), sementara pemilik platform mengelola seluruh tenant secara terpusat melalui Super Admin.
 
-Lakoo menggunakan pendekatan **shared application + shared PostgreSQL + logical tenant isolation**. Seluruh tenant menggunakan codebase dan infrastructure aplikasi yang sama, sementara data dipisahkan secara logis melalui dua lapis boundary yang berbeda peran (lihat §4):
+Laqoo menggunakan pendekatan **shared application + shared PostgreSQL + logical tenant isolation**. Seluruh tenant menggunakan codebase dan infrastructure aplikasi yang sama, sementara data dipisahkan secara logis melalui dua lapis boundary yang berbeda peran (lihat §4):
 
 ```text
 tenant  → authorization / subscription / ownership boundary (SaaS boundary)
 store   → storefront / business boundary di dalam tenant
 ```
 
-Karena kebijakan awal `1 Tenant = 1 Store`, isolasi data pada tabel bisnis praktis diterapkan melalui `store_id` (lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §11 dst.), tetapi `store_id` adalah **partition key teknis**, bukan boundary konseptual — boundary konseptual tetap `tenant`, agar saat multi-store aktif nanti, satu tenant dapat memiliki lebih dari satu `store_id` tanpa mengubah model kepemilikan/subscription. Isolasi ditegakkan melalui authorization dan Supabase Row Level Security (RLS) di kedua lapis.
+Karena kebijakan awal `1 Tenant = 1 Store`, isolasi data pada tabel bisnis praktis diterapkan melalui `store_id` (lihat `DATABASE_SCHEMA_LAQOO_v2.0.md` §11 dst.), tetapi `store_id` adalah **partition key teknis**, bukan boundary konseptual — boundary konseptual tetap `tenant`, agar saat multi-store aktif nanti, satu tenant dapat memiliki lebih dari satu `store_id` tanpa mengubah model kepemilikan/subscription. Isolasi ditegakkan melalui authorization dan Supabase Row Level Security (RLS) di kedua lapis.
 
-Diferensiasi utama Lakoo bukan sekadar fitur e-commerce standar, melainkan kombinasi tiga hal:
+Diferensiasi utama Laqoo bukan sekadar fitur e-commerce standar, melainkan kombinasi tiga hal:
 
 1. **Commerce Core** — katalog, cart, checkout, order, payment, shipping.
 2. **CRM ringan** — customer profile, timeline, segmentasi, campaign sederhana, dan marketing yang actionable untuk UMKM.
@@ -39,7 +39,7 @@ UMKM fashion di Indonesia umumnya menghadapi dua pilihan yang sama-sama tidak id
 - **Marketplace** — cepat mulai, tetapi kontrol branding terbatas, kompetisi harga tinggi, dan merchant tidak memiliki kontrol penuh atas customer relationship.
 - **Custom website / theme generik** — memberikan kontrol penuh, tetapi membutuhkan developer, biaya lebih tinggi, dan tooling CRM/marketing sering harus ditambahkan sendiri.
 
-Lakoo mengisi celah di tengah:
+Laqoo mengisi celah di tengah:
 
 > **Toko sendiri, branding sendiri, customer data sendiri, tetapi semudah mengatur WordPress — tanpa perlu developer.**
 
@@ -69,7 +69,7 @@ Lakoo mengisi celah di tengah:
 - POS native.
 - Social commerce automation kompleks.
 
-Lakoo menggunakan **section-based builder yang terkurasi**, bukan drag-anywhere page builder.
+Laqoo menggunakan **section-based builder yang terkurasi**, bukan drag-anywhere page builder.
 
 ---
 
@@ -77,10 +77,10 @@ Lakoo menggunakan **section-based builder yang terkurasi**, bukan drag-anywhere 
 
 ### 4.1 Model Tenant
 
-Lakoo adalah **multi-tenant SaaS** dengan aturan:
+Laqoo adalah **multi-tenant SaaS** dengan aturan:
 
 ```text
-Lakoo Platform
+Laqoo Platform
 │
 ├── Tenant / Store A
 │   └── Merchant A
@@ -126,7 +126,7 @@ API / Service Authorization
 Database RLS
 ```
 
-Semua tabel bisnis yang membutuhkan isolasi tenant menggunakan `store_id` sebagai partition key teknis (MVP: satu `store_id` per tenant). Boundary otorisasi tetap `tenant` — `store_id` divalidasi kepemilikannya terhadap `tenant_id` di setiap layer (`User → Membership → Tenant → Store → Resource`, lihat `BLUEPRINT_LAKOO_v2.0.md` §5 dan `ARCHITECTURE_LAKOO_v2.0.md` §13), bukan dipercaya begitu saja dari request.
+Semua tabel bisnis yang membutuhkan isolasi tenant menggunakan `store_id` sebagai partition key teknis (MVP: satu `store_id` per tenant). Boundary otorisasi tetap `tenant` — `store_id` divalidasi kepemilikannya terhadap `tenant_id` di setiap layer (`User → Membership → Tenant → Store → Resource`, lihat `BLUEPRINT_LAQOO_v2.0.md` §5 dan `ARCHITECTURE_LAQOO_v2.0.md` §13), bukan dipercaya begitu saja dari request.
 
 ### 4.3 Store Resolver
 
@@ -134,7 +134,7 @@ Storefront harus mampu menentukan tenant berdasarkan:
 
 ```text
 Subdomain
-contoh: tokobudi.lakoo.app
+contoh: tokobudi.laaqo.com
 
 atau
 
@@ -156,7 +156,7 @@ Store Configuration
 Theme + Content + Products
 ```
 
-Flow ini diimplementasikan sebagai endpoint publik (tanpa autentikasi) `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAKOO_v2.0.md` §15 "Resolve Store by Host".
+Flow ini diimplementasikan sebagai endpoint publik (tanpa autentikasi) `GET /api/v1/resolve?host={hostname}` — lihat `API_SPEC_LAQOO_v2.0.md` §15 "Resolve Store by Host".
 
 ---
 
@@ -165,7 +165,7 @@ Flow ini diimplementasikan sebagai endpoint publik (tanpa autentikasi) `GET /api
 ### 5.1 Tiga Kategori Pengguna
 
 ```text
-Super Admin → Pemilik platform Lakoo, akses platform dan seluruh tenant
+Super Admin → Pemilik platform Laqoo, akses platform dan seluruh tenant
 Merchant    → Pemilik toko, akses tenant miliknya sendiri
 Buyer       → Customer/pembeli, akses data dan order miliknya sendiri
 ```
@@ -174,7 +174,7 @@ Permission ketiga peran tidak boleh tercampur.
 
 ### 5.2 Authentication
 
-Lakoo mendukung beberapa metode authentication:
+Laqoo mendukung beberapa metode authentication:
 
 - Email/password.
 - Google Sign-In menggunakan OAuth resmi.
@@ -227,7 +227,7 @@ Aturan:
 ### 6.1 Arsitektur Tingkat Tinggi
 
 ```text
-                    Lakoo PLATFORM
+                    Laqoo PLATFORM
                           │
              ┌────────────┴────────────┐
              │                         │
@@ -296,7 +296,7 @@ Arsitektur tidak boleh mengunci business logic ke provider tertentu.
 
 ## 7. Sasaran Portabilitas
 
-Lakoo harus dirancang agar dapat berkembang melalui tahapan:
+Laqoo harus dirancang agar dapat berkembang melalui tahapan:
 
 ```text
 MVP
@@ -446,7 +446,7 @@ payment_status: paid
 fulfillment_status: cancelled
 ```
 
-Aturan transisi lengkap dan kombinasi yang diperbolehkan didefinisikan di `DATABASE_SCHEMA_LAKOO_v2.0.md` §24 dan wajib divalidasi di service layer — ketiga status bukan tiga state machine independen tanpa aturan.
+Aturan transisi lengkap dan kombinasi yang diperbolehkan didefinisikan di `DATABASE_SCHEMA_LAQOO_v2.0.md` §24 dan wajib divalidasi di service layer — ketiga status bukan tiga state machine independen tanpa aturan.
 
 Fitur:
 
@@ -654,7 +654,7 @@ Pengiriman campaign harus menggunakan provider abstraction.
 
 # 11. Theme Customizer
 
-Theme Customizer adalah salah satu **core differentiator** Lakoo.
+Theme Customizer adalah salah satu **core differentiator** Laqoo.
 
 ### UX Desktop
 
@@ -987,7 +987,7 @@ Notifikasi transactional utama:
 
 ### 17.2 WhatsApp Transactional Notification
 
-Lakoo harus mendukung pengiriman notifikasi transaksi ke WhatsApp customer melalui **WhatsApp Business Platform/API resmi atau provider yang kompatibel**.
+Laqoo harus mendukung pengiriman notifikasi transaksi ke WhatsApp customer melalui **WhatsApp Business Platform/API resmi atau provider yang kompatibel**.
 
 Minimum:
 
@@ -1049,7 +1049,7 @@ Jangan mengirim credential, secret, atau data sensitif yang tidak diperlukan mel
 - Penggunaan WhatsApp harus mengikuti consent/opt-in dan kebijakan WhatsApp Business Platform yang berlaku.
 - Transactional messages dan marketing messages harus dibedakan.
 - Campaign marketing tidak boleh otomatis menggunakan jalur transactional notification.
-- Template/message category, opt-in, dan delivery status harus dapat dicatat. Status opt-in disimpan pada `customers.whatsapp_opt_in` (+ `whatsapp_opt_in_at`/`whatsapp_opt_out_at`), dan setiap perubahan consent dicatat sebagai audit trail di tabel `customer_consent_events` (lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §17).
+- Template/message category, opt-in, dan delivery status harus dapat dicatat. Status opt-in disimpan pada `customers.whatsapp_opt_in` (+ `whatsapp_opt_in_at`/`whatsapp_opt_out_at`), dan setiap perubahan consent dicatat sebagai audit trail di tabel `customer_consent_events` (lihat `DATABASE_SCHEMA_LAQOO_v2.0.md` §17).
 - Campaign marketing via WhatsApp hanya boleh dikirim ke customer dengan `whatsapp_opt_in = true`. Transactional notification (order/payment/shipping) tidak memerlukan opt-in eksplisit karena merupakan bagian dari transaksi yang sudah disetujui customer.
 - Jika WhatsApp gagal, order tidak boleh dianggap gagal; gunakan fallback seperti email atau in-app notification jika tersedia.
 
@@ -1097,7 +1097,7 @@ Pengiriman WhatsApp direkomendasikan melalui queue/background job agar proses ch
 Arsitektur harus mendukung sejak awal:
 
 ```text
-tokobudi.lakoo.app
+tokobudi.laaqo.com
 ```
 
 dan:
@@ -1254,7 +1254,7 @@ store_settings
 domains
 ```
 
-`tenants` adalah SaaS isolation boundary utama. `memberships` menghubungkan `users` ke `tenants` dengan role (`owner`, `admin`, `staff`). `stores` adalah storefront milik sebuah tenant — lihat §4 dan `DATABASE_SCHEMA_LAKOO_v2.0.md`.
+`tenants` adalah SaaS isolation boundary utama. `memberships` menghubungkan `users` ke `tenants` dengan role (`owner`, `admin`, `staff`). `stores` adalah storefront milik sebuah tenant — lihat §4 dan `DATABASE_SCHEMA_LAQOO_v2.0.md`.
 
 ### Catalog
 
@@ -1517,7 +1517,7 @@ Platform harus memiliki:
 
 # 28. Tech Stack
 
-Lakoo menggunakan pendekatan **Flutter-first** untuk menghasilkan pengalaman aplikasi yang cepat, smooth, touch-friendly, dan mendekati native app.
+Laqoo menggunakan pendekatan **Flutter-first** untuk menghasilkan pengalaman aplikasi yang cepat, smooth, touch-friendly, dan mendekati native app.
 
 | Layer | Teknologi |
 |---|---|
@@ -1525,7 +1525,7 @@ Lakoo menggunakan pendekatan **Flutter-first** untuk menghasilkan pengalaman apl
 | State Management | Riverpod |
 | Navigation | go_router |
 | UI Architecture | Feature-first modular architecture |
-| Design System | Custom Lakoo Design System |
+| Design System | Custom Laqoo Design System |
 | Database | Supabase PostgreSQL |
 | Authentication | Supabase Auth + Google OAuth + WhatsApp OTP/provider abstraction |
 | Storage | Cloudflare R2 |
@@ -1573,7 +1573,7 @@ Prinsip:
 
 # 29. Modular & Maintainable Application Architecture
 
-Lakoo harus dibangun sebagai **modular monolith pada level business domain**, bukan sebagai satu codebase besar yang saling bergantung.
+Laqoo harus dibangun sebagai **modular monolith pada level business domain**, bukan sebagai satu codebase besar yang saling bergantung.
 
 Tujuan:
 
@@ -1827,7 +1827,7 @@ Target:
 
 # 33. Roadmap Pengembangan
 
-Penomoran fase berikut adalah **satu-satunya urutan implementasi kanonik** dan digunakan identik di `MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md` §34. Kedua dokumen tidak boleh berbeda urutan — jika salah satu direvisi, dokumen yang lain wajib diperbarui bersamaan.
+Penomoran fase berikut adalah **satu-satunya urutan implementasi kanonik** dan digunakan identik di `MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md` §34. Kedua dokumen tidak boleh berbeda urutan — jika salah satu direvisi, dokumen yang lain wajib diperbarui bersamaan.
 
 Theme System dipindahkan lebih awal (Phase 1, digabung dengan Merchant/Store Onboarding) karena Theme Customizer adalah core differentiator produk (lihat §1). Namun hanya **Theme Foundation** yang masuk Phase 1 — Advanced Theme Customizer (navigation builder penuh, mobile customizer, rollback) baru disempurnakan di Phase 6 setelah Commerce, CRM, dan WhatsApp stabil, agar Phase 1 tidak menjadi terlalu besar.
 
@@ -1851,7 +1851,7 @@ Output:
 
 Output:
 
-- `MerchantOnboardingService` (lihat `MERCHANT_ONBOARDING_LAKOO_v2.0.md`).
+- `MerchantOnboardingService` (lihat `MERCHANT_ONBOARDING_LAQOO_v2.0.md`).
 - Dynamic tenant/store/domain provisioning (tidak ada ID hardcoded).
 - Store resolver (subdomain + custom domain).
 - Store settings.
@@ -2080,20 +2080,20 @@ PRD ini menjadi sumber requirement produk. Dokumen berikut adalah **Architecture
 
 ```text
 /docs
-├── PRD_LAKOO_v2.0.md
-├── BLUEPRINT_LAKOO_v2.0.md
-├── ARCHITECTURE_LAKOO_v2.0.md
-├── MERCHANT_ONBOARDING_LAKOO_v2.0.md
-├── DATABASE_SCHEMA_LAKOO_v2.0.md
-├── API_SPEC_LAKOO_v2.0.md
-├── THEME_SYSTEM_LAKOO_v2.0.md
-├── UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
-├── SECURITY_LAKOO_v2.0.md
-├── DEVELOPMENT_RULES_LAKOO_v2.0.md
-└── MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md
+├── PRD_LAQOO_v2.0.md
+├── BLUEPRINT_LAQOO_v2.0.md
+├── ARCHITECTURE_LAQOO_v2.0.md
+├── MERCHANT_ONBOARDING_LAQOO_v2.0.md
+├── DATABASE_SCHEMA_LAQOO_v2.0.md
+├── API_SPEC_LAQOO_v2.0.md
+├── THEME_SYSTEM_LAQOO_v2.0.md
+├── UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md
+├── SECURITY_LAQOO_v2.0.md
+├── DEVELOPMENT_RULES_LAQOO_v2.0.md
+└── MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md
 ```
 
-Urutan baca wajib (identik dengan `DEVELOPMENT_RULES_LAKOO_v2.0.md` §2):
+Urutan baca wajib (identik dengan `DEVELOPMENT_RULES_LAQOO_v2.0.md` §2):
 
 ```text
 PRD
@@ -2129,4 +2129,4 @@ Master Implementation Prompt
 
 Merchant creation adalah core SaaS capability dan **tidak boleh pernah** memerlukan perubahan source code. Produk mewajibkan self-service merchant registration, dynamic tenant creation, automatic owner membership, dynamic store provisioning, dynamic subdomain provisioning, dynamic subscription/plan assignment, dynamic theme preset assignment, default store configuration provisioning, onboarding status/recovery, duplicate onboarding protection, dan kesiapan multi-store di masa depan.
 
-Kebijakan awal adalah `1 User → 1 Tenant → 1 Store`, tetapi arsitektur database dan service **wajib** mendukung `1 Tenant → Multiple Stores` tanpa rewrite. UUID tenant/store/plan/theme milik merchant tertentu tidak boleh pernah di-hardcode. Detail lengkap flow provisioning ada di `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
+Kebijakan awal adalah `1 User → 1 Tenant → 1 Store`, tetapi arsitektur database dan service **wajib** mendukung `1 Tenant → Multiple Stores` tanpa rewrite. UUID tenant/store/plan/theme milik merchant tertentu tidak boleh pernah di-hardcode. Detail lengkap flow provisioning ada di `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.

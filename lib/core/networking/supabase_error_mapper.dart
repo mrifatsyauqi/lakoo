@@ -5,7 +5,7 @@ import '../error/app_error.dart';
 /// Maps Supabase/PostgREST exceptions to the shared [AppError] taxonomy, so
 /// Phase 2 data-layer repositories share one error-mapping policy instead of
 /// each re-implementing it (mirrors `ApiClient._mapError` for the REST path,
-/// ARCHITECTURE_LAKOO_v2.0.md SS44).
+/// ARCHITECTURE_LAQOO_v2.0.md SS44).
 AppError mapSupabaseError(Object error, {String? fallbackMessage}) {
   final fallback = fallbackMessage ?? 'Terjadi kesalahan. Coba lagi.';
 

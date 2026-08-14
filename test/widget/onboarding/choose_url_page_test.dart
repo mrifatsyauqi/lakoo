@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/app/configuration/app_config.dart';
-import 'package:lakoo/app/configuration/app_config_provider.dart';
-import 'package:lakoo/app/configuration/environment.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_flow_controller.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_form_state.dart';
-import 'package:lakoo/features/onboarding/presentation/choose_url_page.dart';
+import 'package:laqoo/app/configuration/app_config.dart';
+import 'package:laqoo/app/configuration/app_config_provider.dart';
+import 'package:laqoo/app/configuration/environment.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_flow_controller.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_form_state.dart';
+import 'package:laqoo/features/onboarding/presentation/choose_url_page.dart';
 
 import '../../helpers/viewport.dart';
 
@@ -15,7 +15,7 @@ const _testConfig = AppConfig(
   apiBaseUrl: 'http://localhost:8080/api/v1',
   supabaseUrl: 'https://test.supabase.co',
   supabaseAnonKey: 'test-anon-key',
-  platformStoreDomain: 'lakoo.app',
+  platformStoreDomain: 'laaqo.com',
 );
 
 class _FixedStateController extends OnboardingFlowController {
@@ -55,7 +55,7 @@ void main() {
 
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
     expect(find.text('Tersedia'), findsOneWidget);
-    expect(find.text('budi-fashion.lakoo.app'), findsOneWidget);
+    expect(find.text('budi-fashion.laaqo.com'), findsOneWidget);
     final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
     expect(button.onPressed, isNotNull);
   });

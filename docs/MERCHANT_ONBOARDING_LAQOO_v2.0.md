@@ -1,9 +1,9 @@
-# LAKOO — MERCHANT ONBOARDING & TENANT PROVISIONING
+# LAQOO — MERCHANT ONBOARDING & TENANT PROVISIONING
 
 **Version:** 2.0
 **Status:** Architecture Baseline v2.0 — Core SaaS Workflow, Mandatory Reading
 
-This document is part of the Lakoo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAKOO_v2.0.md` §2), positioned **after `ARCHITECTURE_LAKOO_v2.0.md` and before `DATABASE_SCHEMA_LAKOO_v2.0.md`/`API_SPEC_LAKOO_v2.0.md`** — because this document defines how a tenant/store is created, and the database/API design must reflect it, not the other way around.
+This document is part of the Laqoo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAQOO_v2.0.md` §2), positioned **after `ARCHITECTURE_LAQOO_v2.0.md` and before `DATABASE_SCHEMA_LAQOO_v2.0.md`/`API_SPEC_LAQOO_v2.0.md`** — because this document defines how a tenant/store is created, and the database/API design must reflect it, not the other way around.
 
 ## Purpose
 
@@ -40,7 +40,7 @@ Onboarding Complete
 Dashboard
 ```
 
-The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.lakoo.app`-style routing (`PRD_LAKOO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
+The **Subdomain** step is mandatory, not optional. Every store must resolve via `tokobudi.laaqo.com`-style routing (`PRD_LAQOO_v2.0.md` §4.3), which requires a row in the `domains` table with `type = subdomain`. A store that finishes onboarding without a domain record is in an invalid, unresolvable state.
 
 ## No Hardcoded IDs
 
@@ -58,9 +58,9 @@ MerchantOnboardingService
 └── StoreDefaultsService
 ```
 
-`DomainService` is responsible for generating a unique, valid subdomain from the store slug (`{slug}.lakoo.app`), handling slug collisions, and writing the `domains` row within the same provisioning workflow. It is a first-class member of `MerchantOnboardingService`, not an afterthought bolted onto `StoreService`.
+`DomainService` is responsible for generating a unique, valid subdomain from the store slug (`{slug}.laaqo.com`), handling slug collisions, and writing the `domains` row within the same provisioning workflow. It is a first-class member of `MerchantOnboardingService`, not an afterthought bolted onto `StoreService`.
 
-The root domain (`lakoo.app` in these examples) is a platform configuration value read from environment configuration, not a hardcoded literal in application code — `DomainService` must not hardcode the root domain string.
+The root domain (`laaqo.com` in these examples) is a platform configuration value read from environment configuration, not a hardcoded literal in application code — `DomainService` must not hardcode the root domain string.
 
 ## APIs
 Self-service: `POST /api/v1/onboarding/merchant`
@@ -73,7 +73,7 @@ Both reuse the same provisioning service; only authorization policy differs.
 
 Accept `Idempotency-Key`. Support `not_started`, `in_progress`, `completed`, and `failed`. Retries must not duplicate tenants, stores, domains, subscriptions, or themes.
 
-Idempotency for this workflow is backed by the generic `idempotency_keys` table (`DATABASE_SCHEMA_LAKOO_v2.0.md` §50) using `scope = "merchant_onboarding"` and `key = Idempotency-Key` header value. This is a distinct mechanism from `payment_events` provider-event deduplication (§28 of the same document) — the two must not be conflated: `idempotency_keys` protects client-initiated retries of the same logical operation, while `payment_events` deduplicates provider-initiated webhook deliveries.
+Idempotency for this workflow is backed by the generic `idempotency_keys` table (`DATABASE_SCHEMA_LAQOO_v2.0.md` §50) using `scope = "merchant_onboarding"` and `key = Idempotency-Key` header value. This is a distinct mechanism from `payment_events` provider-event deduplication (§28 of the same document) — the two must not be conflated: `idempotency_keys` protects client-initiated retries of the same logical operation, while `payment_events` deduplicates provider-initiated webhook deliveries.
 
 Use database transactions for local records where practical and explicit retry/recovery for external providers.
 

@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 
 /// Pre-authentication, public storefront context resolved from a hostname,
-/// per ARCHITECTURE_LAKOO_v2.0.md SS16 and the Store Resolver contract in
-/// API_SPEC_LAKOO_v2.0.md ("Resolve Store by Host"). Carries only fields
+/// per ARCHITECTURE_LAQOO_v2.0.md SS16 and the Store Resolver contract in
+/// API_SPEC_LAQOO_v2.0.md ("Resolve Store by Host"). Carries only fields
 /// safe to expose to anonymous customers -- never conflate with the
 /// authenticated `TenantContext` (see [Store] / tenant feature).
 class StoreContext extends Equatable {

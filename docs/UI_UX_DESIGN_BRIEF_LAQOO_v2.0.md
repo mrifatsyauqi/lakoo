@@ -1,16 +1,16 @@
-# LAKOO — FULL UI/UX DESIGN BRIEF
+# LAQOO — FULL UI/UX DESIGN BRIEF
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Lakoo  
+**Product:** Laqoo  
 **Scope:** Merchant App, Customer Storefront, Theme Customizer  
 **Primary Target:** Mobile-first Flutter, responsive desktop, native-like experience
 
-This document is part of the Lakoo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAKOO_v2.0.md` §2), positioned **after `THEME_SYSTEM_LAKOO_v2.0.md` and before `SECURITY_LAKOO_v2.0.md`** — UI/UX decisions here consume the theme schema and data model already defined, and precede security/development rules since those govern how everything (including this UI) gets implemented safely.
+This document is part of the Laqoo Architecture Baseline v2.0 reading order (`DEVELOPMENT_RULES_LAQOO_v2.0.md` §2), positioned **after `THEME_SYSTEM_LAQOO_v2.0.md` and before `SECURITY_LAQOO_v2.0.md`** — UI/UX decisions here consume the theme schema and data model already defined, and precede security/development rules since those govern how everything (including this UI) gets implemented safely.
 
 ## 1. DESIGN VISION
 
-Lakoo harus terasa seperti aplikasi commerce modern, bukan website desktop yang diperkecil.
+Laqoo harus terasa seperti aplikasi commerce modern, bukan website desktop yang diperkecil.
 
 Prinsip:
 - Mobile-first
@@ -27,7 +27,7 @@ Target device:
 - Tablet: 768×1024
 - Desktop: 1440×900
 
-These targets are identical to `DEVELOPMENT_RULES_LAKOO_v2.0.md` §14 "Responsive Design" and `MASTER_IMPLEMENTATION_PROMPT_LAKOO_v2.0.md` §25 "Responsive UI" — keep all three synchronized if targets change.
+These targets are identical to `DEVELOPMENT_RULES_LAQOO_v2.0.md` §14 "Responsive Design" and `MASTER_IMPLEMENTATION_PROMPT_LAQOO_v2.0.md` §25 "Responsive UI" — keep all three synchronized if targets change.
 
 ## 2. TWO PRIMARY EXPERIENCES
 
@@ -82,7 +82,7 @@ Bottom navigation adalah navigasi utama storefront mobile.
 ```
 
 Rules:
-- 4 primary items secara default — konsisten dengan batas maksimal 4–5 item di `BLUEPRINT_LAKOO_v2.0.md` §54 "Mobile-First Rules".
+- 4 primary items secara default — konsisten dengan batas maksimal 4–5 item di `BLUEPRINT_LAQOO_v2.0.md` §54 "Mobile-First Rules".
 - Cart menampilkan badge jumlah item.
 - Active state harus jelas.
 - Touch target minimal 44×44 px.
@@ -125,7 +125,7 @@ Social Proof
 Footer
 ```
 
-Section dapat dikelola Theme System: add, edit, reorder, enable/disable, duplicate, delete. Section list ini adalah rendering default; jenis section dan schema-nya mengikuti `THEME_SYSTEM_LAKOO_v2.0.md` §14 "Section Types" dan disimpan sebagai `config_json.sections[]` per `DATABASE_SCHEMA_LAKOO_v2.0.md` §42.
+Section dapat dikelola Theme System: add, edit, reorder, enable/disable, duplicate, delete. Section list ini adalah rendering default; jenis section dan schema-nya mengikuti `THEME_SYSTEM_LAQOO_v2.0.md` §14 "Section Types" dan disimpan sebagai `config_json.sections[]` per `DATABASE_SCHEMA_LAQOO_v2.0.md` §42.
 
 ## 6. SHOP / PRODUCT LISTING
 
@@ -202,7 +202,7 @@ Order Summary
 Place Order
 ```
 
-Gunakan progressive disclosure; jangan membuat satu form panjang yang melelahkan. Server tetap menjadi sumber kebenaran untuk harga/stok/ongkir/total sesuai `API_SPEC_LAKOO_v2.0.md` §59 "Transaction Boundaries" — UI ini hanya mengatur presentasi, bukan validasi otoritatif.
+Gunakan progressive disclosure; jangan membuat satu form panjang yang melelahkan. Server tetap menjadi sumber kebenaran untuk harga/stok/ongkir/total sesuai `API_SPEC_LAQOO_v2.0.md` §59 "Transaction Boundaries" — UI ini hanya mengatur presentasi, bukan validasi otoritatif.
 
 ## 10. ORDER TRACKING
 
@@ -222,7 +222,7 @@ Delivered
 
 Status harus berasal dari backend.
 
-**Catatan rekonsiliasi:** tampilan di atas adalah **timeline gabungan customer-facing**, bukan representasi langsung dari satu enum database. Order memiliki tiga status field independen (`status`/`payment_status`/`fulfillment_status` — lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §24 dan `BLUEPRINT_LAKOO_v2.0.md` §16). Mapping tampilan ke data:
+**Catatan rekonsiliasi:** tampilan di atas adalah **timeline gabungan customer-facing**, bukan representasi langsung dari satu enum database. Order memiliki tiga status field independen (`status`/`payment_status`/`fulfillment_status` — lihat `DATABASE_SCHEMA_LAQOO_v2.0.md` §24 dan `BLUEPRINT_LAQOO_v2.0.md` §16). Mapping tampilan ke data:
 
 ```text
 Order Placed        → order.status = pending (order dibuat)
@@ -278,7 +278,7 @@ More
 - Billing
 - Store Settings
 
-Jangan memasukkan semua modul ke bottom navigation. Modul-modul di atas tetap dapat diakses langsung via route penuh (`go_router`) di desktop/tablet sesuai `BLUEPRINT_LAKOO_v2.0.md` §53 "Flutter Navigation Blueprint" — pengelompokan ke `More` adalah keputusan navigasi mobile, bukan perubahan struktur route.
+Jangan memasukkan semua modul ke bottom navigation. Modul-modul di atas tetap dapat diakses langsung via route penuh (`go_router`) di desktop/tablet sesuai `BLUEPRINT_LAQOO_v2.0.md` §53 "Flutter Navigation Blueprint" — pengelompokan ke `More` adalah keputusan navigasi mobile, bukan perubahan struktur route.
 
 ## 13. MERCHANT DASHBOARD
 
@@ -405,7 +405,7 @@ Send
 Results
 ```
 
-Audience untuk campaign hanya boleh menyertakan customer dengan `whatsapp_opt_in = true` sesuai `DATABASE_SCHEMA_LAKOO_v2.0.md` §17 dan `SECURITY_LAKOO_v2.0.md` §18 — UI harus menampilkan status opt-in pada langkah Audience, bukan hanya memfilter secara silent.
+Audience untuk campaign hanya boleh menyertakan customer dengan `whatsapp_opt_in = true` sesuai `DATABASE_SCHEMA_LAQOO_v2.0.md` §17 dan `SECURITY_LAQOO_v2.0.md` §18 — UI harus menampilkan status opt-in pada langkah Audience, bukan hanya memfilter secara silent.
 
 ## 18. THEME CUSTOMIZER
 
@@ -449,7 +449,7 @@ Controls:
 - Mobile
 - SEO
 
-Grup kontrol ini identik dengan `THEME_SYSTEM_LAKOO_v2.0.md` §28 "Customizer Navigation" — jangan menambah/mengurangi grup di salah satu dokumen tanpa memperbarui yang lain.
+Grup kontrol ini identik dengan `THEME_SYSTEM_LAQOO_v2.0.md` §28 "Customizer Navigation" — jangan menambah/mengurangi grup di salah satu dokumen tanpa memperbarui yang lain.
 
 Homepage section manager supports drag, edit, duplicate, hide, delete.
 
@@ -465,7 +465,7 @@ Publish:
 Edit → Autosave Draft → Preview → Validate → Publish → New Immutable Version
 ```
 
-Flow ini merepresentasikan `theme_drafts` (autosave) → validasi → `theme_versions` baru yang immutable, persis seperti `DATABASE_SCHEMA_LAKOO_v2.0.md` §42-43 dan `THEME_SYSTEM_LAKOO_v2.0.md` §33 "Publish Flow".
+Flow ini merepresentasikan `theme_drafts` (autosave) → validasi → `theme_versions` baru yang immutable, persis seperti `DATABASE_SCHEMA_LAQOO_v2.0.md` §42-43 dan `THEME_SYSTEM_LAQOO_v2.0.md` §33 "Publish Flow".
 
 ## 19. STORE SETTINGS
 
@@ -483,7 +483,7 @@ Social
 
 Sensitive provider settings must be separated from visual settings.
 
-`Domain` di sini menampilkan subdomain default (dibuat otomatis oleh `DomainService` saat onboarding — lihat `MERCHANT_ONBOARDING_LAKOO_v2.0.md`) dan custom domain opsional; merchant tidak dapat menghapus subdomain default.
+`Domain` di sini menampilkan subdomain default (dibuat otomatis oleh `DomainService` saat onboarding — lihat `MERCHANT_ONBOARDING_LAQOO_v2.0.md`) dan custom domain opsional; merchant tidak dapat menghapus subdomain default.
 
 ## 20. BILLING & ANALYTICS
 
@@ -498,7 +498,7 @@ Upgrade
 Downgrade
 ```
 
-Usage di sini merefleksikan `subscription_usage` yang dihitung di level tenant (lihat `DATABASE_SCHEMA_LAKOO_v2.0.md` §49), bukan per store — konsisten dengan kebijakan MVP `1 Tenant = 1 Store`.
+Usage di sini merefleksikan `subscription_usage` yang dihitung di level tenant (lihat `DATABASE_SCHEMA_LAQOO_v2.0.md` §49), bukan per store — konsisten dengan kebijakan MVP `1 Tenant = 1 Store`.
 
 Analytics:
 ```text
@@ -581,7 +581,7 @@ Initial spacing scale:
 4  8  12  16  20  24  32  40  48  64
 ```
 
-Theme configuration must map into Lakoo Design System tokens rather than bypassing them.
+Theme configuration must map into Laqoo Design System tokens rather than bypassing them.
 
 ## 24. STATES
 

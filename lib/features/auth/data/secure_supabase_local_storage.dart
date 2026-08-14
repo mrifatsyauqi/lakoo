@@ -1,14 +1,14 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-const _sessionKey = 'lakoo.auth.supabase_session';
+const _sessionKey = 'laqoo.auth.supabase_session';
 
 /// Persists the Supabase session (which embeds the access/refresh token) in
 /// platform secure storage instead of `supabase_flutter`'s default
 /// `SharedPreferencesLocalStorage`, which stores it in plain
 /// SharedPreferences/NSUserDefaults.
 ///
-/// SECURITY_LAKOO_v2.0.md SS24: "Use platform secure storage for sensitive
+/// SECURITY_LAQOO_v2.0.md SS24: "Use platform secure storage for sensitive
 /// session tokens. Do not store them in ordinary preferences, logs, or
 /// analytics." Session tokens are exactly this kind of sensitive data.
 class SecureSupabaseLocalStorage extends LocalStorage {

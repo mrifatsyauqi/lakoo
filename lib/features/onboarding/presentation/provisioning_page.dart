@@ -6,15 +6,15 @@ import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/color_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
-import '../../../core/design_system/widgets/lakoo_button.dart';
+import '../../../core/design_system/widgets/laqoo_button.dart';
 import '../../../core/utils/view_state.dart';
 import '../application/onboarding_flow_controller.dart';
 
 /// Screens 16-17 "Creating Store" / "Provisioning Error"
-/// (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS8/SS9) as one screen with
+/// (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS8/SS9) as one screen with
 /// state variants. Retries reuse the same `idempotencyKey` held in
 /// [OnboardingFormState], so a retry after a network failure cannot create
-/// duplicate tenant/store rows (DATABASE_SCHEMA_LAKOO_v2.0.md SS52).
+/// duplicate tenant/store rows (DATABASE_SCHEMA_LAQOO_v2.0.md SS52).
 class ProvisioningPage extends ConsumerStatefulWidget {
   const ProvisioningPage({super.key});
 
@@ -47,28 +47,28 @@ class _ProvisioningPageState extends ConsumerState<ProvisioningPage> {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(LakooSpacing.xl),
+            padding: const EdgeInsets.all(LaqooSpacing.xl),
             child: switch (formState.provisioning) {
               ViewError(:final error) => Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.error_outline,
-                        size: 48, color: LakooColors.error),
-                    const SizedBox(height: LakooSpacing.md),
+                        size: 48, color: LaqooColors.error),
+                    const SizedBox(height: LaqooSpacing.md),
                     const Text('Kami belum bisa menyiapkan toko Anda',
-                        style: LakooTypography.heading2,
+                        style: LaqooTypography.heading2,
                         textAlign: TextAlign.center),
-                    const SizedBox(height: LakooSpacing.xs),
+                    const SizedBox(height: LaqooSpacing.xs),
                     Text(error.message,
-                        style: LakooTypography.bodySecondary,
+                        style: LaqooTypography.bodySecondary,
                         textAlign: TextAlign.center),
-                    const SizedBox(height: LakooSpacing.xs),
+                    const SizedBox(height: LaqooSpacing.xs),
                     const Text('Akun Anda aman.',
-                        style: LakooTypography.caption,
+                        style: LaqooTypography.caption,
                         textAlign: TextAlign.center),
-                    const SizedBox(height: LakooSpacing.xl),
-                    LakooButton(label: 'Coba Lagi', onPressed: _provision),
-                    const SizedBox(height: LakooSpacing.md),
+                    const SizedBox(height: LaqooSpacing.xl),
+                    LaqooButton(label: 'Coba Lagi', onPressed: _provision),
+                    const SizedBox(height: LaqooSpacing.md),
                     TextButton(
                       onPressed: () =>
                           context.go(AppRoutes.onboardingCreateStore),
@@ -80,9 +80,9 @@ class _ProvisioningPageState extends ConsumerState<ProvisioningPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     CircularProgressIndicator(),
-                    SizedBox(height: LakooSpacing.xl),
+                    SizedBox(height: LaqooSpacing.xl),
                     Text('Menyiapkan toko Anda...',
-                        style: LakooTypography.heading3),
+                        style: LaqooTypography.heading3),
                   ],
                 ),
             },

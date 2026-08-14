@@ -1,4 +1,4 @@
-package app.lakoo.lakoo
+package app.laqoo.laqoo
 
 import io.flutter.embedding.android.FlutterActivity
 

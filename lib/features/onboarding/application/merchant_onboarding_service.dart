@@ -14,7 +14,7 @@ import '../domain/entities/onboarding_summary.dart';
 import '../domain/onboarding_repository.dart';
 
 /// Orchestrates merchant onboarding end to end
-/// (MERCHANT_ONBOARDING_LAKOO_v2.0.md, PROMPT_02 "MerchantOnboardingService"
+/// (MERCHANT_ONBOARDING_LAQOO_v2.0.md, PROMPT_02 "MerchantOnboardingService"
 /// requirement), coordinating [TenantService], [MembershipService],
 /// [StoreService], [SubscriptionService], [ThemeService],
 /// [StoreDefaultsService], and [DomainService].
@@ -83,7 +83,7 @@ class MerchantOnboardingService {
   /// must be generated once per onboarding attempt by the caller (e.g. the
   /// onboarding controller) and reused across retries of the same attempt,
   /// so a flaky connection cannot create duplicate tenants
-  /// (DATABASE_SCHEMA_LAKOO_v2.0.md SS52, `scope = merchant_onboarding`).
+  /// (DATABASE_SCHEMA_LAQOO_v2.0.md SS52, `scope = merchant_onboarding`).
   Future<Result<OnboardingResult>> provisionStore({
     required String idempotencyKey,
     required String storeName,

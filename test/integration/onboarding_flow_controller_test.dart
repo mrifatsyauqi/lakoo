@@ -1,28 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/app/configuration/app_config.dart';
-import 'package:lakoo/app/configuration/app_config_provider.dart';
-import 'package:lakoo/app/configuration/environment.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/error/result.dart';
-import 'package:lakoo/core/utils/view_state.dart';
-import 'package:lakoo/features/domains/application/domain_providers.dart';
-import 'package:lakoo/features/domains/domain/domain_repository.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_flow_controller.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_form_state.dart';
-import 'package:lakoo/features/onboarding/application/onboarding_providers.dart';
-import 'package:lakoo/features/onboarding/domain/entities/onboarding_result.dart';
-import 'package:lakoo/features/onboarding/domain/onboarding_repository.dart';
-import 'package:lakoo/features/store/application/store_providers.dart';
-import 'package:lakoo/features/store/domain/store_defaults_repository.dart';
-import 'package:lakoo/features/store/domain/store_repository.dart';
-import 'package:lakoo/features/subscription/application/subscription_providers.dart';
-import 'package:lakoo/features/subscription/domain/subscription_repository.dart';
-import 'package:lakoo/features/tenant/application/tenant_providers.dart';
-import 'package:lakoo/features/tenant/domain/tenant_repository.dart';
-import 'package:lakoo/features/theme/application/theme_providers.dart';
-import 'package:lakoo/features/theme/domain/entities/theme_preset.dart';
-import 'package:lakoo/features/theme/domain/theme_repository.dart';
+import 'package:laqoo/app/configuration/app_config.dart';
+import 'package:laqoo/app/configuration/app_config_provider.dart';
+import 'package:laqoo/app/configuration/environment.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/error/result.dart';
+import 'package:laqoo/core/utils/view_state.dart';
+import 'package:laqoo/features/domains/application/domain_providers.dart';
+import 'package:laqoo/features/domains/domain/domain_repository.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_flow_controller.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_form_state.dart';
+import 'package:laqoo/features/onboarding/application/onboarding_providers.dart';
+import 'package:laqoo/features/onboarding/domain/entities/onboarding_result.dart';
+import 'package:laqoo/features/onboarding/domain/onboarding_repository.dart';
+import 'package:laqoo/features/store/application/store_providers.dart';
+import 'package:laqoo/features/store/domain/store_defaults_repository.dart';
+import 'package:laqoo/features/store/domain/store_repository.dart';
+import 'package:laqoo/features/subscription/application/subscription_providers.dart';
+import 'package:laqoo/features/subscription/domain/subscription_repository.dart';
+import 'package:laqoo/features/tenant/application/tenant_providers.dart';
+import 'package:laqoo/features/tenant/domain/tenant_repository.dart';
+import 'package:laqoo/features/theme/application/theme_providers.dart';
+import 'package:laqoo/features/theme/domain/entities/theme_preset.dart';
+import 'package:laqoo/features/theme/domain/theme_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockDomainRepository extends Mock implements DomainRepository {}
@@ -46,7 +46,7 @@ const _testConfig = AppConfig(
   apiBaseUrl: 'http://localhost:8080/api/v1',
   supabaseUrl: 'https://test.supabase.co',
   supabaseAnonKey: 'test-anon-key',
-  platformStoreDomain: 'lakoo.app',
+  platformStoreDomain: 'laaqo.com',
 );
 
 void main() {
@@ -213,7 +213,7 @@ void main() {
       const onboardingResult = OnboardingResult(
         tenantId: 't-1',
         storeId: 's-1',
-        domain: 'budi-fashion.lakoo.app',
+        domain: 'budi-fashion.laaqo.com',
         role: 'owner',
         onboardingStatus: 'completed',
       );

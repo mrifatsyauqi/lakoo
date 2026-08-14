@@ -6,7 +6,7 @@ import 'auth_providers.dart';
 
 /// Owns the login form's submission state (idle/loading/error/success) --
 /// intentionally separate from [authStateProvider], which owns the
-/// session-level truth (DEVELOPMENT_RULES_LAKOO_v2.0.md SS9).
+/// session-level truth (DEVELOPMENT_RULES_LAQOO_v2.0.md SS9).
 class LoginController extends Notifier<ViewState<AuthUser>> {
   @override
   ViewState<AuthUser> build() => const ViewState.initial();

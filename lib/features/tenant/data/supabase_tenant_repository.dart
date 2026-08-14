@@ -9,7 +9,7 @@ import '../domain/tenant_repository.dart';
 
 /// [TenantRepository] backed by Supabase PostgREST.
 ///
-/// Relies on RLS (DATABASE_SCHEMA_LAKOO_v2.0.md SS53-54) as the source of
+/// Relies on RLS (DATABASE_SCHEMA_LAQOO_v2.0.md SS53-54) as the source of
 /// tenant-scoping truth: queries are unfiltered by `tenant_id` because the
 /// `tenants_select_member` policy already restricts rows to the caller's
 /// own tenant. A client-supplied `tenant_id` filter would be redundant, not

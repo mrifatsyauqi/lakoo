@@ -6,12 +6,12 @@ import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/color_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
-import '../../../core/design_system/widgets/lakoo_button.dart';
+import '../../../core/design_system/widgets/laqoo_button.dart';
 import '../../../core/utils/view_state.dart';
 import '../application/onboarding_flow_controller.dart';
 import '../application/onboarding_providers.dart';
 
-/// Screen 18 "Store Ready" (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS10):
+/// Screen 18 "Store Ready" (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS10):
 /// success indicator, store name, store URL, and both CTAs -- "Open My
 /// Store" (primary) and "Go to Dashboard" (secondary). "Open My Store"
 /// routes to the storefront placeholder shell (the full customer storefront
@@ -34,7 +34,7 @@ class StoreReadyPage extends ConsumerWidget {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(LakooSpacing.xl),
+            padding: const EdgeInsets.all(LaqooSpacing.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: summaryAsync.when(
@@ -49,8 +49,8 @@ class StoreReadyPage extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(error.message, textAlign: TextAlign.center),
-                      const SizedBox(height: LakooSpacing.md),
-                      LakooButton(
+                      const SizedBox(height: LaqooSpacing.md),
+                      LaqooButton(
                         label: 'Buka Dashboard',
                         onPressed: () =>
                             context.go(AppRoutes.dashboardOverview),
@@ -79,34 +79,34 @@ class _StoreReadyContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.check_circle, size: 56, color: LakooColors.success),
-        const SizedBox(height: LakooSpacing.md),
+        const Icon(Icons.check_circle, size: 56, color: LaqooColors.success),
+        const SizedBox(height: LaqooSpacing.md),
         const Text(
           'Toko Anda sudah siap!',
-          style: LakooTypography.heading1,
+          style: LaqooTypography.heading1,
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: LakooSpacing.sm),
+        const SizedBox(height: LaqooSpacing.sm),
         if (storeName != null)
           Text(
             storeName!,
-            style: LakooTypography.heading3,
+            style: LaqooTypography.heading3,
             textAlign: TextAlign.center,
           ),
         if (domain != null) ...[
-          const SizedBox(height: LakooSpacing.xxs),
+          const SizedBox(height: LaqooSpacing.xxs),
           Text(
             domain!,
-            style: LakooTypography.bodySecondary,
+            style: LaqooTypography.bodySecondary,
             textAlign: TextAlign.center,
           ),
         ],
-        const SizedBox(height: LakooSpacing.xxl),
-        LakooButton(
+        const SizedBox(height: LaqooSpacing.xxl),
+        LaqooButton(
           label: 'Buka Toko Saya',
           onPressed: () => context.go(AppRoutes.storefrontHome),
         ),
-        const SizedBox(height: LakooSpacing.md),
+        const SizedBox(height: LaqooSpacing.md),
         OutlinedButton(
           onPressed: () => context.go(AppRoutes.dashboardOverview),
           child: const Text('Ke Dashboard'),

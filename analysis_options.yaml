@@ -1,6 +1,6 @@
 # Static analysis configuration.
 #
-# DEVELOPMENT_RULES_LAKOO_v2.0.md SS58/SS59 require analyzer/build to pass
+# DEVELOPMENT_RULES_LAQOO_v2.0.md SS58/SS59 require analyzer/build to pass
 # with no known critical issues before a feature is considered done.
 include: package:flutter_lints/flutter.yaml
 
@@ -11,7 +11,7 @@ analyzer:
     strict-raw-types: true
   errors:
     # Never log/print in production code -- use AppLogger (core/logging)
-    # instead (SECURITY_LAKOO_v2.0.md SS25).
+    # instead (SECURITY_LAQOO_v2.0.md SS25).
     avoid_print: error
     unawaited_futures: warning
 

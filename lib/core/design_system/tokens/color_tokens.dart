@@ -1,12 +1,12 @@
 import 'package:flutter/painting.dart';
 
-/// Semantic color tokens, per THEME_SYSTEM_LAKOO_v2.0.md SS7.
+/// Semantic color tokens, per THEME_SYSTEM_LAQOO_v2.0.md SS7.
 ///
-/// These are the Lakoo platform defaults (used for auth/dashboard chrome
+/// These are the Laqoo platform defaults (used for auth/dashboard chrome
 /// and as the base a merchant's theme customizes). Components must reference
 /// these semantic tokens, never hardcoded `Color(0x...)` literals
-/// (DEVELOPMENT_RULES_LAKOO_v2.0.md SS13).
-abstract final class LakooColors {
+/// (DEVELOPMENT_RULES_LAQOO_v2.0.md SS13).
+abstract final class LaqooColors {
   static const primary = Color(0xFF1E5E4A);
   static const primaryDark = Color(0xFF123D30);
   static const secondary = Color(0xFFB8895A);

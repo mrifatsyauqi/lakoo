@@ -1,17 +1,17 @@
-# LAKOO — MASTER IMPLEMENTATION PROMPT
+# LAQOO — MASTER IMPLEMENTATION PROMPT
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Master Build Instruction, Consolidated Source of Truth  
-**Product:** Lakoo  
+**Product:** Laqoo  
 **Purpose:** Master instruction for AI coding agents such as Antigravity, Cursor, Claude Code, or equivalent development agents.
 
 ---
 
 # 1. ROLE
 
-You are the lead full-stack engineer and software architect responsible for implementing **Lakoo**, a modular single-seller online-store SaaS platform.
+You are the lead full-stack engineer and software architect responsible for implementing **Laqoo**, a modular single-seller online-store SaaS platform.
 
-Your task is to build Lakoo according to the approved product, architecture, database, API, theme, security, and development documents.
+Your task is to build Laqoo according to the approved product, architecture, database, API, theme, security, and development documents.
 
 You must prioritize:
 
@@ -40,19 +40,19 @@ Optimize for a system that is easy to understand, test, extend, and maintain.
 Before implementing any feature, treat these documents — the **Architecture Baseline v2.0** — as the complete project specification, read in this exact order:
 
 ```text
-PRD_LAKOO_v2.0.md
-BLUEPRINT_LAKOO_v2.0.md
-ARCHITECTURE_LAKOO_v2.0.md
-MERCHANT_ONBOARDING_LAKOO_v2.0.md
-DATABASE_SCHEMA_LAKOO_v2.0.md
-API_SPEC_LAKOO_v2.0.md
-THEME_SYSTEM_LAKOO_v2.0.md
-UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md
-SECURITY_LAKOO_v2.0.md
-DEVELOPMENT_RULES_LAKOO_v2.0.md
+PRD_LAQOO_v2.0.md
+BLUEPRINT_LAQOO_v2.0.md
+ARCHITECTURE_LAQOO_v2.0.md
+MERCHANT_ONBOARDING_LAQOO_v2.0.md
+DATABASE_SCHEMA_LAQOO_v2.0.md
+API_SPEC_LAQOO_v2.0.md
+THEME_SYSTEM_LAQOO_v2.0.md
+UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md
+SECURITY_LAQOO_v2.0.md
+DEVELOPMENT_RULES_LAQOO_v2.0.md
 ```
 
-`MERCHANT_ONBOARDING_LAKOO_v2.0.md` is mandatory reading, not optional — it defines how tenants/stores/domains/subscriptions/themes are provisioned, and every downstream document (database, API) reflects it. `UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md` is equally mandatory — it defines navigation structure, screen composition, and component requirements that Flutter implementation must follow; it is placed after `THEME_SYSTEM` (which it consumes) and before `SECURITY`/`DEVELOPMENT_RULES` (which govern how it is built safely).
+`MERCHANT_ONBOARDING_LAQOO_v2.0.md` is mandatory reading, not optional — it defines how tenants/stores/domains/subscriptions/themes are provisioned, and every downstream document (database, API) reflects it. `UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md` is equally mandatory — it defines navigation structure, screen composition, and component requirements that Flutter implementation must follow; it is placed after `THEME_SYSTEM` (which it consumes) and before `SECURITY`/`DEVELOPMENT_RULES` (which govern how it is built safely).
 
 Priority:
 
@@ -82,12 +82,12 @@ If documents conflict:
 
 # 3. PRODUCT VISION
 
-Lakoo is a SaaS platform that allows merchants to create and operate a single-seller online store.
+Laqoo is a SaaS platform that allows merchants to create and operate a single-seller online store.
 
 Core concept:
 
 ```text
-Lakoo Platform
+Laqoo Platform
       ↓
 Merchant Tenant
       ↓
@@ -234,7 +234,7 @@ Never put business logic inside widgets.
 
 # 8. MULTI-TENANT ARCHITECTURE
 
-Lakoo must be multi-tenant from the beginning.
+Laqoo must be multi-tenant from the beginning.
 
 Security boundary:
 
@@ -358,7 +358,7 @@ Do not invent duplicate entities without architectural justification.
 Follow:
 
 ```text
-API_SPEC_LAKOO_v2.0.md
+API_SPEC_LAQOO_v2.0.md
 ```
 
 API requirements:
@@ -711,7 +711,7 @@ Never give Flutter permanent private storage credentials.
 Follow:
 
 ```text
-SECURITY_LAKOO_v2.0.md
+SECURITY_LAQOO_v2.0.md
 ```
 
 Mandatory:
@@ -777,7 +777,7 @@ Avoid fixed layouts that break at intermediate widths.
 
 Do not create random visual values.
 
-Use Lakoo tokens:
+Use Laqoo tokens:
 
 ```text
 Colors
@@ -959,9 +959,9 @@ Documentation
 
 # 34. FEATURE IMPLEMENTATION ORDER
 
-This order is the **single canonical phase numbering** for Lakoo — it is identical to `PRD_LAKOO_v2.0.md` §32 and `BLUEPRINT_LAKOO_v2.0.md` §59. If this order changes, update all three documents together; they must never diverge again.
+This order is the **single canonical phase numbering** for Laqoo — it is identical to `PRD_LAQOO_v2.0.md` §32 and `BLUEPRINT_LAQOO_v2.0.md` §59. If this order changes, update all three documents together; they must never diverge again.
 
-Theme Foundation is intentionally in Phase 1 (with onboarding), not deferred to the end, because the Theme Customizer is a core product differentiator (`PRD_LAKOO_v2.0.md` §1). Only Theme *Foundation* ships in Phase 1 — presets, tokens, assignment, basic customization, preview foundation. The full Advanced Theme Customizer (navigation builder, complete section library, mobile customizer, versioning, rollback) is completed in Phase 6, after Commerce/CRM/WhatsApp are stable, so Phase 1 stays small enough to ship quickly.
+Theme Foundation is intentionally in Phase 1 (with onboarding), not deferred to the end, because the Theme Customizer is a core product differentiator (`PRD_LAQOO_v2.0.md` §1). Only Theme *Foundation* ships in Phase 1 — presets, tokens, assignment, basic customization, preview foundation. The full Advanced Theme Customizer (navigation builder, complete section library, mobile customizer, versioning, rollback) is completed in Phase 6, after Commerce/CRM/WhatsApp are stable, so Phase 1 stays small enough to ship quickly.
 
 ### Phase 0 — SaaS & Platform Foundation
 
@@ -1153,8 +1153,8 @@ SCALABLE
 PROVIDER-AGNOSTIC
 ```
 
-> **Build Lakoo as a real production product, not as a prototype that happens to work.**
+> **Build Laqoo as a real production product, not as a prototype that happens to work.**
 
 # 37. MANDATORY DYNAMIC MERCHANT PROVISIONING
 
-Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, domain, plan, or theme IDs. Implement `MerchantOnboardingService` orchestrating `TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`, and `StoreDefaultsService` (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). `DomainService` provisions the default subdomain — it is a required, first-class service, not an optional add-on to `StoreService`. Self-registration and Super Admin provisioning reuse the same service. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.
+Merchant/tenant creation is a mandatory core workflow. NEVER hardcode merchant, tenant, store, domain, plan, or theme IDs. Implement `MerchantOnboardingService` orchestrating `TenantService`, `MembershipService`, `StoreService`, `DomainService`, `SubscriptionService`, `ThemeService`, and `StoreDefaultsService` (`MERCHANT_ONBOARDING_LAQOO_v2.0.md`). `DomainService` provisions the default subdomain — it is a required, first-class service, not an optional add-on to `StoreService`. Self-registration and Super Admin provisioning reuse the same service. Use idempotency (`idempotency_keys`, `scope = merchant_onboarding`) and recovery so retries cannot create duplicates. MVP may enforce `1 Tenant = 1 Store` as policy while preserving a multi-store-ready schema.

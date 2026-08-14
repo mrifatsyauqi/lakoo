@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/result.dart';
-import 'package:lakoo/features/store/application/store_defaults_service.dart';
-import 'package:lakoo/features/store/domain/entities/menu.dart';
-import 'package:lakoo/features/store/domain/store_defaults_repository.dart';
+import 'package:laqoo/core/error/result.dart';
+import 'package:laqoo/features/store/application/store_defaults_service.dart';
+import 'package:laqoo/features/store/domain/entities/menu.dart';
+import 'package:laqoo/features/store/domain/store_defaults_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockStoreDefaultsRepository extends Mock

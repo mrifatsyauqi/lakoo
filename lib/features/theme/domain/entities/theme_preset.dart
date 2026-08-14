@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Platform-owned starting-point theme configuration, mirroring the
-/// `theme_presets` table (DATABASE_SCHEMA_LAKOO_v2.0.md SS40). Referenced
+/// `theme_presets` table (DATABASE_SCHEMA_LAQOO_v2.0.md SS40). Referenced
 /// by `slug` (e.g. `minimal`, `fashion`) -- never by a hardcoded id.
 class ThemePreset extends Equatable {
   const ThemePreset({

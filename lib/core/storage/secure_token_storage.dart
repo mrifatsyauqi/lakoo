@@ -2,8 +2,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'token_storage.dart';
 
-const _accessTokenKey = 'lakoo.auth.access_token';
-const _refreshTokenKey = 'lakoo.auth.refresh_token';
+const _accessTokenKey = 'laqoo.auth.access_token';
+const _refreshTokenKey = 'laqoo.auth.refresh_token';
 
 /// [TokenStorage] backed by platform secure storage (Keychain/Keystore).
 class SecureTokenStorage implements TokenStorage {

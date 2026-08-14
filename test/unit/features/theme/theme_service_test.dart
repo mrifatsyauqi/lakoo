@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/result.dart';
-import 'package:lakoo/features/theme/application/theme_service.dart';
-import 'package:lakoo/features/theme/domain/entities/theme.dart';
-import 'package:lakoo/features/theme/domain/entities/theme_preset.dart';
-import 'package:lakoo/features/theme/domain/theme_repository.dart';
+import 'package:laqoo/core/error/result.dart';
+import 'package:laqoo/features/theme/application/theme_service.dart';
+import 'package:laqoo/features/theme/domain/entities/theme.dart';
+import 'package:laqoo/features/theme/domain/entities/theme_preset.dart';
+import 'package:laqoo/features/theme/domain/theme_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockThemeRepository extends Mock implements ThemeRepository {}

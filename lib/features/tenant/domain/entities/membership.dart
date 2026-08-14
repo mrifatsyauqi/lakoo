@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Controls a user's access to a [Tenant], mirroring the `memberships`
-/// table (DATABASE_SCHEMA_LAKOO_v2.0.md SS9).
+/// table (DATABASE_SCHEMA_LAQOO_v2.0.md SS9).
 class Membership extends Equatable {
   const Membership({
     required this.id,

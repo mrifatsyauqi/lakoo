@@ -26,7 +26,8 @@ const _reservedSubdomains = {
   'help',
   'blog',
   'status',
-  'lakoo',
+  'laqoo',
+  'laaqo',
 };
 
 final _subdomainPattern = RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$');

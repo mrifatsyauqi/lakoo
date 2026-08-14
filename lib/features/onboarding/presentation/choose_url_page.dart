@@ -9,13 +9,13 @@ import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/color_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
-import '../../../core/design_system/widgets/lakoo_button.dart';
+import '../../../core/design_system/widgets/laqoo_button.dart';
 import '../application/onboarding_flow_controller.dart';
 import '../application/onboarding_form_state.dart';
 import 'widgets/onboarding_scaffold.dart';
 
 /// Screens 09-13 "Choose Store URL" / "Subdomain Checking" / "Available" /
-/// "Taken" / "Error" (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS6) as one
+/// "Taken" / "Error" (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS6) as one
 /// screen with state variants, matching the brief's own layout: the full
 /// domain preview and availability line render below the input field, not
 /// inside it.
@@ -77,18 +77,18 @@ class _ChooseUrlPageState extends ConsumerState<ChooseUrlPage> {
               hintText: 'budifashion',
             ),
           ),
-          const SizedBox(height: LakooSpacing.sm),
+          const SizedBox(height: LaqooSpacing.sm),
           if (formState.subdomain.isNotEmpty)
-            Text(fullDomain, style: LakooTypography.bodySecondary),
-          const SizedBox(height: LakooSpacing.xs),
+            Text(fullDomain, style: LaqooTypography.bodySecondary),
+          const SizedBox(height: LaqooSpacing.xs),
           _AvailabilityStatus(
             formState: formState,
             onRetry: () => ref
                 .read(onboardingFlowControllerProvider.notifier)
                 .checkSubdomainAvailability(),
           ),
-          const SizedBox(height: LakooSpacing.xl),
-          LakooButton(
+          const SizedBox(height: LaqooSpacing.xl),
+          LaqooButton(
             label: 'Lanjutkan',
             onPressed: formState.canContinueFromUrlStep
                 ? () => context.go(AppRoutes.onboardingChooseTheme)
@@ -118,29 +118,29 @@ class _AvailabilityStatus extends StatelessWidget {
               height: 14,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
-            SizedBox(width: LakooSpacing.xs),
+            SizedBox(width: LaqooSpacing.xs),
             Text('Memeriksa ketersediaan...',
-                style: LakooTypography.bodySecondary),
+                style: LaqooTypography.bodySecondary),
           ],
         ),
       SubdomainAvailability.available => const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.check_circle, size: 18, color: LakooColors.success),
-            SizedBox(width: LakooSpacing.xs),
-            Text('Tersedia', style: TextStyle(color: LakooColors.success)),
+            Icon(Icons.check_circle, size: 18, color: LaqooColors.success),
+            SizedBox(width: LaqooSpacing.xs),
+            Text('Tersedia', style: TextStyle(color: LaqooColors.success)),
           ],
         ),
       SubdomainAvailability.taken => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cancel, size: 18, color: LakooColors.error),
-            const SizedBox(width: LakooSpacing.xs),
+            const Icon(Icons.cancel, size: 18, color: LaqooColors.error),
+            const SizedBox(width: LaqooSpacing.xs),
             Flexible(
               child: Text(
                 formState.subdomainMessage ??
                     'URL ini sudah digunakan toko lain.',
-                style: const TextStyle(color: LakooColors.error),
+                style: const TextStyle(color: LaqooColors.error),
               ),
             ),
           ],
@@ -148,12 +148,12 @@ class _AvailabilityStatus extends StatelessWidget {
       SubdomainAvailability.invalid => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cancel, size: 18, color: LakooColors.error),
-            const SizedBox(width: LakooSpacing.xs),
+            const Icon(Icons.cancel, size: 18, color: LaqooColors.error),
+            const SizedBox(width: LaqooSpacing.xs),
             Flexible(
               child: Text(
                 formState.subdomainMessage ?? 'URL ini tidak tersedia.',
-                style: const TextStyle(color: LakooColors.error),
+                style: const TextStyle(color: LaqooColors.error),
               ),
             ),
           ],
@@ -163,9 +163,9 @@ class _AvailabilityStatus extends StatelessWidget {
           children: [
             const Flexible(
               child: Text('Tidak dapat memeriksa ketersediaan.',
-                  style: LakooTypography.bodySecondary),
+                  style: LaqooTypography.bodySecondary),
             ),
-            const SizedBox(width: LakooSpacing.xs),
+            const SizedBox(width: LaqooSpacing.xs),
             TextButton(onPressed: onRetry, child: const Text('Coba Lagi')),
           ],
         ),

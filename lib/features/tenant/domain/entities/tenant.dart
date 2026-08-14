@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// SaaS customer/business boundary, mirroring the `tenants` table
-/// (DATABASE_SCHEMA_LAKOO_v2.0.md SS7). This is the primary tenant
+/// (DATABASE_SCHEMA_LAQOO_v2.0.md SS7). This is the primary tenant
 /// isolation boundary -- never conflate with [Store].
 class Tenant extends Equatable {
   const Tenant({

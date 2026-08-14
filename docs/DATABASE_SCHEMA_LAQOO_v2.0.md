@@ -1,15 +1,15 @@
-# LAKOO — DATABASE SCHEMA BLUEPRINT
+# LAQOO — DATABASE SCHEMA BLUEPRINT
 
 **Version:** 2.0  
 **Status:** Architecture Baseline v2.0 — Consolidated, Consistent Source of Truth  
-**Product:** Lakoo  
+**Product:** Laqoo  
 **Database:** PostgreSQL / Supabase initial implementation
 
 ---
 
 ## 1. PURPOSE
 
-Dokumen ini mendefinisikan struktur database Lakoo berdasarkan PRD, Blueprint, dan Architecture.
+Dokumen ini mendefinisikan struktur database Laqoo berdasarkan PRD, Blueprint, dan Architecture.
 
 Tujuan:
 
@@ -477,7 +477,7 @@ customers
 
 `user_id` is nullable because guest customers may exist.
 
-`whatsapp_opt_in` (boolean, default `false`) gates **marketing** campaign delivery only (`PRD_LAKOO_v2.0.md` §17.4) — it must be `true` before a customer receives a `campaigns` message on the `whatsapp` channel. Transactional notifications (order/payment/shipping/invoice) are not gated by this flag, since they are a direct consequence of a transaction the customer initiated.
+`whatsapp_opt_in` (boolean, default `false`) gates **marketing** campaign delivery only (`PRD_LAQOO_v2.0.md` §17.4) — it must be `true` before a customer receives a `campaigns` message on the `whatsapp` channel. Transactional notifications (order/payment/shipping/invoice) are not gated by this flag, since they are a direct consequence of a transaction the customer initiated.
 
 For a full, append-only audit trail of consent changes (not just the current boolean state), see `customer_consent_events` below.
 
@@ -668,7 +668,7 @@ orders
 └── updated_at
 ```
 
-Orders use **three independent status enums**, not one merged state machine. This is intentional: payment and fulfillment change independently and are not always in sync. `PRD_LAKOO_v2.0.md` §8.1 and `BLUEPRINT_LAKOO_v2.0.md` §16 define the same three enums identically — keep all three documents synchronized if this changes.
+Orders use **three independent status enums**, not one merged state machine. This is intentional: payment and fulfillment change independently and are not always in sync. `PRD_LAQOO_v2.0.md` §8.1 and `BLUEPRINT_LAQOO_v2.0.md` §16 define the same three enums identically — keep all three documents synchronized if this changes.
 
 `status`:
 
@@ -881,7 +881,7 @@ Short expiration (e.g. 15 minutes)
 Return URL
 ```
 
-This avoids storing a URL that can silently expire or leak if the row is ever exposed. See `API_SPEC_LAKOO_v2.0.md` §35 "Download / Signed URL".
+This avoids storing a URL that can silently expire or leak if the row is ever exposed. See `API_SPEC_LAQOO_v2.0.md` §35 "Download / Signed URL".
 
 Unique:
 
@@ -1129,7 +1129,7 @@ email
 
 # 40. THEME PRESETS
 
-Platform-owned data (not tenant-scoped). Seeded/managed by Lakoo, not by merchants.
+Platform-owned data (not tenant-scoped). Seeded/managed by Laqoo, not by merchants.
 
 ```text
 theme_presets
@@ -1222,7 +1222,7 @@ A published version must remain immutable — never `UPDATE` a row in this table
 }
 ```
 
-There is **no separate `theme_sections` table**. Sections live inside `config_json.sections` as a structured array — this keeps section types extensible (new section types) without a schema migration. See `THEME_SYSTEM_LAKOO_v2.0.md` §12-13 and §49 for the full section schema.
+There is **no separate `theme_sections` table**. Sections live inside `config_json.sections` as a structured array — this keeps section types extensible (new section types) without a schema migration. See `THEME_SYSTEM_LAQOO_v2.0.md` §12-13 and §49 for the full section schema.
 
 ---
 
@@ -1323,14 +1323,14 @@ domains
 └── updated_at
 ```
 
-Types (canonical lowercase value, identical across database, API payloads, and Dart enum — see `BLUEPRINT_LAKOO_v2.0.md` §41):
+Types (canonical lowercase value, identical across database, API payloads, and Dart enum — see `BLUEPRINT_LAQOO_v2.0.md` §41):
 
 ```text
 subdomain
 custom_domain
 ```
 
-Every store must have exactly one `subdomain` row created automatically by `DomainService` during onboarding (`MERCHANT_ONBOARDING_LAKOO_v2.0.md`). `custom_domain` rows are optional and added later by the merchant.
+Every store must have exactly one `subdomain` row created automatically by `DomainService` during onboarding (`MERCHANT_ONBOARDING_LAQOO_v2.0.md`). `custom_domain` rows are optional and added later by the merchant.
 
 Recommended unique:
 
@@ -1772,7 +1772,7 @@ A schema change is complete when:
 After this document, read:
 
 ```text
-API_SPEC_LAKOO_v2.0.md
+API_SPEC_LAQOO_v2.0.md
 ```
 
 API specification should define:
@@ -1796,7 +1796,7 @@ API specification should define:
 
 # 67. FINAL DATABASE VISION
 
-Lakoo database architecture must remain:
+Laqoo database architecture must remain:
 
 ```text
 Multi-tenant
@@ -1820,7 +1820,7 @@ Primary principle:
 
 # 68. DYNAMIC TENANT PROVISIONING
 
-Merchant creation is database-driven. Provisioning creates/configures `tenants`, `memberships` (owner), `stores`, `domains` (default subdomain — see §46), `store_settings`, `subscriptions`, `themes`, `theme_drafts`, `theme_versions`, and default menu/homepage configuration. Plans come from `plans`; theme presets come from `theme_presets`. Never hardcode UUIDs. Full flow: `MERCHANT_ONBOARDING_LAKOO_v2.0.md`.
+Merchant creation is database-driven. Provisioning creates/configures `tenants`, `memberships` (owner), `stores`, `domains` (default subdomain — see §46), `store_settings`, `subscriptions`, `themes`, `theme_drafts`, `theme_versions`, and default menu/homepage configuration. Plans come from `plans`; theme presets come from `theme_presets`. Never hardcode UUIDs. Full flow: `MERCHANT_ONBOARDING_LAQOO_v2.0.md`.
 
 Recommended constraints:
 ```text

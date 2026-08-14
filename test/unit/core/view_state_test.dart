@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/error/app_error.dart';
-import 'package:lakoo/core/utils/view_state.dart';
+import 'package:laqoo/core/error/app_error.dart';
+import 'package:laqoo/core/utils/view_state.dart';
 
 void main() {
   group('ViewState.when', () {

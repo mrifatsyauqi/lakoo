@@ -1,4 +1,4 @@
-# LAKOO — PHASE 2 UI/UX DESIGN BRIEF
+# LAQOO — PHASE 2 UI/UX DESIGN BRIEF
 ## Merchant Onboarding + Tenant / Store Foundation
 
 **Version:** 1.0  
@@ -11,7 +11,7 @@
 
 # 1. OBJECTIVE
 
-Phase 2 UI/UX berfokus pada pengalaman merchant dari pertama kali membuat akun sampai berhasil memiliki toko Lakoo.
+Phase 2 UI/UX berfokus pada pengalaman merchant dari pertama kali membuat akun sampai berhasil memiliki toko Laqoo.
 
 Tujuan:
 - Merchant dapat membuat toko tanpa bantuan admin.
@@ -138,10 +138,10 @@ This store URL is already taken.
 
 ```text
 ┌─────────────────────────────┐
-│          LAKOO              │
+│          LAQOO              │
 │                             │
 │     Start selling online    │
-│       with Lakoo            │
+│       with Laqoo            │
 │                             │
 │      [ Get Started ]        │
 │                             │
@@ -291,7 +291,7 @@ address to visit your store.
 │ budifashion                 │
 └─────────────────────────────┘
 
-budifashion.lakoo.app
+budifashion.laaqo.com
 
 ✓ Available
 
@@ -325,7 +325,7 @@ Available:
 ```text
 ✓ Available
 
-budifashion.lakoo.app
+budifashion.laaqo.com
 ```
 
 Taken:
@@ -479,7 +479,7 @@ Do not expose database errors, stack traces, or provider details.
 │                             │
 │      Budi Fashion           │
 │                             │
-│   budifashion.lakoo.app     │
+│   budifashion.laaqo.com     │
 │                             │
 │    [ Open My Store ]        │
 │                             │
@@ -495,7 +495,7 @@ Secondary CTA: `Go to Dashboard`
 # 11. FIRST DASHBOARD ENTRY
 
 ```text
-Welcome to Lakoo 👋
+Welcome to Laqoo 👋
 
 Budi Fashion
 
@@ -586,7 +586,7 @@ Budi Fashion
 
 ```text
 ┌────────────────────────────────────────────────────┐
-│ LAKOO                                              │
+│ LAQOO                                              │
 ├──────────────────────┬─────────────────────────────┤
 │ STEP INDICATOR       │ FORM                        │
 │                      │                             │
@@ -639,7 +639,7 @@ Avoid excessive, decorative, or long animations.
 
 # 17. COMPONENTS REQUIRED
 
-Reuse Lakoo Design System.
+Reuse Laqoo Design System.
 
 Additional components:
 
@@ -885,11 +885,11 @@ CUSTOMER STOREFRONT
 FULL THEME CUSTOMIZER
 ```
 
-Phase 3 will define the visual identity and customer shopping experience of Lakoo storefronts.
+Phase 3 will define the visual identity and customer shopping experience of Laqoo storefronts.
 
 # 27. FINAL DESIGN PRINCIPLE
 
-Lakoo onboarding should feel:
+Laqoo onboarding should feel:
 
 ```text
 Simple
@@ -914,4 +914,4 @@ to:
 
 without unnecessary complexity.
 
-> The onboarding experience should make Lakoo feel easy before the merchant even sells their first product.
+> The onboarding experience should make Laqoo feel easy before the merchant even sells their first product.

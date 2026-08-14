@@ -17,7 +17,7 @@ import '../../features/onboarding/presentation/store_ready_page.dart';
 import 'placeholder_page.dart';
 
 /// Route path constants -- reference these instead of raw string literals
-/// scattered across features (DEVELOPMENT_RULES_LAKOO_v2.0.md SS11).
+/// scattered across features (DEVELOPMENT_RULES_LAQOO_v2.0.md SS11).
 abstract final class AppRoutes {
   static const welcome = '/auth/welcome';
   static const login = '/auth/login';
@@ -39,7 +39,7 @@ abstract final class AppRoutes {
   static const superAdminOverview = '/super-admin/overview';
 }
 
-/// Route groups mirror BLUEPRINT_LAKOO_v2.0.md SS53 / ARCHITECTURE_LAKOO_v2.0.md
+/// Route groups mirror BLUEPRINT_LAQOO_v2.0.md SS53 / ARCHITECTURE_LAQOO_v2.0.md
 /// SS11: `/storefront`, `/auth`, `/onboarding`, `/dashboard`, `/super-admin`.
 ///
 /// Only representative routes for each group's Phase 1/2-ready screens are

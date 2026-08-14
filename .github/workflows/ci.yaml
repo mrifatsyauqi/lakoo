@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, lakoo-preview]
+    branches: [main, laqoo-preview]
   pull_request:
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed lib test
 
-      # DEVELOPMENT_RULES_LAKOO_v2.0.md SS58/SS59: analyzer must pass with
+      # DEVELOPMENT_RULES_LAQOO_v2.0.md SS58/SS59: analyzer must pass with
       # no known critical issues before a feature is considered done.
       - name: Analyze
         run: flutter analyze --fatal-infos

@@ -1,8 +1,8 @@
-/// Spacing scale, per UI_UX_DESIGN_BRIEF_LAKOO_v2.0.md SS23.
+/// Spacing scale, per UI_UX_DESIGN_BRIEF_LAQOO_v2.0.md SS23.
 ///
 /// Use these instead of raw numeric padding/margin values
-/// (DEVELOPMENT_RULES_LAKOO_v2.0.md SS13).
-abstract final class LakooSpacing {
+/// (DEVELOPMENT_RULES_LAQOO_v2.0.md SS13).
+abstract final class LaqooSpacing {
   static const double xxs = 4;
   static const double xs = 8;
   static const double sm = 12;

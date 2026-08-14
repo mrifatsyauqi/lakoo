@@ -4,12 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_router.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
-import '../../../core/design_system/widgets/lakoo_button.dart';
+import '../../../core/design_system/widgets/laqoo_button.dart';
 import '../application/onboarding_flow_controller.dart';
 import 'widgets/onboarding_scaffold.dart';
 
 /// Screens 07 "Create Store" and 08 "Store Category"
-/// (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS5), combined into a single
+/// (LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS5), combined into a single
 /// form -- Phase 2 has no dedicated category taxonomy feature (products are
 /// out of scope), so category is a plain field on this form rather than
 /// its own route.
@@ -24,7 +24,7 @@ class _CreateStorePageState extends ConsumerState<CreateStorePage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
 
-  // Example controlled list per LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md
+  // Example controlled list per LAQOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md
   // SS5 -- "Final categories must follow the official product/domain
   // specification" once Phase 3 (Catalog) defines one.
   static const _categories = [
@@ -85,7 +85,7 @@ class _CreateStorePageState extends ConsumerState<CreateStorePage> {
                   ? 'Nama toko wajib diisi.'
                   : null,
             ),
-            const SizedBox(height: LakooSpacing.md),
+            const SizedBox(height: LaqooSpacing.md),
             DropdownButtonFormField<String>(
               value: _category,
               decoration: const InputDecoration(labelText: 'Kategori Toko'),
@@ -96,8 +96,8 @@ class _CreateStorePageState extends ConsumerState<CreateStorePage> {
                 if (value != null) setState(() => _category = value);
               },
             ),
-            const SizedBox(height: LakooSpacing.xl),
-            LakooButton(label: 'Lanjutkan', onPressed: _continue),
+            const SizedBox(height: LaqooSpacing.xl),
+            LaqooButton(label: 'Lanjutkan', onPressed: _continue),
           ],
         ),
       ),

@@ -11,7 +11,7 @@ import '../domain/domain_repository.dart';
 /// (`supabase/migrations/20260814000001_phase2_tenant_store_foundation.sql`).
 ///
 /// These implement the documented REST contracts
-/// (API_SPEC_LAKOO_v2.0.md "Resolve Store by Host") as Supabase RPC calls
+/// (API_SPEC_LAQOO_v2.0.md "Resolve Store by Host") as Supabase RPC calls
 /// rather than a separate custom API server, consistent with Phase 1's
 /// `SupabaseAuthRepository` precedent of talking to Supabase directly.
 class SupabaseDomainRepository implements DomainRepository {

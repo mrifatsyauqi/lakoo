@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lakoo/core/design_system/widgets/lakoo_button.dart';
+import 'package:laqoo/core/design_system/widgets/laqoo_button.dart';
 
 void main() {
-  group('LakooButton', () {
+  group('LaqooButton', () {
     testWidgets('should render its label and meet the 44px touch target',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: LakooButton(label: 'Masuk', onPressed: () {}),
+            body: LaqooButton(label: 'Masuk', onPressed: () {}),
           ),
         ),
       );
 
       expect(find.text('Masuk'), findsOneWidget);
-      final size = tester.getSize(find.byType(LakooButton));
+      final size = tester.getSize(find.byType(LaqooButton));
       expect(size.height, greaterThanOrEqualTo(44));
     });
 
@@ -25,12 +25,12 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: LakooButton(label: 'Masuk', onPressed: () => tapped = true),
+            body: LaqooButton(label: 'Masuk', onPressed: () => tapped = true),
           ),
         ),
       );
 
-      await tester.tap(find.byType(LakooButton));
+      await tester.tap(find.byType(LaqooButton));
       await tester.pump();
 
       expect(tapped, isTrue);
@@ -43,7 +43,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: LakooButton(
+            body: LaqooButton(
                 label: 'Masuk',
                 isLoading: true,
                 onPressed: () => tapped = true),
@@ -54,7 +54,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.text('Masuk'), findsNothing);
 
-      await tester.tap(find.byType(LakooButton));
+      await tester.tap(find.byType(LaqooButton));
       await tester.pump();
 
       expect(tapped, isFalse);

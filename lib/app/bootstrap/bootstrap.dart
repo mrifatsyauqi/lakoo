@@ -9,13 +9,13 @@ import '../../core/logging/app_logger.dart';
 import '../../features/auth/data/secure_supabase_local_storage.dart';
 import '../configuration/app_config.dart';
 import '../configuration/app_config_provider.dart';
-import '../lakoo_app.dart';
+import '../laqoo_app.dart';
 
 /// Application entry point shared by all `main_*.dart` variants.
 ///
 /// Responsible only for startup: environment resolution, provider
 /// composition, and global error handling -- business logic must not live
-/// here (ARCHITECTURE_LAKOO_v2.0.md SS5).
+/// here (ARCHITECTURE_LAQOO_v2.0.md SS5).
 Future<void> bootstrap() async {
   final logger = AppLogger();
 
@@ -24,7 +24,7 @@ Future<void> bootstrap() async {
       WidgetsFlutterBinding.ensureInitialized();
 
       final config = AppConfig.fromEnvironment();
-      logger.info('Starting Lakoo',
+      logger.info('Starting Laqoo',
           data: {'environment': config.environment.name});
 
       await _initializeBackend(config, logger);
@@ -39,7 +39,7 @@ Future<void> bootstrap() async {
           overrides: [
             appConfigProvider.overrideWithValue(config),
           ],
-          child: const LakooApp(),
+          child: const LaqooApp(),
         ),
       );
     },
@@ -73,7 +73,7 @@ Future<void> _initializeBackend(AppConfig config, AppLogger logger) async {
     // Default supabase_flutter session persistence uses plain
     // SharedPreferences -- override with secure storage so the session
     // (which embeds the access/refresh token) never touches unencrypted
-    // storage (SECURITY_LAKOO_v2.0.md SS24).
+    // storage (SECURITY_LAQOO_v2.0.md SS24).
     authOptions:
         FlutterAuthClientOptions(localStorage: SecureSupabaseLocalStorage()),
   );

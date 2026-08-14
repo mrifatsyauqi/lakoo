@@ -6,7 +6,7 @@ import '../../../core/storage/token_storage.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
 
-/// [AuthRepository] backed by Supabase Auth (PRD_LAKOO_v2.0.md SS28).
+/// [AuthRepository] backed by Supabase Auth (PRD_LAQOO_v2.0.md SS28).
 ///
 /// Email/password is fully implemented. Google OAuth and WhatsApp OTP are
 /// staged for later phases -- see the interface doc comment.
@@ -14,7 +14,7 @@ import '../domain/auth_user.dart';
 /// Also keeps [TokenStorage] in sync with the Supabase session so
 /// [ApiClient] (core/networking) -- which is provider-agnostic and must not
 /// depend on Supabase directly -- always has a current bearer token for
-/// calls to the Lakoo API (API_SPEC_LAKOO_v2.0.md SS5).
+/// calls to the Laqoo API (API_SPEC_LAQOO_v2.0.md SS5).
 class SupabaseAuthRepository implements AuthRepository {
   SupabaseAuthRepository({
     required TokenStorage tokenStorage,
@@ -89,7 +89,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<Result<AuthUser>> signInWithGoogle() async {
-    // Staged for a later phase (PRD_LAKOO_v2.0.md SS5.2, SS32) -- requires
+    // Staged for a later phase (PRD_LAQOO_v2.0.md SS5.2, SS32) -- requires
     // OAuth state/nonce validation wiring, not part of Phase 1 foundation.
     return const Result.failure(
         ProviderError('Login Google belum tersedia pada fase ini.'));
@@ -97,7 +97,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<Result<String>> requestWhatsAppOtp({required String phone}) async {
-    // Staged for the WhatsApp integration phase (PRD_LAKOO_v2.0.md SS32
+    // Staged for the WhatsApp integration phase (PRD_LAQOO_v2.0.md SS32
     // Phase 5) -- requires a WhatsApp provider adapter not yet implemented.
     return const Result.failure(
         ProviderError('Login WhatsApp OTP belum tersedia pada fase ini.'));
@@ -140,7 +140,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   String _friendlyAuthMessage(supabase.AuthException e) {
     // Supabase messages are already reasonably user-safe, but never surface
-    // raw technical detail beyond the message (SECURITY_LAKOO_v2.0.md SS12).
+    // raw technical detail beyond the message (SECURITY_LAQOO_v2.0.md SS12).
     return e.message;
   }
 }
