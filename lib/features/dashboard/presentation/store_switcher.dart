@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/design_system/tokens/spacing_tokens.dart';
+import '../../../core/design_system/tokens/typography_tokens.dart';
 import '../../store/application/store_providers.dart';
 
-/// Screen 21 "Store Switcher" foundation (PROMPT_02 SS21): MVP is
-/// `1 Tenant = 1 Store`, so this only displays the current store's name,
-/// but is built as its own reusable widget (not inlined into the app bar)
-/// so multi-store selection can be added later without a rewrite.
+/// Screen 21 "Store Switcher" foundation
+/// (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS13: "Budi Fashion ▼"). MVP is
+/// `1 Tenant = 1 Store`, so tapping only surfaces a "coming later" notice,
+/// but this is its own reusable widget (not inlined into the app bar) so
+/// multi-store selection can be added later without a rewrite.
 class StoreSwitcher extends ConsumerWidget {
   const StoreSwitcher({super.key});
 
@@ -24,13 +27,29 @@ class StoreSwitcher extends ConsumerWidget {
       data: (result) {
         final store = result.valueOrNull;
         if (store == null) return const SizedBox.shrink();
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.storefront_outlined, size: 20),
-            const SizedBox(width: 8),
-            Text(store.name, overflow: TextOverflow.ellipsis),
-          ],
+        return InkWell(
+          onTap: () {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(const SnackBar(
+                content: Text('Multi-toko hadir di fase berikutnya.'),
+              ));
+          },
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  store.name,
+                  style: LakooTypography.heading3,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: LakooSpacing.xxs),
+              const Icon(Icons.expand_more, size: 20),
+            ],
+          ),
         );
       },
     );

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lakoo/features/onboarding/presentation/create_store_page.dart';
 
+import '../../helpers/viewport.dart';
+
 void main() {
   testWidgets(
       'CreateStorePage should show a validation error for an empty store name',
@@ -28,6 +30,38 @@ void main() {
       ),
     );
 
-    expect(find.text('Fashion Wanita'), findsOneWidget);
+    expect(find.text('Fashion'), findsOneWidget);
+  });
+
+  testWidgets('CreateStorePage should show the mobile progress dots',
+      (tester) async {
+    setTestViewportSize(tester, mobileViewport);
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: CreateStorePage()),
+      ),
+    );
+
+    expect(
+      tester
+          .widgetList<Semantics>(find.byType(Semantics))
+          .any((s) => s.properties.label == 'Langkah 2 dari 4'),
+      isTrue,
+    );
+  });
+
+  testWidgets('CreateStorePage should show a desktop two-column layout',
+      (tester) async {
+    setTestViewportSize(tester, desktopViewport);
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: CreateStorePage()),
+      ),
+    );
+
+    expect(find.text('LAKOO'), findsOneWidget);
+    expect(find.text('Toko'), findsOneWidget);
   });
 }

@@ -6,16 +6,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/configuration/app_config_provider.dart';
 import '../../../app/router/app_router.dart';
+import '../../../core/design_system/tokens/color_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
 import '../../../core/design_system/widgets/lakoo_button.dart';
 import '../application/onboarding_flow_controller.dart';
 import '../application/onboarding_form_state.dart';
+import 'widgets/onboarding_scaffold.dart';
 
 /// Screens 09-13 "Choose Store URL" / "Subdomain Checking" / "Available" /
-/// "Taken" / "Error" (PROMPT_02 SS18) as one screen with state variants,
-/// per PROMPT_02 SS18's own guidance to prefer state/variant patterns over
-/// duplicate routes for what is fundamentally one field's validation states.
+/// "Taken" / "Error" (LAKOO_PHASE_2_UI_UX_DESIGN_BRIEF_v1.0.md SS6) as one
+/// screen with state variants, matching the brief's own layout: the full
+/// domain preview and availability line render below the input field, not
+/// inside it.
 class ChooseUrlPage extends ConsumerStatefulWidget {
   const ChooseUrlPage({super.key});
 
@@ -55,77 +58,117 @@ class _ChooseUrlPageState extends ConsumerState<ChooseUrlPage> {
   Widget build(BuildContext context) {
     final formState = ref.watch(onboardingFlowControllerProvider);
     final platformDomain = ref.watch(appConfigProvider).platformStoreDomain;
+    final fullDomain = '${formState.subdomain}.$platformDomain';
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Pilih URL Toko')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(LakooSpacing.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('URL toko Anda', style: LakooTypography.heading2),
-                  const SizedBox(height: LakooSpacing.xs),
-                  const Text(
-                    'Pelanggan akan mengunjungi toko Anda di alamat ini.',
-                    style: LakooTypography.bodySecondary,
-                  ),
-                  const SizedBox(height: LakooSpacing.xl),
-                  TextField(
-                    controller: _controller,
-                    onChanged: _onChanged,
-                    decoration: InputDecoration(
-                      labelText: 'URL Toko',
-                      suffixText: '.$platformDomain',
-                      helperText: formState.subdomainMessage,
-                      helperMaxLines: 2,
-                      suffixIcon: _StatusIcon(formState.subdomainAvailability),
-                    ),
-                  ),
-                  const SizedBox(height: LakooSpacing.xl),
-                  LakooButton(
-                    label: 'Lanjutkan',
-                    onPressed: formState.canContinueFromUrlStep
-                        ? () => context.go(AppRoutes.onboardingChooseTheme)
-                        : null,
-                  ),
-                ],
-              ),
+    return OnboardingScaffold(
+      title: 'Pilih URL toko Anda',
+      subtitle: 'Pelanggan akan mengunjungi toko Anda di alamat ini.',
+      currentStep: 3,
+      onBack: () => context.go(AppRoutes.onboardingCreateStore),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _controller,
+            onChanged: _onChanged,
+            decoration: const InputDecoration(
+              labelText: 'URL Toko',
+              hintText: 'budifashion',
             ),
           ),
-        ),
+          const SizedBox(height: LakooSpacing.sm),
+          if (formState.subdomain.isNotEmpty)
+            Text(fullDomain, style: LakooTypography.bodySecondary),
+          const SizedBox(height: LakooSpacing.xs),
+          _AvailabilityStatus(
+            formState: formState,
+            onRetry: () => ref
+                .read(onboardingFlowControllerProvider.notifier)
+                .checkSubdomainAvailability(),
+          ),
+          const SizedBox(height: LakooSpacing.xl),
+          LakooButton(
+            label: 'Lanjutkan',
+            onPressed: formState.canContinueFromUrlStep
+                ? () => context.go(AppRoutes.onboardingChooseTheme)
+                : null,
+          ),
+        ],
       ),
     );
   }
 }
 
-class _StatusIcon extends StatelessWidget {
-  const _StatusIcon(this.availability);
+class _AvailabilityStatus extends StatelessWidget {
+  const _AvailabilityStatus({required this.formState, required this.onRetry});
 
-  final SubdomainAvailability availability;
+  final OnboardingFormState formState;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
-    return switch (availability) {
+    return switch (formState.subdomainAvailability) {
       SubdomainAvailability.idle => const SizedBox.shrink(),
-      SubdomainAvailability.checking => const Padding(
-          padding: EdgeInsets.all(LakooSpacing.sm),
-          child: SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
+      SubdomainAvailability.checking => const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            SizedBox(width: LakooSpacing.xs),
+            Text('Memeriksa ketersediaan...',
+                style: LakooTypography.bodySecondary),
+          ],
         ),
-      SubdomainAvailability.available =>
-        const Icon(Icons.check_circle, color: Colors.green),
-      SubdomainAvailability.taken ||
-      SubdomainAvailability.invalid ||
-      SubdomainAvailability.error =>
-        const Icon(Icons.error, color: Colors.red),
+      SubdomainAvailability.available => const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.check_circle, size: 18, color: LakooColors.success),
+            SizedBox(width: LakooSpacing.xs),
+            Text('Tersedia', style: TextStyle(color: LakooColors.success)),
+          ],
+        ),
+      SubdomainAvailability.taken => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cancel, size: 18, color: LakooColors.error),
+            const SizedBox(width: LakooSpacing.xs),
+            Flexible(
+              child: Text(
+                formState.subdomainMessage ??
+                    'URL ini sudah digunakan toko lain.',
+                style: const TextStyle(color: LakooColors.error),
+              ),
+            ),
+          ],
+        ),
+      SubdomainAvailability.invalid => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.cancel, size: 18, color: LakooColors.error),
+            const SizedBox(width: LakooSpacing.xs),
+            Flexible(
+              child: Text(
+                formState.subdomainMessage ?? 'URL ini tidak tersedia.',
+                style: const TextStyle(color: LakooColors.error),
+              ),
+            ),
+          ],
+        ),
+      SubdomainAvailability.error => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Flexible(
+              child: Text('Tidak dapat memeriksa ketersediaan.',
+                  style: LakooTypography.bodySecondary),
+            ),
+            const SizedBox(width: LakooSpacing.xs),
+            TextButton(onPressed: onRetry, child: const Text('Coba Lagi')),
+          ],
+        ),
     };
   }
 }

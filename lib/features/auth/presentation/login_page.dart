@@ -24,6 +24,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  bool _obscurePassword = true;
 
   @override
   void dispose() {
@@ -87,10 +88,21 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const SizedBox(height: LakooSpacing.md),
                     TextFormField(
                       controller: _passwordController,
-                      obscureText: true,
+                      obscureText: _obscurePassword,
                       autofillHints: const [AutofillHints.password],
-                      decoration:
-                          const InputDecoration(labelText: 'Kata Sandi'),
+                      decoration: InputDecoration(
+                        labelText: 'Kata Sandi',
+                        suffixIcon: IconButton(
+                          icon: Icon(_obscurePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined),
+                          tooltip: _obscurePassword
+                              ? 'Tampilkan kata sandi'
+                              : 'Sembunyikan kata sandi',
+                          onPressed: () => setState(
+                              () => _obscurePassword = !_obscurePassword),
+                        ),
+                      ),
                       validator: (value) => (value == null || value.isEmpty)
                           ? 'Kata sandi wajib diisi.'
                           : null,
