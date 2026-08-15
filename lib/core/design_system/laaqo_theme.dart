@@ -58,7 +58,7 @@ abstract final class LaaqoTheme {
         ),
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: LaaqoColors.background,
         elevation: 1,
         shape: RoundedRectangleBorder(borderRadius: LaaqoRadius.mdAll),
