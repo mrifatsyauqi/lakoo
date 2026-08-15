@@ -56,6 +56,21 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(error.message)));
       }
+      if (next case ViewSuccess(:final data)) {
+        if (data.emailConfirmationRequired) {
+          // No session yet -- the session-driven router redirect never
+          // fires, so this screen must navigate itself (PROMPT_02 "Verify
+          // Email"). Once the user confirms and signs in, session-driven
+          // redirect takes back over as usual.
+          context.go(Uri(
+            path: AppRoutes.verifyEmail,
+            queryParameters: {'email': data.user.email ?? ''},
+          ).toString());
+        }
+        // Session already established: authStateProvider will emit and the
+        // existing router redirect sends the user onward -- no manual
+        // navigation here (see app_router.dart's session-driven redirect).
+      }
     });
 
     return Scaffold(

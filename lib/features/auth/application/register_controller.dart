@@ -1,14 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/view_state.dart';
-import '../domain/auth_user.dart';
+import '../domain/registration_outcome.dart';
 import 'auth_providers.dart';
 
 /// Owns the registration form's submission state, mirroring
 /// [LoginController]'s separation from [authStateProvider].
-class RegisterController extends Notifier<ViewState<AuthUser>> {
+///
+/// `ViewSuccess` carries a [RegistrationOutcome] rather than a bare
+/// `AuthUser` so the page can tell a real sign-in (session-driven router
+/// redirect already handles it) apart from a sign-up pending email
+/// confirmation (no session yet -- the page must route to Verify Email
+/// itself).
+class RegisterController extends Notifier<ViewState<RegistrationOutcome>> {
   @override
-  ViewState<AuthUser> build() => const ViewState.initial();
+  ViewState<RegistrationOutcome> build() => const ViewState.initial();
 
   Future<void> submit({
     required String email,
@@ -27,6 +33,6 @@ class RegisterController extends Notifier<ViewState<AuthUser>> {
 }
 
 final registerControllerProvider =
-    NotifierProvider<RegisterController, ViewState<AuthUser>>(
+    NotifierProvider<RegisterController, ViewState<RegistrationOutcome>>(
   RegisterController.new,
 );

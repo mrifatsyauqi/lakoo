@@ -5,6 +5,7 @@ import '../../../core/error/result.dart';
 import '../../../core/storage/token_storage.dart';
 import '../domain/auth_repository.dart';
 import '../domain/auth_user.dart';
+import '../domain/registration_outcome.dart';
 
 /// [AuthRepository] backed by Supabase Auth (PRD_LAAQO_v2.0.md SS28).
 ///
@@ -60,7 +61,7 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<Result<AuthUser>> register({
+  Future<Result<RegistrationOutcome>> register({
     required String email,
     required String password,
     required String fullName,
@@ -77,12 +78,29 @@ class SupabaseAuthRepository implements AuthRepository {
             AuthenticationError('Registrasi gagal. Coba lagi.'));
       }
       await _syncTokens(response.session);
-      return Result.success(user);
+      return Result.success(RegistrationOutcome(
+        user: user,
+        emailConfirmationRequired: response.session == null,
+      ));
     } on supabase.AuthException catch (e) {
       return Result.failure(ValidationError(_friendlyAuthMessage(e), cause: e));
     } catch (e) {
       return Result.failure(NetworkError(
           'Tidak dapat terhubung ke server. Coba lagi.',
+          cause: e));
+    }
+  }
+
+  @override
+  Future<Result<void>> resendVerificationEmail({required String email}) async {
+    try {
+      await _client.auth.resend(type: supabase.OtpType.signup, email: email);
+      return const Result.success(null);
+    } on supabase.AuthException catch (e) {
+      return Result.failure(ValidationError(_friendlyAuthMessage(e), cause: e));
+    } catch (e) {
+      return Result.failure(NetworkError(
+          'Tidak dapat mengirim ulang email. Silakan coba lagi.',
           cause: e));
     }
   }

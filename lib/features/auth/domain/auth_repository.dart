@@ -1,5 +1,6 @@
 import '../../../core/error/result.dart';
 import 'auth_user.dart';
+import 'registration_outcome.dart';
 
 /// Authentication contract, per ARCHITECTURE_LAAQO_v2.0.md SS14.
 ///
@@ -21,11 +22,15 @@ abstract interface class AuthRepository {
   Future<Result<AuthUser>> signInWithEmail(
       {required String email, required String password});
 
-  Future<Result<AuthUser>> register({
+  Future<Result<RegistrationOutcome>> register({
     required String email,
     required String password,
     required String fullName,
   });
+
+  /// Re-sends the sign-up confirmation email (PROMPT_02 "Verify Email" step).
+  /// Only meaningful while the account is still unconfirmed.
+  Future<Result<void>> resendVerificationEmail({required String email});
 
   Future<Result<AuthUser>> signInWithGoogle();
 

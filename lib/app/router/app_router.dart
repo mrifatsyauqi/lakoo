@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/application/auth_providers.dart';
 import '../../features/auth/presentation/login_page.dart';
 import '../../features/auth/presentation/register_page.dart';
+import '../../features/auth/presentation/verify_email_page.dart';
 import '../../features/auth/presentation/welcome_page.dart';
 import '../../features/dashboard/presentation/dashboard_overview_page.dart';
 import '../../features/dashboard/presentation/dashboard_shell.dart';
@@ -22,6 +23,7 @@ abstract final class AppRoutes {
   static const welcome = '/auth/welcome';
   static const login = '/auth/login';
   static const register = '/auth/register';
+  static const verifyEmail = '/auth/verify-email';
 
   static const storefrontHome = '/storefront/home';
 
@@ -107,6 +109,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyEmail,
+        builder: (context, state) => VerifyEmailPage(
+          email: state.uri.queryParameters['email'] ?? '',
+        ),
       ),
       GoRoute(
         path: AppRoutes.storefrontHome,
