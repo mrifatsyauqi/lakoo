@@ -97,12 +97,25 @@ class SupabaseAuthRepository implements AuthRepository {
       await _client.auth.resend(type: supabase.OtpType.signup, email: email);
       return const Result.success(null);
     } on supabase.AuthException catch (e) {
+      if (_isRateLimited(e)) {
+        return const Result.failure(RateLimitError(
+            'Terlalu banyak permintaan. Silakan tunggu beberapa saat '
+            'sebelum meminta email baru.'));
+      }
       return Result.failure(ValidationError(_friendlyAuthMessage(e), cause: e));
     } catch (e) {
       return Result.failure(NetworkError(
           'Tidak dapat mengirim ulang email. Silakan coba lagi.',
           cause: e));
     }
+  }
+
+  /// Supabase's documented rate-limit error code for OTP/email sends is
+  /// `over_email_send_rate_limit`, returned with HTTP 429 -- never surface
+  /// its raw message (SECURITY_LAAQO_v2.0.md SS12), map it to a clear
+  /// Indonesian explanation instead.
+  bool _isRateLimited(supabase.AuthException e) {
+    return e.statusCode == '429' || (e.code?.contains('rate_limit') ?? false);
   }
 
   @override
