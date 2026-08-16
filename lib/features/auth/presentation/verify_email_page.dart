@@ -9,6 +9,7 @@ import '../../../core/design_system/tokens/color_tokens.dart';
 import '../../../core/design_system/tokens/spacing_tokens.dart';
 import '../../../core/design_system/tokens/typography_tokens.dart';
 import '../../../core/design_system/widgets/laaqo_button.dart';
+import '../../../core/error/app_error.dart';
 import '../../../core/utils/view_state.dart';
 import '../application/verify_email_controller.dart';
 
@@ -73,10 +74,15 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
         messenger.showSnackBar(const SnackBar(
             content: Text('Email verifikasi telah dikirim ulang.')));
       }
-      if (next is ViewError) {
-        messenger.showSnackBar(const SnackBar(
-            content:
-                Text('Tidak dapat mengirim ulang email. Silakan coba lagi.')));
+      if (next case ViewError(:final error)) {
+        // Rate-limit gets its own curated message; every other failure
+        // (network, validation, ...) keeps the original generic one rather
+        // than surfacing raw Supabase error text (SECURITY_LAAQO_v2.0.md
+        // SS12).
+        messenger.showSnackBar(SnackBar(
+            content: Text(error is RateLimitError
+                ? error.message
+                : 'Tidak dapat mengirim ulang email. Silakan coba lagi.')));
       }
     });
 

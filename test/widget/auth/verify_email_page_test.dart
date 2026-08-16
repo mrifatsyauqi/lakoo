@@ -8,10 +8,16 @@ import 'package:laaqo/core/utils/view_state.dart';
 import 'package:laaqo/features/auth/application/verify_email_controller.dart';
 import 'package:laaqo/features/auth/presentation/verify_email_page.dart';
 
-class _FixedVerifyEmailController extends VerifyEmailController {
-  _FixedVerifyEmailController({this.asError = false});
+enum _ResendOutcome { success, networkError, rateLimited }
 
-  final bool asError;
+class _FixedVerifyEmailController extends VerifyEmailController {
+  _FixedVerifyEmailController({bool asError = false})
+      : outcome =
+            asError ? _ResendOutcome.networkError : _ResendOutcome.success;
+
+  _FixedVerifyEmailController.withOutcome(this.outcome);
+
+  final _ResendOutcome outcome;
   int callCount = 0;
 
   @override
@@ -20,10 +26,14 @@ class _FixedVerifyEmailController extends VerifyEmailController {
   @override
   Future<void> resend(String email) async {
     callCount++;
-    state = asError
-        ? const ViewState.error(NetworkError(
-            'Tidak dapat mengirim ulang email. Silakan coba lagi.'))
-        : const ViewState.success(null);
+    state = switch (outcome) {
+      _ResendOutcome.success => const ViewState.success(null),
+      _ResendOutcome.networkError => const ViewState.error(
+          NetworkError('Tidak dapat mengirim ulang email. Silakan coba lagi.')),
+      _ResendOutcome.rateLimited => const ViewState.error(RateLimitError(
+          'Terlalu banyak permintaan. Silakan tunggu beberapa saat '
+          'sebelum meminta email baru.')),
+    };
   }
 }
 
@@ -109,6 +119,32 @@ void main() {
     await tester.pump();
 
     expect(find.text('Tidak dapat mengirim ulang email. Silakan coba lagi.'),
+        findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('resend rate-limit should show the specific rate-limit message',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          verifyEmailControllerProvider.overrideWith(() =>
+              _FixedVerifyEmailController.withOutcome(
+                  _ResendOutcome.rateLimited)),
+        ],
+        child: MaterialApp.router(routerConfig: _buildRouter()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kirim Ulang Email'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+        find.text('Terlalu banyak permintaan. Silakan tunggu beberapa saat '
+            'sebelum meminta email baru.'),
         findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());

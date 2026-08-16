@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/application/auth_providers.dart';
+import '../../features/auth/presentation/auth_callback_error_page.dart';
 import '../../features/auth/presentation/login_page.dart';
 import '../../features/auth/presentation/register_page.dart';
 import '../../features/auth/presentation/verify_email_page.dart';
@@ -15,6 +16,7 @@ import '../../features/onboarding/presentation/choose_url_page.dart';
 import '../../features/onboarding/presentation/create_store_page.dart';
 import '../../features/onboarding/presentation/provisioning_page.dart';
 import '../../features/onboarding/presentation/store_ready_page.dart';
+import 'auth_callback_redirect.dart';
 import 'placeholder_page.dart';
 
 /// Route path constants -- reference these instead of raw string literals
@@ -24,6 +26,7 @@ abstract final class AppRoutes {
   static const login = '/auth/login';
   static const register = '/auth/register';
   static const verifyEmail = '/auth/verify-email';
+  static const authCallback = '/auth/callback';
 
   static const storefrontHome = '/storefront/home';
 
@@ -61,6 +64,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.welcome,
     redirect: (context, state) {
+      // Supabase Auth confirmation-link errors land on the app's real
+      // (pre-hash) URL as plain query parameters -- see
+      // auth_callback_redirect.dart. Must be checked first, before this
+      // app's own auth/onboarding logic, so the error is never silently
+      // dropped by treating the URL as a normal unauthenticated route.
+      final callbackRedirect = authCallbackRedirect(
+        baseUri: Uri.base,
+        hashUri: state.uri,
+        matchedLocation: state.matchedLocation,
+      );
+      if (callbackRedirect != null) return callbackRedirect;
+
       // Session is still resolving (app just started) -- do not redirect yet.
       if (authState.isLoading) return null;
 
@@ -114,6 +129,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.verifyEmail,
         builder: (context, state) => VerifyEmailPage(
           email: state.uri.queryParameters['email'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.authCallback,
+        builder: (context, state) => AuthCallbackErrorPage(
+          error: state.uri.queryParameters['error'],
+          errorCode: state.uri.queryParameters['error_code'],
+          email: state.uri.queryParameters['email'],
         ),
       ),
       GoRoute(
